@@ -13,7 +13,7 @@
   "feeds": {
     "forecast": {
       "as_of": "2026-12-02T03:04:47-06:00",
-      "ok": true,
+      "ok": false,
       "source": "Open-Meteo Forecast"
     },
     "marine": {
@@ -22,7 +22,7 @@
       "source": "Open-Meteo Marine"
     },
     "imn": {
-      "as_of": "2026-12-02T03:04:47-06:00",
+      "as_of": "2026-12-03T06:39:21-06:00",
       "ok": true,
       "source": "IMN CAP RSS"
     },
