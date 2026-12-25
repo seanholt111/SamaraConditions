@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T09:04:35-06:00",
+  "generated_at": "2026-12-25T10:05:38-06:00",
   "timezone": "America/Costa_Rica",
   "location": {
     "name": "Sámara",
@@ -12,22 +12,22 @@
   },
   "feeds": {
     "forecast": {
-      "as_of": "2026-12-25T09:04:35-06:00",
+      "as_of": "2026-12-25T10:05:38-06:00",
       "ok": true,
       "source": "Open-Meteo Forecast"
     },
     "marine": {
-      "as_of": "2026-12-25T09:04:35-06:00",
+      "as_of": "2026-12-25T10:05:38-06:00",
       "ok": true,
       "source": "Open-Meteo Marine"
     },
     "imn": {
-      "as_of": "2026-12-25T09:04:35-06:00",
+      "as_of": "2026-12-25T10:05:38-06:00",
       "ok": true,
       "source": "IMN CAP RSS"
     },
     "tides": {
-      "as_of": "2026-12-25T09:04:35-06:00",
+      "as_of": "2026-12-25T10:05:38-06:00",
       "ok": true,
       "source": "NOAA CO-OPS 9684403"
     }
@@ -44,7 +44,14 @@
     "period_median_s": 9.4,
     "kt_at_3ft": 0.415
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "title": "Patrón ventoso este fin de semana por la influencia del empuje frío #9",
+      "summary": "***Diagnóstico: El empuje frío #9 se ubicará este viernes sobre el norte de América Central. Desde la madrugada, han comenzado a registrarse ráfagas de viento en el territorio nacional. Durante las últimas horas, se han reportado ráfagas de 70 km/h en Liberia y Alajuela, y de 60 km/h en San José, principalmente en los sectores montañosos.\n\n***Pronóstico: La intensidad del viento aumentará durante el transcurso del día, conforme el empuje frío #9 se desplace por el norte de América Central y el mar Caribe. Por lo tanto, predominarán condiciones ventosas de fuertes a muy fuertes en Costa Rica a partir de este viernes 25 de diciembre y durante el fin de semana.\n\nSe pronostican ráfagas que podrían acercarse a los 110 km/h en el extremo norte de Guanacaste, particularmente en el cantón de La Cruz. En las montañas del Valle Central y la cordillera de Talamanca, se prevén ráfagas máximas de entre 70 km/h y 80 km/h, mientras que en las zonas bajas de la Gran Área Metropolitana (GAM) y los principales centros urbanos podrían alcanzar entre 60 km/h y 70 km/h.\n\nEn cuanto a las precipitaciones, se espera que sean escasas y aisladas. Se anticipa nubosidad parcial y lluvias ocasionales en las regiones de la vertiente del Caribe. Asimismo, durante la influencia del empuje frío, entre este viernes y el domingo, no se descartan lloviznas o lluvias débiles ocasionales en las montañas de la Zona Norte, Guanacaste, Valle Central y cordillera de Talamanca.\n\nAdvertencia: Se recomienda precaución a lo largo de las cordilleras del país en general por ráfagas de viento intensas, especialmente en el Pacífico Norte, el Valle Central y montañas de Talamanca.",
+      "url": "https://www.imn.ac.cr/web/imn/avisos-meteorologicos",
+      "expires": "2026-12-29T00:00:00-06:00"
+    }
+  ],
   "tides": [
     {
       "time": "2026-12-18T02:56:00-06:00",
