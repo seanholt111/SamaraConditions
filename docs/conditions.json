@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T23:05:02-06:00",
+  "generated_at": "2026-12-26T00:02:33-06:00",
   "timezone": "America/Costa_Rica",
   "location": {
     "name": "Sámara",
@@ -12,34 +12,34 @@
   },
   "feeds": {
     "forecast": {
-      "as_of": "2026-12-25T23:05:02-06:00",
+      "as_of": "2026-12-26T00:02:33-06:00",
       "ok": true,
       "source": "Open-Meteo Forecast"
     },
     "marine": {
-      "as_of": "2026-12-25T23:05:02-06:00",
+      "as_of": "2026-12-26T00:02:33-06:00",
       "ok": true,
       "source": "Open-Meteo Marine"
     },
     "imn": {
-      "as_of": "2026-12-25T23:05:02-06:00",
+      "as_of": "2026-12-26T00:02:33-06:00",
       "ok": true,
       "source": "IMN CAP RSS"
     },
     "tides": {
-      "as_of": "2026-12-25T23:05:02-06:00",
+      "as_of": "2026-12-26T00:02:33-06:00",
       "ok": true,
       "source": "NOAA CO-OPS 9684403"
     }
   },
   "week": {
-    "start": "2026-12-25",
-    "end": "2026-12-31",
+    "start": "2026-12-26",
+    "end": "2027-01-01",
     "energy_q1_kj": 45.4,
-    "energy_median_kj": 53.1,
-    "energy_q3_kj": 65.3,
+    "energy_median_kj": 53.9,
+    "energy_q3_kj": 68.7,
     "energy_n": 112,
-    "calm_threshold_kj": 13.9,
+    "calm_threshold_kj": 14.1,
     "hs_median_m": 0.56,
     "period_median_s": 9.1,
     "kt_at_3ft": 0.415
@@ -53,26 +53,6 @@
     }
   ],
   "tides": [
-    {
-      "time": "2026-12-18T02:56:00-06:00",
-      "type": "low",
-      "ft": 1.85
-    },
-    {
-      "time": "2026-12-18T09:08:00-06:00",
-      "type": "high",
-      "ft": 6.99
-    },
-    {
-      "time": "2026-12-18T15:03:00-06:00",
-      "type": "low",
-      "ft": 1.76
-    },
-    {
-      "time": "2026-12-18T21:36:00-06:00",
-      "type": "high",
-      "ft": 8.0
-    },
     {
       "time": "2026-12-19T03:53:00-06:00",
       "type": "low",
@@ -342,1169 +322,29 @@
       "time": "2027-01-01T21:58:00-06:00",
       "type": "high",
       "ft": 8.32
+    },
+    {
+      "time": "2027-01-02T04:20:00-06:00",
+      "type": "low",
+      "ft": 1.52
+    },
+    {
+      "time": "2027-01-02T10:33:00-06:00",
+      "type": "high",
+      "ft": 7.11
+    },
+    {
+      "time": "2027-01-02T16:28:00-06:00",
+      "type": "low",
+      "ft": 1.91
+    },
+    {
+      "time": "2027-01-02T22:58:00-06:00",
+      "type": "high",
+      "ft": 8.06
     }
   ],
   "days": [
-    {
-      "date": "2026-12-25",
-      "weekday": "Fri",
-      "sunrise": "2026-12-25T05:55:00-06:00",
-      "sunset": "2026-12-25T17:28:00-06:00",
-      "data_kind": "forecast",
-      "precip_mm": 0.0,
-      "precip_off_axis_mm": 0.0,
-      "cloud_daylight_mean_pct": 2,
-      "energy_median_kj": 69.3,
-      "wave_word": "big",
-      "reef_shelters": [
-        {
-          "start": "2026-12-25T06:52:00-06:00",
-          "end": "2026-12-25T12:01:00-06:00"
-        }
-      ],
-      "tide_extrema": [
-        {
-          "time": "2026-12-25T03:07:00-06:00",
-          "type": "high",
-          "ft": 9.94
-        },
-        {
-          "time": "2026-12-25T09:24:00-06:00",
-          "type": "low",
-          "ft": -0.73
-        },
-        {
-          "time": "2026-12-25T15:43:00-06:00",
-          "type": "high",
-          "ft": 9.44
-        },
-        {
-          "time": "2026-12-25T21:43:00-06:00",
-          "type": "low",
-          "ft": -0.07
-        }
-      ],
-      "windows": {
-        "beach": [
-          {
-            "start": "2026-12-25T06:10:00-06:00",
-            "end": "2026-12-25T08:25:00-06:00"
-          },
-          {
-            "start": "2026-12-25T16:20:00-06:00",
-            "end": "2026-12-25T16:55:00-06:00"
-          }
-        ],
-        "soccer_sun": [
-          {
-            "start": "2026-12-25T06:10:00-06:00",
-            "end": "2026-12-25T07:20:00-06:00"
-          }
-        ],
-        "soccer_shade": [
-          {
-            "start": "2026-12-25T06:10:00-06:00",
-            "end": "2026-12-25T16:55:00-06:00"
-          }
-        ],
-        "pool": [
-          {
-            "start": "2026-12-25T06:10:00-06:00",
-            "end": "2026-12-25T16:55:00-06:00"
-          }
-        ],
-        "jungle": [
-          {
-            "start": "2026-12-25T06:10:00-06:00",
-            "end": "2026-12-25T16:55:00-06:00"
-          }
-        ],
-        "beach_low": []
-      },
-      "calm_windows": [
-        {
-          "start": "2026-12-25T07:15:00-06:00",
-          "end": "2026-12-25T11:45:00-06:00"
-        }
-      ],
-      "sea": [
-        {
-          "time": "2026-12-25T06:00:00-06:00",
-          "energy_offshore_kj": 101.56,
-          "energy_shore_kj": 53.02
-        },
-        {
-          "time": "2026-12-25T06:05:00-06:00",
-          "energy_offshore_kj": 101.56,
-          "energy_shore_kj": 53.02
-        },
-        {
-          "time": "2026-12-25T06:10:00-06:00",
-          "energy_offshore_kj": 101.56,
-          "energy_shore_kj": 53.02
-        },
-        {
-          "time": "2026-12-25T06:15:00-06:00",
-          "energy_offshore_kj": 101.56,
-          "energy_shore_kj": 48.78
-        },
-        {
-          "time": "2026-12-25T06:20:00-06:00",
-          "energy_offshore_kj": 101.56,
-          "energy_shore_kj": 44.35
-        },
-        {
-          "time": "2026-12-25T06:25:00-06:00",
-          "energy_offshore_kj": 101.56,
-          "energy_shore_kj": 40.19
-        },
-        {
-          "time": "2026-12-25T06:30:00-06:00",
-          "energy_offshore_kj": 101.56,
-          "energy_shore_kj": 36.31
-        },
-        {
-          "time": "2026-12-25T06:35:00-06:00",
-          "energy_offshore_kj": 101.06,
-          "energy_shore_kj": 32.65
-        },
-        {
-          "time": "2026-12-25T06:40:00-06:00",
-          "energy_offshore_kj": 100.55,
-          "energy_shore_kj": 29.26
-        },
-        {
-          "time": "2026-12-25T06:45:00-06:00",
-          "energy_offshore_kj": 100.05,
-          "energy_shore_kj": 26.15
-        },
-        {
-          "time": "2026-12-25T06:50:00-06:00",
-          "energy_offshore_kj": 99.54,
-          "energy_shore_kj": 23.33
-        },
-        {
-          "time": "2026-12-25T06:55:00-06:00",
-          "energy_offshore_kj": 99.04,
-          "energy_shore_kj": 20.78
-        },
-        {
-          "time": "2026-12-25T07:00:00-06:00",
-          "energy_offshore_kj": 98.53,
-          "energy_shore_kj": 18.5
-        },
-        {
-          "time": "2026-12-25T07:05:00-06:00",
-          "energy_offshore_kj": 98.03,
-          "energy_shore_kj": 16.48
-        },
-        {
-          "time": "2026-12-25T07:10:00-06:00",
-          "energy_offshore_kj": 97.52,
-          "energy_shore_kj": 14.71
-        },
-        {
-          "time": "2026-12-25T07:15:00-06:00",
-          "energy_offshore_kj": 97.02,
-          "energy_shore_kj": 13.2
-        },
-        {
-          "time": "2026-12-25T07:20:00-06:00",
-          "energy_offshore_kj": 96.51,
-          "energy_shore_kj": 11.92
-        },
-        {
-          "time": "2026-12-25T07:25:00-06:00",
-          "energy_offshore_kj": 96.01,
-          "energy_shore_kj": 10.86
-        },
-        {
-          "time": "2026-12-25T07:30:00-06:00",
-          "energy_offshore_kj": 95.5,
-          "energy_shore_kj": 10.01
-        },
-        {
-          "time": "2026-12-25T07:35:00-06:00",
-          "energy_offshore_kj": 94.6,
-          "energy_shore_kj": 9.32
-        },
-        {
-          "time": "2026-12-25T07:40:00-06:00",
-          "energy_offshore_kj": 93.7,
-          "energy_shore_kj": 8.81
-        },
-        {
-          "time": "2026-12-25T07:45:00-06:00",
-          "energy_offshore_kj": 92.8,
-          "energy_shore_kj": 8.58
-        },
-        {
-          "time": "2026-12-25T07:50:00-06:00",
-          "energy_offshore_kj": 91.9,
-          "energy_shore_kj": 8.5
-        },
-        {
-          "time": "2026-12-25T07:55:00-06:00",
-          "energy_offshore_kj": 91.0,
-          "energy_shore_kj": 8.42
-        },
-        {
-          "time": "2026-12-25T08:00:00-06:00",
-          "energy_offshore_kj": 90.1,
-          "energy_shore_kj": 8.33
-        },
-        {
-          "time": "2026-12-25T08:05:00-06:00",
-          "energy_offshore_kj": 89.2,
-          "energy_shore_kj": 8.25
-        },
-        {
-          "time": "2026-12-25T08:10:00-06:00",
-          "energy_offshore_kj": 88.31,
-          "energy_shore_kj": 8.17
-        },
-        {
-          "time": "2026-12-25T08:15:00-06:00",
-          "energy_offshore_kj": 87.41,
-          "energy_shore_kj": 8.09
-        },
-        {
-          "time": "2026-12-25T08:20:00-06:00",
-          "energy_offshore_kj": 86.51,
-          "energy_shore_kj": 8.0
-        },
-        {
-          "time": "2026-12-25T08:25:00-06:00",
-          "energy_offshore_kj": 85.61,
-          "energy_shore_kj": 7.92
-        },
-        {
-          "time": "2026-12-25T08:30:00-06:00",
-          "energy_offshore_kj": 84.71,
-          "energy_shore_kj": 7.84
-        },
-        {
-          "time": "2026-12-25T08:35:00-06:00",
-          "energy_offshore_kj": 84.24,
-          "energy_shore_kj": 7.79
-        },
-        {
-          "time": "2026-12-25T08:40:00-06:00",
-          "energy_offshore_kj": 83.78,
-          "energy_shore_kj": 7.75
-        },
-        {
-          "time": "2026-12-25T08:45:00-06:00",
-          "energy_offshore_kj": 83.32,
-          "energy_shore_kj": 7.71
-        },
-        {
-          "time": "2026-12-25T08:50:00-06:00",
-          "energy_offshore_kj": 82.86,
-          "energy_shore_kj": 7.66
-        },
-        {
-          "time": "2026-12-25T08:55:00-06:00",
-          "energy_offshore_kj": 82.39,
-          "energy_shore_kj": 7.62
-        },
-        {
-          "time": "2026-12-25T09:00:00-06:00",
-          "energy_offshore_kj": 81.93,
-          "energy_shore_kj": 7.58
-        },
-        {
-          "time": "2026-12-25T09:05:00-06:00",
-          "energy_offshore_kj": 81.47,
-          "energy_shore_kj": 7.54
-        },
-        {
-          "time": "2026-12-25T09:10:00-06:00",
-          "energy_offshore_kj": 81.01,
-          "energy_shore_kj": 7.49
-        },
-        {
-          "time": "2026-12-25T09:15:00-06:00",
-          "energy_offshore_kj": 80.54,
-          "energy_shore_kj": 7.45
-        },
-        {
-          "time": "2026-12-25T09:20:00-06:00",
-          "energy_offshore_kj": 80.08,
-          "energy_shore_kj": 7.41
-        },
-        {
-          "time": "2026-12-25T09:25:00-06:00",
-          "energy_offshore_kj": 79.62,
-          "energy_shore_kj": 7.36
-        },
-        {
-          "time": "2026-12-25T09:30:00-06:00",
-          "energy_offshore_kj": 79.15,
-          "energy_shore_kj": 7.32
-        },
-        {
-          "time": "2026-12-25T09:35:00-06:00",
-          "energy_offshore_kj": 79.09,
-          "energy_shore_kj": 7.32
-        },
-        {
-          "time": "2026-12-25T09:40:00-06:00",
-          "energy_offshore_kj": 79.03,
-          "energy_shore_kj": 7.31
-        },
-        {
-          "time": "2026-12-25T09:45:00-06:00",
-          "energy_offshore_kj": 78.97,
-          "energy_shore_kj": 7.31
-        },
-        {
-          "time": "2026-12-25T09:50:00-06:00",
-          "energy_offshore_kj": 78.91,
-          "energy_shore_kj": 7.3
-        },
-        {
-          "time": "2026-12-25T09:55:00-06:00",
-          "energy_offshore_kj": 78.85,
-          "energy_shore_kj": 7.29
-        },
-        {
-          "time": "2026-12-25T10:00:00-06:00",
-          "energy_offshore_kj": 78.79,
-          "energy_shore_kj": 7.29
-        },
-        {
-          "time": "2026-12-25T10:05:00-06:00",
-          "energy_offshore_kj": 78.73,
-          "energy_shore_kj": 7.28
-        },
-        {
-          "time": "2026-12-25T10:10:00-06:00",
-          "energy_offshore_kj": 78.67,
-          "energy_shore_kj": 7.28
-        },
-        {
-          "time": "2026-12-25T10:15:00-06:00",
-          "energy_offshore_kj": 78.61,
-          "energy_shore_kj": 7.27
-        },
-        {
-          "time": "2026-12-25T10:20:00-06:00",
-          "energy_offshore_kj": 78.55,
-          "energy_shore_kj": 7.27
-        },
-        {
-          "time": "2026-12-25T10:25:00-06:00",
-          "energy_offshore_kj": 78.49,
-          "energy_shore_kj": 7.26
-        },
-        {
-          "time": "2026-12-25T10:30:00-06:00",
-          "energy_offshore_kj": 78.43,
-          "energy_shore_kj": 7.26
-        },
-        {
-          "time": "2026-12-25T10:35:00-06:00",
-          "energy_offshore_kj": 77.93,
-          "energy_shore_kj": 7.21
-        },
-        {
-          "time": "2026-12-25T10:40:00-06:00",
-          "energy_offshore_kj": 77.44,
-          "energy_shore_kj": 7.16
-        },
-        {
-          "time": "2026-12-25T10:45:00-06:00",
-          "energy_offshore_kj": 76.94,
-          "energy_shore_kj": 7.12
-        },
-        {
-          "time": "2026-12-25T10:50:00-06:00",
-          "energy_offshore_kj": 76.44,
-          "energy_shore_kj": 7.07
-        },
-        {
-          "time": "2026-12-25T10:55:00-06:00",
-          "energy_offshore_kj": 75.94,
-          "energy_shore_kj": 7.02
-        },
-        {
-          "time": "2026-12-25T11:00:00-06:00",
-          "energy_offshore_kj": 75.44,
-          "energy_shore_kj": 6.98
-        },
-        {
-          "time": "2026-12-25T11:05:00-06:00",
-          "energy_offshore_kj": 74.94,
-          "energy_shore_kj": 6.93
-        },
-        {
-          "time": "2026-12-25T11:10:00-06:00",
-          "energy_offshore_kj": 74.44,
-          "energy_shore_kj": 6.94
-        },
-        {
-          "time": "2026-12-25T11:15:00-06:00",
-          "energy_offshore_kj": 73.94,
-          "energy_shore_kj": 7.22
-        },
-        {
-          "time": "2026-12-25T11:20:00-06:00",
-          "energy_offshore_kj": 73.45,
-          "energy_shore_kj": 7.67
-        },
-        {
-          "time": "2026-12-25T11:25:00-06:00",
-          "energy_offshore_kj": 72.95,
-          "energy_shore_kj": 8.28
-        },
-        {
-          "time": "2026-12-25T11:30:00-06:00",
-          "energy_offshore_kj": 72.45,
-          "energy_shore_kj": 9.08
-        },
-        {
-          "time": "2026-12-25T11:35:00-06:00",
-          "energy_offshore_kj": 72.39,
-          "energy_shore_kj": 10.12
-        },
-        {
-          "time": "2026-12-25T11:40:00-06:00",
-          "energy_offshore_kj": 72.34,
-          "energy_shore_kj": 11.37
-        },
-        {
-          "time": "2026-12-25T11:45:00-06:00",
-          "energy_offshore_kj": 72.28,
-          "energy_shore_kj": 12.83
-        },
-        {
-          "time": "2026-12-25T11:50:00-06:00",
-          "energy_offshore_kj": 72.23,
-          "energy_shore_kj": 14.51
-        },
-        {
-          "time": "2026-12-25T11:55:00-06:00",
-          "energy_offshore_kj": 72.17,
-          "energy_shore_kj": 16.42
-        },
-        {
-          "time": "2026-12-25T12:00:00-06:00",
-          "energy_offshore_kj": 72.12,
-          "energy_shore_kj": 18.57
-        },
-        {
-          "time": "2026-12-25T12:05:00-06:00",
-          "energy_offshore_kj": 72.06,
-          "energy_shore_kj": 20.95
-        },
-        {
-          "time": "2026-12-25T12:10:00-06:00",
-          "energy_offshore_kj": 72.0,
-          "energy_shore_kj": 23.58
-        },
-        {
-          "time": "2026-12-25T12:15:00-06:00",
-          "energy_offshore_kj": 71.95,
-          "energy_shore_kj": 26.44
-        },
-        {
-          "time": "2026-12-25T12:20:00-06:00",
-          "energy_offshore_kj": 71.89,
-          "energy_shore_kj": 29.55
-        },
-        {
-          "time": "2026-12-25T12:25:00-06:00",
-          "energy_offshore_kj": 71.84,
-          "energy_shore_kj": 32.9
-        },
-        {
-          "time": "2026-12-25T12:30:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T12:35:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T12:40:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T12:45:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T12:50:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T12:55:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T13:00:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T13:05:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T13:10:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T13:15:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T13:20:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T13:25:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T13:30:00-06:00",
-          "energy_offshore_kj": 71.78,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T13:35:00-06:00",
-          "energy_offshore_kj": 71.36,
-          "energy_shore_kj": 32.77
-        },
-        {
-          "time": "2026-12-25T13:40:00-06:00",
-          "energy_offshore_kj": 70.94,
-          "energy_shore_kj": 32.49
-        },
-        {
-          "time": "2026-12-25T13:45:00-06:00",
-          "energy_offshore_kj": 70.52,
-          "energy_shore_kj": 32.22
-        },
-        {
-          "time": "2026-12-25T13:50:00-06:00",
-          "energy_offshore_kj": 70.1,
-          "energy_shore_kj": 31.94
-        },
-        {
-          "time": "2026-12-25T13:55:00-06:00",
-          "energy_offshore_kj": 69.68,
-          "energy_shore_kj": 31.67
-        },
-        {
-          "time": "2026-12-25T14:00:00-06:00",
-          "energy_offshore_kj": 69.26,
-          "energy_shore_kj": 31.4
-        },
-        {
-          "time": "2026-12-25T14:05:00-06:00",
-          "energy_offshore_kj": 68.84,
-          "energy_shore_kj": 31.12
-        },
-        {
-          "time": "2026-12-25T14:10:00-06:00",
-          "energy_offshore_kj": 68.42,
-          "energy_shore_kj": 30.85
-        },
-        {
-          "time": "2026-12-25T14:15:00-06:00",
-          "energy_offshore_kj": 68.01,
-          "energy_shore_kj": 30.58
-        },
-        {
-          "time": "2026-12-25T14:20:00-06:00",
-          "energy_offshore_kj": 67.59,
-          "energy_shore_kj": 30.31
-        },
-        {
-          "time": "2026-12-25T14:25:00-06:00",
-          "energy_offshore_kj": 67.17,
-          "energy_shore_kj": 30.04
-        },
-        {
-          "time": "2026-12-25T14:30:00-06:00",
-          "energy_offshore_kj": 66.75,
-          "energy_shore_kj": 29.77
-        },
-        {
-          "time": "2026-12-25T14:35:00-06:00",
-          "energy_offshore_kj": 66.69,
-          "energy_shore_kj": 29.75
-        },
-        {
-          "time": "2026-12-25T14:40:00-06:00",
-          "energy_offshore_kj": 66.64,
-          "energy_shore_kj": 29.72
-        },
-        {
-          "time": "2026-12-25T14:45:00-06:00",
-          "energy_offshore_kj": 66.59,
-          "energy_shore_kj": 29.7
-        },
-        {
-          "time": "2026-12-25T14:50:00-06:00",
-          "energy_offshore_kj": 66.54,
-          "energy_shore_kj": 29.68
-        },
-        {
-          "time": "2026-12-25T14:55:00-06:00",
-          "energy_offshore_kj": 66.49,
-          "energy_shore_kj": 29.65
-        },
-        {
-          "time": "2026-12-25T15:00:00-06:00",
-          "energy_offshore_kj": 66.44,
-          "energy_shore_kj": 29.63
-        },
-        {
-          "time": "2026-12-25T15:05:00-06:00",
-          "energy_offshore_kj": 66.39,
-          "energy_shore_kj": 29.61
-        },
-        {
-          "time": "2026-12-25T15:10:00-06:00",
-          "energy_offshore_kj": 66.34,
-          "energy_shore_kj": 29.59
-        },
-        {
-          "time": "2026-12-25T15:15:00-06:00",
-          "energy_offshore_kj": 66.28,
-          "energy_shore_kj": 29.56
-        },
-        {
-          "time": "2026-12-25T15:20:00-06:00",
-          "energy_offshore_kj": 66.23,
-          "energy_shore_kj": 29.54
-        },
-        {
-          "time": "2026-12-25T15:25:00-06:00",
-          "energy_offshore_kj": 66.18,
-          "energy_shore_kj": 29.52
-        },
-        {
-          "time": "2026-12-25T15:30:00-06:00",
-          "energy_offshore_kj": 66.13,
-          "energy_shore_kj": 29.49
-        },
-        {
-          "time": "2026-12-25T15:35:00-06:00",
-          "energy_offshore_kj": 66.03,
-          "energy_shore_kj": 29.45
-        },
-        {
-          "time": "2026-12-25T15:40:00-06:00",
-          "energy_offshore_kj": 65.93,
-          "energy_shore_kj": 29.4
-        },
-        {
-          "time": "2026-12-25T15:45:00-06:00",
-          "energy_offshore_kj": 65.82,
-          "energy_shore_kj": 29.36
-        },
-        {
-          "time": "2026-12-25T15:50:00-06:00",
-          "energy_offshore_kj": 65.72,
-          "energy_shore_kj": 29.31
-        },
-        {
-          "time": "2026-12-25T15:55:00-06:00",
-          "energy_offshore_kj": 65.62,
-          "energy_shore_kj": 29.27
-        },
-        {
-          "time": "2026-12-25T16:00:00-06:00",
-          "energy_offshore_kj": 65.52,
-          "energy_shore_kj": 29.22
-        },
-        {
-          "time": "2026-12-25T16:05:00-06:00",
-          "energy_offshore_kj": 65.42,
-          "energy_shore_kj": 29.18
-        },
-        {
-          "time": "2026-12-25T16:10:00-06:00",
-          "energy_offshore_kj": 65.31,
-          "energy_shore_kj": 29.13
-        },
-        {
-          "time": "2026-12-25T16:15:00-06:00",
-          "energy_offshore_kj": 65.21,
-          "energy_shore_kj": 29.08
-        },
-        {
-          "time": "2026-12-25T16:20:00-06:00",
-          "energy_offshore_kj": 65.11,
-          "energy_shore_kj": 29.04
-        },
-        {
-          "time": "2026-12-25T16:25:00-06:00",
-          "energy_offshore_kj": 65.01,
-          "energy_shore_kj": 28.99
-        },
-        {
-          "time": "2026-12-25T16:30:00-06:00",
-          "energy_offshore_kj": 64.91,
-          "energy_shore_kj": 28.95
-        },
-        {
-          "time": "2026-12-25T16:35:00-06:00",
-          "energy_offshore_kj": 64.37,
-          "energy_shore_kj": 28.63
-        },
-        {
-          "time": "2026-12-25T16:40:00-06:00",
-          "energy_offshore_kj": 63.84,
-          "energy_shore_kj": 28.32
-        },
-        {
-          "time": "2026-12-25T16:45:00-06:00",
-          "energy_offshore_kj": 63.3,
-          "energy_shore_kj": 28.0
-        },
-        {
-          "time": "2026-12-25T16:50:00-06:00",
-          "energy_offshore_kj": 62.77,
-          "energy_shore_kj": 27.69
-        },
-        {
-          "time": "2026-12-25T16:55:00-06:00",
-          "energy_offshore_kj": 62.24,
-          "energy_shore_kj": 27.37
-        },
-        {
-          "time": "2026-12-25T17:00:00-06:00",
-          "energy_offshore_kj": 61.7,
-          "energy_shore_kj": 27.06
-        }
-      ],
-      "hours": [
-        {
-          "time": "2026-12-25T00:00:00-06:00",
-          "temp_c": 26.1,
-          "rh_pct": 81.0,
-          "wind_ms": 1.98,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1009.8,
-          "cloud_pct": 4.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 24.11,
-          "wbgt_shade_c": 24.11,
-          "swell_m": 0.74,
-          "swell_period_s": 11.25,
-          "energy_offshore_kj": 136.0,
-          "energy_shore_kj": 67.72
-        },
-        {
-          "time": "2026-12-25T01:00:00-06:00",
-          "temp_c": 25.7,
-          "rh_pct": 79.0,
-          "wind_ms": 2.17,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1009.3,
-          "cloud_pct": 2.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.51,
-          "wbgt_shade_c": 23.51,
-          "swell_m": 0.72,
-          "swell_period_s": 11.15,
-          "energy_offshore_kj": 126.5,
-          "energy_shore_kj": 69.87
-        },
-        {
-          "time": "2026-12-25T02:00:00-06:00",
-          "temp_c": 26.1,
-          "rh_pct": 73.0,
-          "wind_ms": 3.02,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1008.8,
-          "cloud_pct": 2.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.33,
-          "wbgt_shade_c": 23.33,
-          "swell_m": 0.68,
-          "swell_period_s": 11.05,
-          "energy_offshore_kj": 110.8,
-          "energy_shore_kj": 59.01
-        },
-        {
-          "time": "2026-12-25T03:00:00-06:00",
-          "temp_c": 26.4,
-          "rh_pct": 71.0,
-          "wind_ms": 3.0,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1008.6,
-          "cloud_pct": 2.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.4,
-          "wbgt_shade_c": 23.4,
-          "swell_m": 0.66,
-          "swell_period_s": 10.95,
-          "energy_offshore_kj": 102.5,
-          "energy_shore_kj": 53.5
-        },
-        {
-          "time": "2026-12-25T04:00:00-06:00",
-          "temp_c": 26.2,
-          "rh_pct": 72.0,
-          "wind_ms": 3.04,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1008.7,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.32,
-          "wbgt_shade_c": 23.32,
-          "swell_m": 0.66,
-          "swell_period_s": 10.9,
-          "energy_offshore_kj": 101.6,
-          "energy_shore_kj": 53.02
-        },
-        {
-          "time": "2026-12-25T05:00:00-06:00",
-          "temp_c": 25.8,
-          "rh_pct": 72.0,
-          "wind_ms": 3.05,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1009.2,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 22.94,
-          "wbgt_shade_c": 22.94,
-          "swell_m": 0.66,
-          "swell_period_s": 10.9,
-          "energy_offshore_kj": 101.6,
-          "energy_shore_kj": 53.02
-        },
-        {
-          "time": "2026-12-25T06:00:00-06:00",
-          "temp_c": 25.4,
-          "rh_pct": 72.0,
-          "wind_ms": 3.07,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1010.0,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 22.55,
-          "wbgt_shade_c": 22.55,
-          "swell_m": 0.66,
-          "swell_period_s": 10.9,
-          "energy_offshore_kj": 101.6,
-          "energy_shore_kj": 53.02
-        },
-        {
-          "time": "2026-12-25T07:00:00-06:00",
-          "temp_c": 28.0,
-          "rh_pct": 62.0,
-          "wind_ms": 4.56,
-          "shortwave_wm2": 85.0,
-          "pressure_hpa": 1010.2,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 0.4,
-          "wbgt_sun_c": 24.75,
-          "wbgt_shade_c": 23.89,
-          "swell_m": 0.64,
-          "swell_period_s": 10.9,
-          "energy_offshore_kj": 95.5,
-          "energy_shore_kj": 18.17
-        },
-        {
-          "time": "2026-12-25T08:00:00-06:00",
-          "temp_c": 30.5,
-          "rh_pct": 54.0,
-          "wind_ms": 4.34,
-          "shortwave_wm2": 304.0,
-          "pressure_hpa": 1010.8,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 1.9,
-          "wbgt_sun_c": 27.15,
-          "wbgt_shade_c": 25.16,
-          "swell_m": 0.6,
-          "swell_period_s": 10.95,
-          "energy_offshore_kj": 84.7,
-          "energy_shore_kj": 7.84
-        },
-        {
-          "time": "2026-12-25T09:00:00-06:00",
-          "temp_c": 32.4,
-          "rh_pct": 48.0,
-          "wind_ms": 3.83,
-          "shortwave_wm2": 527.0,
-          "pressure_hpa": 1010.8,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 3.85,
-          "wbgt_sun_c": 28.91,
-          "wbgt_shade_c": 26.01,
-          "swell_m": 0.58,
-          "swell_period_s": 10.95,
-          "energy_offshore_kj": 79.2,
-          "energy_shore_kj": 7.32
-        },
-        {
-          "time": "2026-12-25T10:00:00-06:00",
-          "temp_c": 33.8,
-          "rh_pct": 43.0,
-          "wind_ms": 2.63,
-          "shortwave_wm2": 709.0,
-          "pressure_hpa": 1010.6,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 5.7,
-          "wbgt_sun_c": 30.39,
-          "wbgt_shade_c": 26.47,
-          "swell_m": 0.58,
-          "swell_period_s": 10.9,
-          "energy_offshore_kj": 78.4,
-          "energy_shore_kj": 7.26
-        },
-        {
-          "time": "2026-12-25T11:00:00-06:00",
-          "temp_c": 35.0,
-          "rh_pct": 38.0,
-          "wind_ms": 1.69,
-          "shortwave_wm2": 830.0,
-          "pressure_hpa": 1009.9,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 7.05,
-          "wbgt_sun_c": 31.8,
-          "wbgt_shade_c": 26.67,
-          "swell_m": 0.56,
-          "swell_period_s": 10.85,
-          "energy_offshore_kj": 72.4,
-          "energy_shore_kj": 6.7
-        },
-        {
-          "time": "2026-12-25T12:00:00-06:00",
-          "temp_c": 35.8,
-          "rh_pct": 38.0,
-          "wind_ms": 1.03,
-          "shortwave_wm2": 882.0,
-          "pressure_hpa": 1009.6,
-          "cloud_pct": 2.0,
-          "precip_mm": 0.0,
-          "uv": 7.65,
-          "wbgt_sun_c": 33.76,
-          "wbgt_shade_c": 27.38,
-          "swell_m": 0.56,
-          "swell_period_s": 10.8,
-          "energy_offshore_kj": 71.8,
-          "energy_shore_kj": 18.48
-        },
-        {
-          "time": "2026-12-25T13:00:00-06:00",
-          "temp_c": 35.3,
-          "rh_pct": 38.0,
-          "wind_ms": 0.36,
-          "shortwave_wm2": 857.0,
-          "pressure_hpa": 1008.3,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 7.4,
-          "wbgt_sun_c": 36.35,
-          "wbgt_shade_c": 27.04,
-          "swell_m": 0.56,
-          "swell_period_s": 10.8,
-          "energy_offshore_kj": 71.8,
-          "energy_shore_kj": 33.05
-        },
-        {
-          "time": "2026-12-25T14:00:00-06:00",
-          "temp_c": 35.2,
-          "rh_pct": 38.0,
-          "wind_ms": 1.01,
-          "shortwave_wm2": 761.0,
-          "pressure_hpa": 1007.6,
-          "cloud_pct": 2.0,
-          "precip_mm": 0.0,
-          "uv": 6.35,
-          "wbgt_sun_c": 32.88,
-          "wbgt_shade_c": 26.86,
-          "swell_m": 0.54,
-          "swell_period_s": 10.8,
-          "energy_offshore_kj": 66.7,
-          "energy_shore_kj": 29.77
-        },
-        {
-          "time": "2026-12-25T15:00:00-06:00",
-          "temp_c": 35.0,
-          "rh_pct": 37.0,
-          "wind_ms": 1.1,
-          "shortwave_wm2": 602.0,
-          "pressure_hpa": 1007.1,
-          "cloud_pct": 4.0,
-          "precip_mm": 0.0,
-          "uv": 4.65,
-          "wbgt_sun_c": 31.68,
-          "wbgt_shade_c": 26.51,
-          "swell_m": 0.54,
-          "swell_period_s": 10.75,
-          "energy_offshore_kj": 66.1,
-          "energy_shore_kj": 29.49
-        },
-        {
-          "time": "2026-12-25T16:00:00-06:00",
-          "temp_c": 33.8,
-          "rh_pct": 40.0,
-          "wind_ms": 3.5,
-          "shortwave_wm2": 389.0,
-          "pressure_hpa": 1007.2,
-          "cloud_pct": 2.0,
-          "precip_mm": 0.0,
-          "uv": 2.7,
-          "wbgt_sun_c": 28.49,
-          "wbgt_shade_c": 25.98,
-          "swell_m": 0.54,
-          "swell_period_s": 10.65,
-          "energy_offshore_kj": 64.9,
-          "energy_shore_kj": 28.95
-        },
-        {
-          "time": "2026-12-25T17:00:00-06:00",
-          "temp_c": 31.8,
-          "rh_pct": 45.0,
-          "wind_ms": 4.72,
-          "shortwave_wm2": 166.0,
-          "pressure_hpa": 1007.6,
-          "cloud_pct": 2.0,
-          "precip_mm": 0.0,
-          "uv": 0.95,
-          "wbgt_sun_c": 26.35,
-          "wbgt_shade_c": 25.04,
-          "swell_m": 0.52,
-          "swell_period_s": 10.5,
-          "energy_offshore_kj": 58.5,
-          "energy_shore_kj": 25.21
-        },
-        {
-          "time": "2026-12-25T18:00:00-06:00",
-          "temp_c": 30.5,
-          "rh_pct": 48.0,
-          "wind_ms": 5.44,
-          "shortwave_wm2": 11.0,
-          "pressure_hpa": 1008.1,
-          "cloud_pct": 2.0,
-          "precip_mm": 0.0,
-          "uv": 0.05,
-          "wbgt_sun_c": 24.4,
-          "wbgt_shade_c": 24.34,
-          "swell_m": 0.52,
-          "swell_period_s": 10.35,
-          "energy_offshore_kj": 56.8,
-          "energy_shore_kj": 24.49
-        },
-        {
-          "time": "2026-12-25T19:00:00-06:00",
-          "temp_c": 29.4,
-          "rh_pct": 52.0,
-          "wind_ms": 5.93,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1009.1,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.91,
-          "wbgt_shade_c": 23.91,
-          "swell_m": 0.5,
-          "swell_period_s": 10.25,
-          "energy_offshore_kj": 51.5,
-          "energy_shore_kj": 21.39
-        },
-        {
-          "time": "2026-12-25T20:00:00-06:00",
-          "temp_c": 28.7,
-          "rh_pct": 56.0,
-          "wind_ms": 6.25,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1009.8,
-          "cloud_pct": 1.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.8,
-          "wbgt_shade_c": 23.8,
-          "swell_m": 0.5,
-          "swell_period_s": 10.15,
-          "energy_offshore_kj": 50.5,
-          "energy_shore_kj": 6.32
-        },
-        {
-          "time": "2026-12-25T21:00:00-06:00",
-          "temp_c": 28.2,
-          "rh_pct": 60.0,
-          "wind_ms": 5.91,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1010.4,
-          "cloud_pct": 17.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.84,
-          "wbgt_shade_c": 23.84,
-          "swell_m": 0.48,
-          "swell_period_s": 10.15,
-          "energy_offshore_kj": 46.6,
-          "energy_shore_kj": 4.31
-        },
-        {
-          "time": "2026-12-25T22:00:00-06:00",
-          "temp_c": 27.6,
-          "rh_pct": 64.0,
-          "wind_ms": 5.57,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1010.9,
-          "cloud_pct": 13.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.76,
-          "wbgt_shade_c": 23.76,
-          "swell_m": 0.48,
-          "swell_period_s": 10.25,
-          "energy_offshore_kj": 47.5,
-          "energy_shore_kj": 4.39
-        },
-        {
-          "time": "2026-12-25T23:00:00-06:00",
-          "temp_c": 27.3,
-          "rh_pct": 66.0,
-          "wind_ms": 3.98,
-          "shortwave_wm2": 0.0,
-          "pressure_hpa": 1010.8,
-          "cloud_pct": 5.0,
-          "precip_mm": 0.0,
-          "uv": 0.0,
-          "wbgt_sun_c": 23.7,
-          "wbgt_shade_c": 23.7,
-          "swell_m": 0.48,
-          "swell_period_s": 10.45,
-          "energy_offshore_kj": 49.4,
-          "energy_shore_kj": 4.57
-        }
-      ]
-    },
     {
       "date": "2026-12-26",
       "weekday": "Sat",
@@ -2405,7 +1245,7 @@
           "pressure_hpa": 1012.2,
           "cloud_pct": 1.0,
           "precip_mm": 0.0,
-          "uv": 1.85,
+          "uv": 1.9,
           "wbgt_sun_c": 27.03,
           "wbgt_shade_c": 24.24,
           "swell_m": 0.48,
@@ -3633,7 +2473,7 @@
           "pressure_hpa": 1008.1,
           "cloud_pct": 2.0,
           "precip_mm": 0.0,
-          "uv": 7.7,
+          "uv": 7.65,
           "wbgt_sun_c": 31.24,
           "wbgt_shade_c": 27.22,
           "swell_m": 0.56,
@@ -4767,7 +3607,7 @@
           "pressure_hpa": 1009.1,
           "cloud_pct": 4.0,
           "precip_mm": 0.0,
-          "uv": 7.0,
+          "uv": 6.95,
           "wbgt_sun_c": 31.82,
           "wbgt_shade_c": 26.77,
           "swell_m": 0.58,
@@ -4784,7 +3624,7 @@
           "pressure_hpa": 1007.9,
           "cloud_pct": 5.0,
           "precip_mm": 0.0,
-          "uv": 7.65,
+          "uv": 7.5,
           "wbgt_sun_c": 33.46,
           "wbgt_shade_c": 26.95,
           "swell_m": 0.58,
@@ -4801,7 +3641,7 @@
           "pressure_hpa": 1006.9,
           "cloud_pct": 9.0,
           "precip_mm": 0.0,
-          "uv": 7.4,
+          "uv": 7.05,
           "wbgt_sun_c": 31.0,
           "wbgt_shade_c": 27.07,
           "swell_m": 0.58,
@@ -4818,7 +3658,7 @@
           "pressure_hpa": 1006.0,
           "cloud_pct": 7.0,
           "precip_mm": 0.0,
-          "uv": 6.4,
+          "uv": 6.1,
           "wbgt_sun_c": 30.41,
           "wbgt_shade_c": 26.87,
           "swell_m": 0.58,
@@ -5872,7 +4712,7 @@
           "pressure_hpa": 1011.0,
           "cloud_pct": 2.0,
           "precip_mm": 0.0,
-          "uv": 1.8,
+          "uv": 1.85,
           "wbgt_sun_c": 27.43,
           "wbgt_shade_c": 25.08,
           "swell_m": 0.52,
@@ -5889,7 +4729,7 @@
           "pressure_hpa": 1011.2,
           "cloud_pct": 1.0,
           "precip_mm": 0.0,
-          "uv": 3.8,
+          "uv": 3.75,
           "wbgt_sun_c": 29.7,
           "wbgt_shade_c": 26.01,
           "swell_m": 0.52,
@@ -5991,7 +4831,7 @@
           "pressure_hpa": 1006.5,
           "cloud_pct": 11.0,
           "precip_mm": 0.0,
-          "uv": 4.7,
+          "uv": 4.6,
           "wbgt_sun_c": 29.87,
           "wbgt_shade_c": 26.66,
           "swell_m": 0.52,
@@ -6008,7 +4848,7 @@
           "pressure_hpa": 1006.5,
           "cloud_pct": 9.0,
           "precip_mm": 0.0,
-          "uv": 2.5,
+          "uv": 2.75,
           "wbgt_sun_c": 29.13,
           "wbgt_shade_c": 26.44,
           "swell_m": 0.54,
@@ -6025,7 +4865,7 @@
           "pressure_hpa": 1006.8,
           "cloud_pct": 5.0,
           "precip_mm": 0.0,
-          "uv": 0.7,
+          "uv": 0.9,
           "wbgt_sun_c": 28.05,
           "wbgt_shade_c": 26.21,
           "swell_m": 0.56,
@@ -7117,7 +5957,7 @@
           "pressure_hpa": 1008.8,
           "cloud_pct": 17.0,
           "precip_mm": 0.0,
-          "uv": 7.5,
+          "uv": 7.4,
           "wbgt_sun_c": 31.01,
           "wbgt_shade_c": 27.56,
           "swell_m": 0.6,
@@ -7168,7 +6008,7 @@
           "pressure_hpa": 1008.0,
           "cloud_pct": 33.0,
           "precip_mm": 0.0,
-          "uv": 2.75,
+          "uv": 2.7,
           "wbgt_sun_c": 28.82,
           "wbgt_shade_c": 26.18,
           "swell_m": 0.58,
@@ -7185,7 +6025,7 @@
           "pressure_hpa": 1008.4,
           "cloud_pct": 21.0,
           "precip_mm": 0.0,
-          "uv": 1.15,
+          "uv": 0.9,
           "wbgt_sun_c": 27.6,
           "wbgt_shade_c": 25.58,
           "swell_m": 0.6,
@@ -8273,7 +7113,7 @@
           "pressure_hpa": 1010.3,
           "cloud_pct": 93.0,
           "precip_mm": 0.1,
-          "uv": 7.55,
+          "uv": 7.65,
           "wbgt_sun_c": 30.31,
           "wbgt_shade_c": 27.09,
           "swell_m": 0.66,
@@ -8307,7 +7147,7 @@
           "pressure_hpa": 1010.0,
           "cloud_pct": 61.0,
           "precip_mm": 0.1,
-          "uv": 4.65,
+          "uv": 4.55,
           "wbgt_sun_c": 30.88,
           "wbgt_shade_c": 27.14,
           "swell_m": 0.66,
@@ -8324,7 +7164,7 @@
           "pressure_hpa": 1009.8,
           "cloud_pct": 41.0,
           "precip_mm": 0.1,
-          "uv": 2.6,
+          "uv": 2.45,
           "wbgt_sun_c": 31.47,
           "wbgt_shade_c": 27.05,
           "swell_m": 0.66,
@@ -8341,7 +7181,7 @@
           "pressure_hpa": 1009.7,
           "cloud_pct": 24.0,
           "precip_mm": 0.1,
-          "uv": 1.1,
+          "uv": 1.0,
           "wbgt_sun_c": 30.24,
           "wbgt_shade_c": 26.69,
           "swell_m": 0.66,
@@ -8450,6 +7290,1170 @@
           "swell_period_s": 9.0,
           "energy_offshore_kj": 69.2,
           "energy_shore_kj": 36.14
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "weekday": "Fri",
+      "sunrise": "2027-01-01T05:58:00-06:00",
+      "sunset": "2027-01-01T17:32:00-06:00",
+      "data_kind": "forecast",
+      "precip_mm": 0.0,
+      "precip_off_axis_mm": 0.0,
+      "cloud_daylight_mean_pct": 16,
+      "energy_median_kj": 78.7,
+      "wave_word": "big",
+      "reef_shelters": [
+        {
+          "start": "2027-01-01T13:27:00-06:00",
+          "end": "2027-01-01T17:29:00-06:00"
+        }
+      ],
+      "tide_extrema": [
+        {
+          "time": "2027-01-01T03:17:00-06:00",
+          "type": "low",
+          "ft": 1.24
+        },
+        {
+          "time": "2027-01-01T09:29:00-06:00",
+          "type": "high",
+          "ft": 7.47
+        },
+        {
+          "time": "2027-01-01T15:27:00-06:00",
+          "type": "low",
+          "ft": 1.48
+        },
+        {
+          "time": "2027-01-01T21:58:00-06:00",
+          "type": "high",
+          "ft": 8.32
+        }
+      ],
+      "windows": {
+        "beach": [
+          {
+            "start": "2027-01-01T06:15:00-06:00",
+            "end": "2027-01-01T10:55:00-06:00"
+          },
+          {
+            "start": "2027-01-01T13:50:00-06:00",
+            "end": "2027-01-01T17:00:00-06:00"
+          }
+        ],
+        "soccer_sun": [
+          {
+            "start": "2027-01-01T06:15:00-06:00",
+            "end": "2027-01-01T08:45:00-06:00"
+          },
+          {
+            "start": "2027-01-01T16:35:00-06:00",
+            "end": "2027-01-01T17:00:00-06:00"
+          }
+        ],
+        "soccer_shade": [
+          {
+            "start": "2027-01-01T06:15:00-06:00",
+            "end": "2027-01-01T17:00:00-06:00"
+          }
+        ],
+        "pool": [
+          {
+            "start": "2027-01-01T06:15:00-06:00",
+            "end": "2027-01-01T17:00:00-06:00"
+          }
+        ],
+        "jungle": [
+          {
+            "start": "2027-01-01T06:15:00-06:00",
+            "end": "2027-01-01T17:00:00-06:00"
+          }
+        ],
+        "beach_low": []
+      },
+      "calm_windows": [
+        {
+          "start": "2027-01-01T13:55:00-06:00",
+          "end": "2027-01-01T16:55:00-06:00"
+        }
+      ],
+      "sea": [
+        {
+          "time": "2027-01-01T06:00:00-06:00",
+          "energy_offshore_kj": 69.24,
+          "energy_shore_kj": 22.28
+        },
+        {
+          "time": "2027-01-01T06:05:00-06:00",
+          "energy_offshore_kj": 69.24,
+          "energy_shore_kj": 23.71
+        },
+        {
+          "time": "2027-01-01T06:10:00-06:00",
+          "energy_offshore_kj": 69.24,
+          "energy_shore_kj": 25.2
+        },
+        {
+          "time": "2027-01-01T06:15:00-06:00",
+          "energy_offshore_kj": 69.24,
+          "energy_shore_kj": 26.77
+        },
+        {
+          "time": "2027-01-01T06:20:00-06:00",
+          "energy_offshore_kj": 69.24,
+          "energy_shore_kj": 28.4
+        },
+        {
+          "time": "2027-01-01T06:25:00-06:00",
+          "energy_offshore_kj": 69.24,
+          "energy_shore_kj": 30.09
+        },
+        {
+          "time": "2027-01-01T06:30:00-06:00",
+          "energy_offshore_kj": 69.24,
+          "energy_shore_kj": 31.85
+        },
+        {
+          "time": "2027-01-01T06:35:00-06:00",
+          "energy_offshore_kj": 69.18,
+          "energy_shore_kj": 33.63
+        },
+        {
+          "time": "2027-01-01T06:40:00-06:00",
+          "energy_offshore_kj": 69.11,
+          "energy_shore_kj": 35.46
+        },
+        {
+          "time": "2027-01-01T06:45:00-06:00",
+          "energy_offshore_kj": 69.05,
+          "energy_shore_kj": 36.04
+        },
+        {
+          "time": "2027-01-01T06:50:00-06:00",
+          "energy_offshore_kj": 68.99,
+          "energy_shore_kj": 36.01
+        },
+        {
+          "time": "2027-01-01T06:55:00-06:00",
+          "energy_offshore_kj": 68.92,
+          "energy_shore_kj": 35.98
+        },
+        {
+          "time": "2027-01-01T07:00:00-06:00",
+          "energy_offshore_kj": 68.86,
+          "energy_shore_kj": 35.94
+        },
+        {
+          "time": "2027-01-01T07:05:00-06:00",
+          "energy_offshore_kj": 68.79,
+          "energy_shore_kj": 35.91
+        },
+        {
+          "time": "2027-01-01T07:10:00-06:00",
+          "energy_offshore_kj": 68.73,
+          "energy_shore_kj": 35.88
+        },
+        {
+          "time": "2027-01-01T07:15:00-06:00",
+          "energy_offshore_kj": 68.67,
+          "energy_shore_kj": 35.84
+        },
+        {
+          "time": "2027-01-01T07:20:00-06:00",
+          "energy_offshore_kj": 68.6,
+          "energy_shore_kj": 35.81
+        },
+        {
+          "time": "2027-01-01T07:25:00-06:00",
+          "energy_offshore_kj": 68.54,
+          "energy_shore_kj": 35.78
+        },
+        {
+          "time": "2027-01-01T07:30:00-06:00",
+          "energy_offshore_kj": 68.47,
+          "energy_shore_kj": 35.74
+        },
+        {
+          "time": "2027-01-01T07:35:00-06:00",
+          "energy_offshore_kj": 68.41,
+          "energy_shore_kj": 35.71
+        },
+        {
+          "time": "2027-01-01T07:40:00-06:00",
+          "energy_offshore_kj": 68.35,
+          "energy_shore_kj": 35.68
+        },
+        {
+          "time": "2027-01-01T07:45:00-06:00",
+          "energy_offshore_kj": 68.28,
+          "energy_shore_kj": 35.64
+        },
+        {
+          "time": "2027-01-01T07:50:00-06:00",
+          "energy_offshore_kj": 68.22,
+          "energy_shore_kj": 35.61
+        },
+        {
+          "time": "2027-01-01T07:55:00-06:00",
+          "energy_offshore_kj": 68.16,
+          "energy_shore_kj": 35.58
+        },
+        {
+          "time": "2027-01-01T08:00:00-06:00",
+          "energy_offshore_kj": 68.09,
+          "energy_shore_kj": 35.54
+        },
+        {
+          "time": "2027-01-01T08:05:00-06:00",
+          "energy_offshore_kj": 68.03,
+          "energy_shore_kj": 35.51
+        },
+        {
+          "time": "2027-01-01T08:10:00-06:00",
+          "energy_offshore_kj": 67.97,
+          "energy_shore_kj": 35.48
+        },
+        {
+          "time": "2027-01-01T08:15:00-06:00",
+          "energy_offshore_kj": 67.9,
+          "energy_shore_kj": 35.45
+        },
+        {
+          "time": "2027-01-01T08:20:00-06:00",
+          "energy_offshore_kj": 67.84,
+          "energy_shore_kj": 35.41
+        },
+        {
+          "time": "2027-01-01T08:25:00-06:00",
+          "energy_offshore_kj": 67.77,
+          "energy_shore_kj": 35.38
+        },
+        {
+          "time": "2027-01-01T08:30:00-06:00",
+          "energy_offshore_kj": 67.71,
+          "energy_shore_kj": 35.35
+        },
+        {
+          "time": "2027-01-01T08:35:00-06:00",
+          "energy_offshore_kj": 67.84,
+          "energy_shore_kj": 35.41
+        },
+        {
+          "time": "2027-01-01T08:40:00-06:00",
+          "energy_offshore_kj": 67.97,
+          "energy_shore_kj": 35.48
+        },
+        {
+          "time": "2027-01-01T08:45:00-06:00",
+          "energy_offshore_kj": 68.09,
+          "energy_shore_kj": 35.55
+        },
+        {
+          "time": "2027-01-01T08:50:00-06:00",
+          "energy_offshore_kj": 68.22,
+          "energy_shore_kj": 35.61
+        },
+        {
+          "time": "2027-01-01T08:55:00-06:00",
+          "energy_offshore_kj": 68.35,
+          "energy_shore_kj": 35.68
+        },
+        {
+          "time": "2027-01-01T09:00:00-06:00",
+          "energy_offshore_kj": 68.48,
+          "energy_shore_kj": 35.75
+        },
+        {
+          "time": "2027-01-01T09:05:00-06:00",
+          "energy_offshore_kj": 68.6,
+          "energy_shore_kj": 35.81
+        },
+        {
+          "time": "2027-01-01T09:10:00-06:00",
+          "energy_offshore_kj": 68.73,
+          "energy_shore_kj": 35.88
+        },
+        {
+          "time": "2027-01-01T09:15:00-06:00",
+          "energy_offshore_kj": 68.86,
+          "energy_shore_kj": 35.94
+        },
+        {
+          "time": "2027-01-01T09:20:00-06:00",
+          "energy_offshore_kj": 68.99,
+          "energy_shore_kj": 36.01
+        },
+        {
+          "time": "2027-01-01T09:25:00-06:00",
+          "energy_offshore_kj": 69.11,
+          "energy_shore_kj": 36.08
+        },
+        {
+          "time": "2027-01-01T09:30:00-06:00",
+          "energy_offshore_kj": 69.24,
+          "energy_shore_kj": 36.14
+        },
+        {
+          "time": "2027-01-01T09:35:00-06:00",
+          "energy_offshore_kj": 69.39,
+          "energy_shore_kj": 36.16
+        },
+        {
+          "time": "2027-01-01T09:40:00-06:00",
+          "energy_offshore_kj": 69.54,
+          "energy_shore_kj": 36.17
+        },
+        {
+          "time": "2027-01-01T09:45:00-06:00",
+          "energy_offshore_kj": 69.69,
+          "energy_shore_kj": 36.19
+        },
+        {
+          "time": "2027-01-01T09:50:00-06:00",
+          "energy_offshore_kj": 69.84,
+          "energy_shore_kj": 36.2
+        },
+        {
+          "time": "2027-01-01T09:55:00-06:00",
+          "energy_offshore_kj": 69.98,
+          "energy_shore_kj": 36.21
+        },
+        {
+          "time": "2027-01-01T10:00:00-06:00",
+          "energy_offshore_kj": 70.13,
+          "energy_shore_kj": 36.22
+        },
+        {
+          "time": "2027-01-01T10:05:00-06:00",
+          "energy_offshore_kj": 70.28,
+          "energy_shore_kj": 36.24
+        },
+        {
+          "time": "2027-01-01T10:10:00-06:00",
+          "energy_offshore_kj": 70.43,
+          "energy_shore_kj": 36.25
+        },
+        {
+          "time": "2027-01-01T10:15:00-06:00",
+          "energy_offshore_kj": 70.58,
+          "energy_shore_kj": 36.26
+        },
+        {
+          "time": "2027-01-01T10:20:00-06:00",
+          "energy_offshore_kj": 70.73,
+          "energy_shore_kj": 36.27
+        },
+        {
+          "time": "2027-01-01T10:25:00-06:00",
+          "energy_offshore_kj": 70.88,
+          "energy_shore_kj": 36.28
+        },
+        {
+          "time": "2027-01-01T10:30:00-06:00",
+          "energy_offshore_kj": 71.02,
+          "energy_shore_kj": 36.28
+        },
+        {
+          "time": "2027-01-01T10:35:00-06:00",
+          "energy_offshore_kj": 71.74,
+          "energy_shore_kj": 36.65
+        },
+        {
+          "time": "2027-01-01T10:40:00-06:00",
+          "energy_offshore_kj": 72.45,
+          "energy_shore_kj": 37.01
+        },
+        {
+          "time": "2027-01-01T10:45:00-06:00",
+          "energy_offshore_kj": 73.16,
+          "energy_shore_kj": 37.38
+        },
+        {
+          "time": "2027-01-01T10:50:00-06:00",
+          "energy_offshore_kj": 73.88,
+          "energy_shore_kj": 37.74
+        },
+        {
+          "time": "2027-01-01T10:55:00-06:00",
+          "energy_offshore_kj": 74.59,
+          "energy_shore_kj": 38.11
+        },
+        {
+          "time": "2027-01-01T11:00:00-06:00",
+          "energy_offshore_kj": 75.3,
+          "energy_shore_kj": 38.47
+        },
+        {
+          "time": "2027-01-01T11:05:00-06:00",
+          "energy_offshore_kj": 76.01,
+          "energy_shore_kj": 38.83
+        },
+        {
+          "time": "2027-01-01T11:10:00-06:00",
+          "energy_offshore_kj": 76.73,
+          "energy_shore_kj": 39.2
+        },
+        {
+          "time": "2027-01-01T11:15:00-06:00",
+          "energy_offshore_kj": 77.44,
+          "energy_shore_kj": 39.56
+        },
+        {
+          "time": "2027-01-01T11:20:00-06:00",
+          "energy_offshore_kj": 78.15,
+          "energy_shore_kj": 39.93
+        },
+        {
+          "time": "2027-01-01T11:25:00-06:00",
+          "energy_offshore_kj": 78.87,
+          "energy_shore_kj": 40.29
+        },
+        {
+          "time": "2027-01-01T11:30:00-06:00",
+          "energy_offshore_kj": 79.58,
+          "energy_shore_kj": 40.66
+        },
+        {
+          "time": "2027-01-01T11:35:00-06:00",
+          "energy_offshore_kj": 79.68,
+          "energy_shore_kj": 40.63
+        },
+        {
+          "time": "2027-01-01T11:40:00-06:00",
+          "energy_offshore_kj": 79.78,
+          "energy_shore_kj": 40.61
+        },
+        {
+          "time": "2027-01-01T11:45:00-06:00",
+          "energy_offshore_kj": 79.89,
+          "energy_shore_kj": 40.58
+        },
+        {
+          "time": "2027-01-01T11:50:00-06:00",
+          "energy_offshore_kj": 79.99,
+          "energy_shore_kj": 40.56
+        },
+        {
+          "time": "2027-01-01T11:55:00-06:00",
+          "energy_offshore_kj": 80.09,
+          "energy_shore_kj": 40.53
+        },
+        {
+          "time": "2027-01-01T12:00:00-06:00",
+          "energy_offshore_kj": 80.19,
+          "energy_shore_kj": 40.51
+        },
+        {
+          "time": "2027-01-01T12:05:00-06:00",
+          "energy_offshore_kj": 80.3,
+          "energy_shore_kj": 40.48
+        },
+        {
+          "time": "2027-01-01T12:10:00-06:00",
+          "energy_offshore_kj": 80.4,
+          "energy_shore_kj": 40.45
+        },
+        {
+          "time": "2027-01-01T12:15:00-06:00",
+          "energy_offshore_kj": 80.5,
+          "energy_shore_kj": 40.42
+        },
+        {
+          "time": "2027-01-01T12:20:00-06:00",
+          "energy_offshore_kj": 80.6,
+          "energy_shore_kj": 40.4
+        },
+        {
+          "time": "2027-01-01T12:25:00-06:00",
+          "energy_offshore_kj": 80.71,
+          "energy_shore_kj": 40.37
+        },
+        {
+          "time": "2027-01-01T12:30:00-06:00",
+          "energy_offshore_kj": 80.81,
+          "energy_shore_kj": 38.86
+        },
+        {
+          "time": "2027-01-01T12:35:00-06:00",
+          "energy_offshore_kj": 80.94,
+          "energy_shore_kj": 36.68
+        },
+        {
+          "time": "2027-01-01T12:40:00-06:00",
+          "energy_offshore_kj": 81.07,
+          "energy_shore_kj": 34.58
+        },
+        {
+          "time": "2027-01-01T12:45:00-06:00",
+          "energy_offshore_kj": 81.2,
+          "energy_shore_kj": 32.56
+        },
+        {
+          "time": "2027-01-01T12:50:00-06:00",
+          "energy_offshore_kj": 81.33,
+          "energy_shore_kj": 30.63
+        },
+        {
+          "time": "2027-01-01T12:55:00-06:00",
+          "energy_offshore_kj": 81.46,
+          "energy_shore_kj": 28.8
+        },
+        {
+          "time": "2027-01-01T13:00:00-06:00",
+          "energy_offshore_kj": 81.59,
+          "energy_shore_kj": 27.05
+        },
+        {
+          "time": "2027-01-01T13:05:00-06:00",
+          "energy_offshore_kj": 81.72,
+          "energy_shore_kj": 25.4
+        },
+        {
+          "time": "2027-01-01T13:10:00-06:00",
+          "energy_offshore_kj": 81.85,
+          "energy_shore_kj": 23.84
+        },
+        {
+          "time": "2027-01-01T13:15:00-06:00",
+          "energy_offshore_kj": 81.99,
+          "energy_shore_kj": 22.38
+        },
+        {
+          "time": "2027-01-01T13:20:00-06:00",
+          "energy_offshore_kj": 82.12,
+          "energy_shore_kj": 21.01
+        },
+        {
+          "time": "2027-01-01T13:25:00-06:00",
+          "energy_offshore_kj": 82.25,
+          "energy_shore_kj": 19.73
+        },
+        {
+          "time": "2027-01-01T13:30:00-06:00",
+          "energy_offshore_kj": 82.38,
+          "energy_shore_kj": 18.55
+        },
+        {
+          "time": "2027-01-01T13:35:00-06:00",
+          "energy_offshore_kj": 82.25,
+          "energy_shore_kj": 17.39
+        },
+        {
+          "time": "2027-01-01T13:40:00-06:00",
+          "energy_offshore_kj": 82.12,
+          "energy_shore_kj": 16.33
+        },
+        {
+          "time": "2027-01-01T13:45:00-06:00",
+          "energy_offshore_kj": 81.99,
+          "energy_shore_kj": 15.36
+        },
+        {
+          "time": "2027-01-01T13:50:00-06:00",
+          "energy_offshore_kj": 81.85,
+          "energy_shore_kj": 14.48
+        },
+        {
+          "time": "2027-01-01T13:55:00-06:00",
+          "energy_offshore_kj": 81.72,
+          "energy_shore_kj": 13.67
+        },
+        {
+          "time": "2027-01-01T14:00:00-06:00",
+          "energy_offshore_kj": 81.59,
+          "energy_shore_kj": 12.95
+        },
+        {
+          "time": "2027-01-01T14:05:00-06:00",
+          "energy_offshore_kj": 81.46,
+          "energy_shore_kj": 12.29
+        },
+        {
+          "time": "2027-01-01T14:10:00-06:00",
+          "energy_offshore_kj": 81.33,
+          "energy_shore_kj": 11.71
+        },
+        {
+          "time": "2027-01-01T14:15:00-06:00",
+          "energy_offshore_kj": 81.2,
+          "energy_shore_kj": 11.19
+        },
+        {
+          "time": "2027-01-01T14:20:00-06:00",
+          "energy_offshore_kj": 81.07,
+          "energy_shore_kj": 10.72
+        },
+        {
+          "time": "2027-01-01T14:25:00-06:00",
+          "energy_offshore_kj": 80.94,
+          "energy_shore_kj": 10.31
+        },
+        {
+          "time": "2027-01-01T14:30:00-06:00",
+          "energy_offshore_kj": 80.81,
+          "energy_shore_kj": 9.95
+        },
+        {
+          "time": "2027-01-01T14:35:00-06:00",
+          "energy_offshore_kj": 80.87,
+          "energy_shore_kj": 9.66
+        },
+        {
+          "time": "2027-01-01T14:40:00-06:00",
+          "energy_offshore_kj": 80.94,
+          "energy_shore_kj": 9.42
+        },
+        {
+          "time": "2027-01-01T14:45:00-06:00",
+          "energy_offshore_kj": 81.0,
+          "energy_shore_kj": 9.2
+        },
+        {
+          "time": "2027-01-01T14:50:00-06:00",
+          "energy_offshore_kj": 81.07,
+          "energy_shore_kj": 9.02
+        },
+        {
+          "time": "2027-01-01T14:55:00-06:00",
+          "energy_offshore_kj": 81.13,
+          "energy_shore_kj": 8.88
+        },
+        {
+          "time": "2027-01-01T15:00:00-06:00",
+          "energy_offshore_kj": 81.2,
+          "energy_shore_kj": 8.75
+        },
+        {
+          "time": "2027-01-01T15:05:00-06:00",
+          "energy_offshore_kj": 81.26,
+          "energy_shore_kj": 8.66
+        },
+        {
+          "time": "2027-01-01T15:10:00-06:00",
+          "energy_offshore_kj": 81.33,
+          "energy_shore_kj": 8.59
+        },
+        {
+          "time": "2027-01-01T15:15:00-06:00",
+          "energy_offshore_kj": 81.4,
+          "energy_shore_kj": 8.54
+        },
+        {
+          "time": "2027-01-01T15:20:00-06:00",
+          "energy_offshore_kj": 81.46,
+          "energy_shore_kj": 8.51
+        },
+        {
+          "time": "2027-01-01T15:25:00-06:00",
+          "energy_offshore_kj": 81.53,
+          "energy_shore_kj": 8.5
+        },
+        {
+          "time": "2027-01-01T15:30:00-06:00",
+          "energy_offshore_kj": 81.59,
+          "energy_shore_kj": 8.5
+        },
+        {
+          "time": "2027-01-01T15:35:00-06:00",
+          "energy_offshore_kj": 81.99,
+          "energy_shore_kj": 8.57
+        },
+        {
+          "time": "2027-01-01T15:40:00-06:00",
+          "energy_offshore_kj": 82.39,
+          "energy_shore_kj": 8.65
+        },
+        {
+          "time": "2027-01-01T15:45:00-06:00",
+          "energy_offshore_kj": 82.78,
+          "energy_shore_kj": 8.75
+        },
+        {
+          "time": "2027-01-01T15:50:00-06:00",
+          "energy_offshore_kj": 83.18,
+          "energy_shore_kj": 8.88
+        },
+        {
+          "time": "2027-01-01T15:55:00-06:00",
+          "energy_offshore_kj": 83.58,
+          "energy_shore_kj": 9.02
+        },
+        {
+          "time": "2027-01-01T16:00:00-06:00",
+          "energy_offshore_kj": 83.98,
+          "energy_shore_kj": 9.2
+        },
+        {
+          "time": "2027-01-01T16:05:00-06:00",
+          "energy_offshore_kj": 84.38,
+          "energy_shore_kj": 9.4
+        },
+        {
+          "time": "2027-01-01T16:10:00-06:00",
+          "energy_offshore_kj": 84.77,
+          "energy_shore_kj": 9.64
+        },
+        {
+          "time": "2027-01-01T16:15:00-06:00",
+          "energy_offshore_kj": 85.17,
+          "energy_shore_kj": 9.92
+        },
+        {
+          "time": "2027-01-01T16:20:00-06:00",
+          "energy_offshore_kj": 85.57,
+          "energy_shore_kj": 10.23
+        },
+        {
+          "time": "2027-01-01T16:25:00-06:00",
+          "energy_offshore_kj": 85.97,
+          "energy_shore_kj": 10.59
+        },
+        {
+          "time": "2027-01-01T16:30:00-06:00",
+          "energy_offshore_kj": 86.37,
+          "energy_shore_kj": 11.0
+        },
+        {
+          "time": "2027-01-01T16:35:00-06:00",
+          "energy_offshore_kj": 86.36,
+          "energy_shore_kj": 11.42
+        },
+        {
+          "time": "2027-01-01T16:40:00-06:00",
+          "energy_offshore_kj": 86.35,
+          "energy_shore_kj": 11.9
+        },
+        {
+          "time": "2027-01-01T16:45:00-06:00",
+          "energy_offshore_kj": 86.34,
+          "energy_shore_kj": 12.45
+        },
+        {
+          "time": "2027-01-01T16:50:00-06:00",
+          "energy_offshore_kj": 86.33,
+          "energy_shore_kj": 13.06
+        },
+        {
+          "time": "2027-01-01T16:55:00-06:00",
+          "energy_offshore_kj": 86.32,
+          "energy_shore_kj": 13.75
+        },
+        {
+          "time": "2027-01-01T17:00:00-06:00",
+          "energy_offshore_kj": 86.31,
+          "energy_shore_kj": 14.53
+        }
+      ],
+      "hours": [
+        {
+          "time": "2027-01-01T00:00:00-06:00",
+          "temp_c": 27.8,
+          "rh_pct": 63.0,
+          "wind_ms": 7.19,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1010.6,
+          "cloud_pct": 10.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 23.84,
+          "wbgt_shade_c": 23.84,
+          "swell_m": 0.66,
+          "swell_period_s": 9.0,
+          "energy_offshore_kj": 69.2,
+          "energy_shore_kj": 36.14
+        },
+        {
+          "time": "2027-01-01T01:00:00-06:00",
+          "temp_c": 27.5,
+          "rh_pct": 62.0,
+          "wind_ms": 7.6,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1010.7,
+          "cloud_pct": 12.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 23.44,
+          "wbgt_shade_c": 23.44,
+          "swell_m": 0.66,
+          "swell_period_s": 9.0,
+          "energy_offshore_kj": 69.2,
+          "energy_shore_kj": 18.77
+        },
+        {
+          "time": "2027-01-01T02:00:00-06:00",
+          "temp_c": 27.1,
+          "rh_pct": 62.0,
+          "wind_ms": 7.71,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1010.8,
+          "cloud_pct": 15.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 23.08,
+          "wbgt_shade_c": 23.08,
+          "swell_m": 0.66,
+          "swell_period_s": 9.0,
+          "energy_offshore_kj": 69.2,
+          "energy_shore_kj": 8.86
+        },
+        {
+          "time": "2027-01-01T03:00:00-06:00",
+          "temp_c": 26.7,
+          "rh_pct": 63.0,
+          "wind_ms": 7.59,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1010.9,
+          "cloud_pct": 19.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 22.82,
+          "wbgt_shade_c": 22.82,
+          "swell_m": 0.66,
+          "swell_period_s": 9.0,
+          "energy_offshore_kj": 69.2,
+          "energy_shore_kj": 6.69
+        },
+        {
+          "time": "2027-01-01T04:00:00-06:00",
+          "temp_c": 26.3,
+          "rh_pct": 63.0,
+          "wind_ms": 7.36,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1010.9,
+          "cloud_pct": 22.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 22.45,
+          "wbgt_shade_c": 22.45,
+          "swell_m": 0.66,
+          "swell_period_s": 9.0,
+          "energy_offshore_kj": 69.2,
+          "energy_shore_kj": 7.04
+        },
+        {
+          "time": "2027-01-01T05:00:00-06:00",
+          "temp_c": 26.2,
+          "rh_pct": 63.0,
+          "wind_ms": 7.18,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1010.9,
+          "cloud_pct": 25.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 22.36,
+          "wbgt_shade_c": 22.36,
+          "swell_m": 0.66,
+          "swell_period_s": 9.0,
+          "energy_offshore_kj": 69.2,
+          "energy_shore_kj": 10.7
+        },
+        {
+          "time": "2027-01-01T06:00:00-06:00",
+          "temp_c": 26.4,
+          "rh_pct": 61.0,
+          "wind_ms": 7.09,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1010.9,
+          "cloud_pct": 26.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 22.32,
+          "wbgt_shade_c": 22.32,
+          "swell_m": 0.66,
+          "swell_period_s": 9.0,
+          "energy_offshore_kj": 69.2,
+          "energy_shore_kj": 22.28
+        },
+        {
+          "time": "2027-01-01T07:00:00-06:00",
+          "temp_c": 27.2,
+          "rh_pct": 58.0,
+          "wind_ms": 7.09,
+          "shortwave_wm2": 65.0,
+          "pressure_hpa": 1010.9,
+          "cloud_pct": 26.0,
+          "precip_mm": 0.0,
+          "uv": 0.5,
+          "wbgt_sun_c": 23.17,
+          "wbgt_shade_c": 22.69,
+          "swell_m": 0.66,
+          "swell_period_s": 8.95,
+          "energy_offshore_kj": 68.5,
+          "energy_shore_kj": 35.74
+        },
+        {
+          "time": "2027-01-01T08:00:00-06:00",
+          "temp_c": 28.4,
+          "rh_pct": 54.0,
+          "wind_ms": 7.09,
+          "shortwave_wm2": 261.0,
+          "pressure_hpa": 1010.8,
+          "cloud_pct": 24.0,
+          "precip_mm": 0.0,
+          "uv": 2.15,
+          "wbgt_sun_c": 24.71,
+          "wbgt_shade_c": 23.28,
+          "swell_m": 0.66,
+          "swell_period_s": 8.9,
+          "energy_offshore_kj": 67.7,
+          "energy_shore_kj": 35.35
+        },
+        {
+          "time": "2027-01-01T09:00:00-06:00",
+          "temp_c": 29.8,
+          "rh_pct": 49.0,
+          "wind_ms": 7.07,
+          "shortwave_wm2": 447.0,
+          "pressure_hpa": 1010.7,
+          "cloud_pct": 22.0,
+          "precip_mm": 0.0,
+          "uv": 3.95,
+          "wbgt_sun_c": 25.91,
+          "wbgt_shade_c": 23.87,
+          "swell_m": 0.66,
+          "swell_period_s": 9.0,
+          "energy_offshore_kj": 69.2,
+          "energy_shore_kj": 36.14
+        },
+        {
+          "time": "2027-01-01T10:00:00-06:00",
+          "temp_c": 31.2,
+          "rh_pct": 46.0,
+          "wind_ms": 7.07,
+          "shortwave_wm2": 599.0,
+          "pressure_hpa": 1010.5,
+          "cloud_pct": 20.0,
+          "precip_mm": 0.0,
+          "uv": 5.9,
+          "wbgt_sun_c": 27.13,
+          "wbgt_shade_c": 24.67,
+          "swell_m": 0.64,
+          "swell_period_s": 9.4,
+          "energy_offshore_kj": 71.0,
+          "energy_shore_kj": 36.28
+        },
+        {
+          "time": "2027-01-01T11:00:00-06:00",
+          "temp_c": 32.3,
+          "rh_pct": 43.0,
+          "wind_ms": 7.02,
+          "shortwave_wm2": 708.0,
+          "pressure_hpa": 1010.4,
+          "cloud_pct": 17.0,
+          "precip_mm": 0.0,
+          "uv": 7.05,
+          "wbgt_sun_c": 27.9,
+          "wbgt_shade_c": 25.18,
+          "swell_m": 0.64,
+          "swell_period_s": 9.95,
+          "energy_offshore_kj": 79.6,
+          "energy_shore_kj": 40.66
+        },
+        {
+          "time": "2027-01-01T12:00:00-06:00",
+          "temp_c": 32.8,
+          "rh_pct": 41.0,
+          "wind_ms": 6.98,
+          "shortwave_wm2": 764.0,
+          "pressure_hpa": 1010.2,
+          "cloud_pct": 15.0,
+          "precip_mm": 0.0,
+          "uv": 7.5,
+          "wbgt_sun_c": 28.16,
+          "wbgt_shade_c": 25.29,
+          "swell_m": 0.62,
+          "swell_period_s": 10.35,
+          "energy_offshore_kj": 80.8,
+          "energy_shore_kj": 40.34
+        },
+        {
+          "time": "2027-01-01T13:00:00-06:00",
+          "temp_c": 32.7,
+          "rh_pct": 42.0,
+          "wind_ms": 6.91,
+          "shortwave_wm2": 799.0,
+          "pressure_hpa": 1010.0,
+          "cloud_pct": 13.0,
+          "precip_mm": 0.0,
+          "uv": 7.55,
+          "wbgt_sun_c": 28.29,
+          "wbgt_shade_c": 25.37,
+          "swell_m": 0.62,
+          "swell_period_s": 10.45,
+          "energy_offshore_kj": 82.4,
+          "energy_shore_kj": 27.32
+        },
+        {
+          "time": "2027-01-01T14:00:00-06:00",
+          "temp_c": 32.1,
+          "rh_pct": 43.0,
+          "wind_ms": 6.87,
+          "shortwave_wm2": 730.0,
+          "pressure_hpa": 1009.7,
+          "cloud_pct": 11.0,
+          "precip_mm": 0.0,
+          "uv": 6.45,
+          "wbgt_sun_c": 27.8,
+          "wbgt_shade_c": 25.0,
+          "swell_m": 0.62,
+          "swell_period_s": 10.35,
+          "energy_offshore_kj": 80.8,
+          "energy_shore_kj": 12.82
+        },
+        {
+          "time": "2027-01-01T15:00:00-06:00",
+          "temp_c": 31.2,
+          "rh_pct": 46.0,
+          "wind_ms": 6.78,
+          "shortwave_wm2": 598.0,
+          "pressure_hpa": 1009.4,
+          "cloud_pct": 10.0,
+          "precip_mm": 0.0,
+          "uv": 4.75,
+          "wbgt_sun_c": 27.19,
+          "wbgt_shade_c": 24.67,
+          "swell_m": 0.62,
+          "swell_period_s": 10.4,
+          "energy_offshore_kj": 81.6,
+          "energy_shore_kj": 8.8
+        },
+        {
+          "time": "2027-01-01T16:00:00-06:00",
+          "temp_c": 30.2,
+          "rh_pct": 49.0,
+          "wind_ms": 6.65,
+          "shortwave_wm2": 413.0,
+          "pressure_hpa": 1009.1,
+          "cloud_pct": 8.0,
+          "precip_mm": 0.0,
+          "uv": 2.75,
+          "wbgt_sun_c": 26.29,
+          "wbgt_shade_c": 24.22,
+          "swell_m": 0.62,
+          "swell_period_s": 10.7,
+          "energy_offshore_kj": 86.4,
+          "energy_shore_kj": 9.46
+        },
+        {
+          "time": "2027-01-01T17:00:00-06:00",
+          "temp_c": 29.3,
+          "rh_pct": 52.0,
+          "wind_ms": 6.59,
+          "shortwave_wm2": 190.0,
+          "pressure_hpa": 1008.8,
+          "cloud_pct": 6.0,
+          "precip_mm": 0.0,
+          "uv": 1.2,
+          "wbgt_sun_c": 25.13,
+          "wbgt_shade_c": 23.83,
+          "swell_m": 0.6,
+          "swell_period_s": 11.05,
+          "energy_offshore_kj": 86.3,
+          "energy_shore_kj": 14.71
+        },
+        {
+          "time": "2027-01-01T18:00:00-06:00",
+          "temp_c": 28.6,
+          "rh_pct": 54.0,
+          "wind_ms": 6.53,
+          "shortwave_wm2": 13.0,
+          "pressure_hpa": 1008.7,
+          "cloud_pct": 5.0,
+          "precip_mm": 0.0,
+          "uv": 0.1,
+          "wbgt_sun_c": 23.53,
+          "wbgt_shade_c": 23.46,
+          "swell_m": 0.6,
+          "swell_period_s": 11.3,
+          "energy_offshore_kj": 90.2,
+          "energy_shore_kj": 33.11
+        },
+        {
+          "time": "2027-01-01T19:00:00-06:00",
+          "temp_c": 28.1,
+          "rh_pct": 55.0,
+          "wind_ms": 6.49,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1008.7,
+          "cloud_pct": 4.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 23.14,
+          "wbgt_shade_c": 23.14,
+          "swell_m": 0.56,
+          "swell_period_s": 11.25,
+          "energy_offshore_kj": 77.9,
+          "energy_shore_kj": 35.86
+        },
+        {
+          "time": "2027-01-01T20:00:00-06:00",
+          "temp_c": 27.7,
+          "rh_pct": 56.0,
+          "wind_ms": 6.4,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1008.8,
+          "cloud_pct": 3.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 22.9,
+          "wbgt_shade_c": 22.9,
+          "swell_m": 0.52,
+          "swell_period_s": 11.1,
+          "energy_offshore_kj": 65.4,
+          "energy_shore_kj": 28.17
+        },
+        {
+          "time": "2027-01-01T21:00:00-06:00",
+          "temp_c": 27.3,
+          "rh_pct": 57.0,
+          "wind_ms": 6.37,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1009.0,
+          "cloud_pct": 2.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 22.66,
+          "wbgt_shade_c": 22.66,
+          "swell_m": 0.48,
+          "swell_period_s": 11.05,
+          "energy_offshore_kj": 55.2,
+          "energy_shore_kj": 21.97
+        },
+        {
+          "time": "2027-01-01T22:00:00-06:00",
+          "temp_c": 27.0,
+          "rh_pct": 57.0,
+          "wind_ms": 6.32,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1009.2,
+          "cloud_pct": 2.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 22.38,
+          "wbgt_shade_c": 22.38,
+          "swell_m": 0.46,
+          "swell_period_s": 11.25,
+          "energy_offshore_kj": 52.6,
+          "energy_shore_kj": 19.98
+        },
+        {
+          "time": "2027-01-01T23:00:00-06:00",
+          "temp_c": 26.8,
+          "rh_pct": 57.0,
+          "wind_ms": 6.31,
+          "shortwave_wm2": 0.0,
+          "pressure_hpa": 1009.4,
+          "cloud_pct": 1.0,
+          "precip_mm": 0.0,
+          "uv": 0.0,
+          "wbgt_sun_c": 22.2,
+          "wbgt_shade_c": 22.2,
+          "swell_m": 0.44,
+          "swell_period_s": 11.5,
+          "energy_offshore_kj": 50.2,
+          "energy_shore_kj": 18.16
         }
       ]
     }
