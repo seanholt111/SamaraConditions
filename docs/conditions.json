@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T16:04:24-06:00",
+  "generated_at": "2026-12-31T17:04:07-06:00",
   "timezone": "America/Costa_Rica",
   "location": {
     "name": "Sámara",
@@ -12,22 +12,22 @@
   },
   "feeds": {
     "forecast": {
-      "as_of": "2026-12-31T16:04:24-06:00",
+      "as_of": "2026-12-31T17:04:07-06:00",
       "ok": true,
       "source": "Open-Meteo Forecast"
     },
     "marine": {
-      "as_of": "2026-12-31T16:04:24-06:00",
+      "as_of": "2026-12-31T17:04:07-06:00",
       "ok": true,
       "source": "Open-Meteo Marine"
     },
     "imn": {
-      "as_of": "2026-12-31T16:04:24-06:00",
+      "as_of": "2026-12-31T17:04:07-06:00",
       "ok": true,
       "source": "IMN CAP RSS"
     },
     "tides": {
-      "as_of": "2026-12-31T16:04:24-06:00",
+      "as_of": "2026-12-31T17:04:07-06:00",
       "ok": true,
       "source": "NOAA CO-OPS 9684403"
     }
@@ -44,7 +44,14 @@
     "period_median_s": 10.1,
     "kt_at_3ft": 0.361
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "title": "Frente Frío con Vientos Fuertes y Lluvias Dispersa",
+      "summary": "Diagnóstico: El frente frío #11 se encuentra en el centro del istmo centroamericano, generando nubosidad constante y precipitaciones variables. En las últimas 12 horas se registraron acumulados de 5‑15 mm, con máximos de 35 mm en Guápiles y Horquetas. Los vientos del norte y noroeste presentan ráfagas de hasta 83 km/h en Guayabo‑Bagaces, 80 km/h en La Cruz‑Guanacaste y 61 km/h en el Volcán Orosi, mientras que en otras áreas del Pacífico Norte, Valle Central y zonas montañosas oscilan entre 30‑50 km/h.\n\nPronóstico: Se espera que la línea frontal avance al sur de Centroamérica, cruzando la frontera norte de Costa Rica el jueves y aumentando la presión atmosférica hacia el centro‑este del Caribe. Los vientos se intensificarán, con ráfagas de hasta 95 km/h en el extremo norte de Guanacaste y entre 50‑70 km/h en el resto de la provincia. Las lluvias serán moderadas a débiles, con aguaceros localizados y acumulados de 15‑40 mm en 12‑24 h, y máximos puntuales de 65 mm. La nubosidad será parcial a total, con lloviznas y lluvias ocasionales en la zona norte, Guanacaste, Valle Central y Talamanca.\n\nAdvertencia: Precaución en las cordilleras central y norte por ráfagas de viento fuertes, especialmente en el Pacífico Norte. Riesgo de daños a techos, cableado eléctrico, rótulos y árboles, así como turbulencia aérea y mar picado en la zona costera.",
+      "url": "https://www.imn.ac.cr/web/imn/avisos-meteorologicos",
+      "expires": "2027-01-01T09:50:00-06:00"
+    }
+  ],
   "tides": [
     {
       "time": "2026-12-24T02:14:00-06:00",
