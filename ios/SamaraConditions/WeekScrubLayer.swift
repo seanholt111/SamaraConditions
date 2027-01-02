@@ -146,15 +146,19 @@ struct WeekTimeChipRow: View {
         return CGFloat(UILogicWeekReadout.chipCenterX(hairlineX: hairX, totalWidth: Double(width)))
     }
 
+    /// Shows the snapped hour (the START of the 3-hour block on Waves; a range such as
+    /// "3:00–6:00p" does not fit the chip). Label = visible text, value = spoken hour.
     private func chip(hour: Int, width: CGFloat) -> some View {
-        Text(UILogicUnits.chipClock(hour: hour))
+        let visible = UILogicUnits.chipClock(hour: hour)
+        return Text(visible)
             .font(SamaraFont.num(metrics.readoutFont, .bold))
             .foregroundColor(Palette.night)
             .fixedSize()
             .padding(.horizontal, 7)
             .padding(.vertical, 1)
             .background(Capsule().fill(Palette.cream))
-            .accessibilityLabel(UILogicUnits.spokenHour(hour))
+            .accessibilityLabel(visible)
+            .accessibilityValue(UILogicUnits.spokenHour(hour))
             .accessibilityIdentifier("week-time-chip")
     }
 }

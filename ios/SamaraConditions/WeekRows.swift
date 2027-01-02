@@ -260,6 +260,10 @@ struct WeekWavesRow: View {
         let pinDay = day.pin(pinID)
         let blocks = day.blocks3h(pin: pinID)
         let rowScrub = makeScrub(blocks: blocks)
+        let a11yLabel: String = label(pinDay: pinDay, blocks: blocks)
+        let daily: String = UILogicWeekReadout.wavesDailyText(minKj: pinDay.minKj, peakKj: pinDay.peakKj,
+                                                              dumpHours: pinDay.dumpHours)
+        let a11yValue: String = rowScrub?.readout.text(.normal) ?? daily
         WeekRowShell(
             index: index,
             dayID: day.id,
@@ -269,10 +273,8 @@ struct WeekWavesRow: View {
             padR: metrics.weekWavesPadR,
             step: WeekWavesRow.step,
             scrub: rowScrub,
-            a11yLabel: label(pinDay: pinDay, blocks: blocks),
-            a11yValue: rowScrub?.readout.text(.normal)
-                ?? UILogicWeekReadout.wavesDailyText(minKj: pinDay.minKj, peakKj: pinDay.peakKj,
-                                                     dumpHours: pinDay.dumpHours)
+            a11yLabel: a11yLabel,
+            a11yValue: a11yValue
         ) {
             leftColumn(pinDay: pinDay)
         } plot: {
@@ -395,6 +397,10 @@ struct WeekHeatRow: View {
     var body: some View {
         let rowScrub = makeScrub()
         let cool = day.coolWindows.first
+        let a11yLabel: String = label(cool: cool)
+        let daily: String = UILogicWeekReadout.heatDailyText(peakSun: day.peakSunWBGT, coolStart: cool?.start,
+                                                             coolEnd: cool?.end)
+        let a11yValue: String = rowScrub?.readout.text(.normal) ?? daily
         WeekRowShell(
             index: index,
             dayID: day.id,
@@ -404,10 +410,8 @@ struct WeekHeatRow: View {
             padR: metrics.weekHeatPadR,
             step: WeekHeatRow.step,
             scrub: rowScrub,
-            a11yLabel: label(cool: cool),
-            a11yValue: rowScrub?.readout.text(.normal)
-                ?? UILogicWeekReadout.heatDailyText(peakSun: day.peakSunWBGT, coolStart: cool?.start,
-                                                    coolEnd: cool?.end)
+            a11yLabel: a11yLabel,
+            a11yValue: a11yValue
         ) {
             leftColumn(cool: cool)
         } plot: {
@@ -502,6 +506,10 @@ struct WeekRainRow: View {
     var body: some View {
         let rowScrub = makeScrub()
         let peakUV: Double? = day.peakUV?.value
+        let a11yLabel: String = label(peakUV: peakUV)
+        let daily: String = UILogicWeekReadout.rainDailyText(peakCloud: day.peakCloudPct,
+                                                             peakRain: day.peakRainProbPct, peakUV: peakUV)
+        let a11yValue: String = rowScrub?.readout.text(.normal) ?? daily
         WeekRowShell(
             index: index,
             dayID: day.id,
@@ -511,10 +519,8 @@ struct WeekRainRow: View {
             padR: metrics.weekRainPadR,
             step: WeekRainRow.step,
             scrub: rowScrub,
-            a11yLabel: label(peakUV: peakUV),
-            a11yValue: rowScrub?.readout.text(.normal)
-                ?? UILogicWeekReadout.rainDailyText(peakCloud: day.peakCloudPct, peakRain: day.peakRainProbPct,
-                                                    peakUV: peakUV)
+            a11yLabel: a11yLabel,
+            a11yValue: a11yValue
         ) {
             leftColumn(peakUV: peakUV)
         } plot: {
