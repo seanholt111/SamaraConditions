@@ -131,7 +131,11 @@ def build_beaches(first: date, n_days: int, now: datetime) -> dict:
     from samara.beach import fetch as beach_fetch
 
     dates = [(first + timedelta(days=i)).isoformat() for i in range(n_days)]
-    marine = beach_fetch.fetch_marine(dates[0], dates[-1])
+    # One extra day before the first date: the partition cleaning (samara.beach.clean) needs the
+    # 3-hourly step before 00:00 to recognise a single-step jump at the start of the first day,
+    # so the forecast file agrees with the history file for those hours. assemble_days only
+    # reads the hours of `dates`.
+    marine = beach_fetch.fetch_marine((first - timedelta(days=1)).isoformat(), dates[-1])
     weather = beach_fetch.fetch_weather(dates[0], dates[-1])
     extrema = beach_days.load_extrema()
     days = beach_days.assemble_days(dates, marine, weather, extrema, "forecast")

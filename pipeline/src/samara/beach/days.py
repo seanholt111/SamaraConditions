@@ -183,9 +183,19 @@ def assemble_days(
     weather: dict | None,
     extrema: list[Extremum],
     data_kind: str | Callable[[str], str],
+    hold_reassignments: bool = True,
 ) -> list[dict]:
-    """Day objects per the Build 5 contract. The model runs once per pin over all hours."""
+    """Day objects per the Build 5 contract. The model runs once per pin over all hours.
+
+    With ``hold_reassignments`` (the default, used by both published files) the marine payload
+    first goes through ``samara.beach.clean.hold_reassigned_partitions``: hours that Open-Meteo
+    interpolated across a swell-partition re-assignment take the nearer 3-hourly model step.
+    The published ``bay`` swell arrays are the values the model used."""
     from samara.beach import model
+    from samara.beach.clean import hold_reassigned_partitions
+
+    if hold_reassignments:
+        marine = hold_reassigned_partitions(marine)
 
     dates = [d if isinstance(d, str) else d.isoformat() for d in dates]
     keys = _hour_keys(dates)
