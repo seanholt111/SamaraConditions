@@ -23,6 +23,8 @@ struct WeekRowShell<Left: View, Plot: View>: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.layoutMetrics) private var metrics
     @State private var tracker = UILogicWeekGesture.State()
+    /// `model.weekScrubGate.token` when the current touch went down (UILogicWeekScrubRule).
+    @State private var touchToken = 0
 
     init(index: Int, dayID: String, rowHeight: CGFloat, leftWidth: CGFloat, padL: CGFloat, padR: CGFloat,
          step: Int, scrub: WeekRowScrub?, a11yLabel: String, a11yValue: String,
@@ -61,6 +63,9 @@ struct WeekRowShell<Left: View, Plot: View>: View {
         .accessibilityIdentifier("week-row-\(index)")
         .accessibilityAction(.default) { openDay(hour: scrub?.hour) }
         .accessibilityAdjustableAction { direction in adjust(direction) }
+        // A row that leaves the screen (tab switch) forgets its touch; any late event from it
+        // starts a new touch whose token is checked again by the gate.
+        .onDisappear { tracker.cancel() }
     }
 
     @ViewBuilder private var rowBackground: some View {
@@ -111,6 +116,7 @@ struct WeekRowShell<Left: View, Plot: View>: View {
         let time = value.time.timeIntervalSinceReferenceDate
         if !tracker.isTracking(startX: startX, startY: startY) {
             _ = tracker.began(x: startX, y: startY, t: time)
+            touchToken = model.weekScrubGate.token
         }
         let action = tracker.moved(x: Double(value.location.x), y: Double(value.location.y), t: time)
         perform(action, width: width)
@@ -130,8 +136,7 @@ struct WeekRowShell<Left: View, Plot: View>: View {
             let hour = UILogicWeekGesture.scrubHour(
                 atX: x, plotLeft: Double(plotLeft()), plotRight: Double(plotRight(width: width)), step: step
             )
-            let next = AppModel.WeekScrub(row: index, hour: hour)
-            if model.weekScrub != next { model.weekScrub = next }
+            model.scrubWeek(row: index, hour: hour, token: touchToken)
         case .tap(let x):
             let hour = UILogicWeekGesture.tapHour(
                 atX: x, labelColumnWidth: Double(leftWidth),
@@ -177,7 +182,10 @@ struct WeekDayLabel: View {
     }
 }
 
-/// One left-column value line at tick size (≥ 11 pt). Never truncated.
+/// One left-column value line at tick size (11 pt). Never truncated, and never wider than the
+/// left column: the plot's y-axis gutter (e.g. Heat's `24°C` tick) starts right after the
+/// column, so a long value such as `6:00–8:30a` shrinks slightly to fit instead of running
+/// into the axis labels. Values that fit keep the full tick size.
 struct WeekLeftValue: View {
     let text: String
     let color: Color
@@ -189,8 +197,14 @@ struct WeekLeftValue: View {
             .font(SamaraFont.num(metrics.tickFont, bold ? .bold : .semibold))
             .foregroundColor(color)
             .lineLimit(1)
-            .fixedSize()
+            .allowsTightening(true)
+            .minimumScaleFactor(WeekLeftValue.minimumScale)
+            .fixedSize(horizontal: false, vertical: true)
     }
+
+    /// 60 pt column ÷ 0.8 = 75 pt of natural width, more than any `10:15–11:45a` needs, so
+    /// the text scales and never reaches the ellipsis.
+    static let minimumScale: CGFloat = 0.8
 }
 
 struct WeekDumpBadge: View {

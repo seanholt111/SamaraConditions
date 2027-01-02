@@ -66,7 +66,7 @@ final class AppModel: ObservableObject {
     @Published var offline = false
     @Published var section: Section = .today
     @Published var weekTab: WeekTab = .waves {
-        didSet { if weekTab != oldValue { weekScrub = nil } }
+        didSet { if weekTab != oldValue { clearWeekScrub(.tabChanged) } }
     }
     @Published var selectedPinID: Int = AppModel.defaultPinID {
         didSet { if !uiTesting { UserDefaults.standard.set(selectedPinID, forKey: "selectedPinID") } }
@@ -76,6 +76,9 @@ final class AppModel: ObservableObject {
     /// Day scrub, single source of truth. nil = now on Today, 12 on Forecast / Hindcast.
     @Published var scrubHour: Int?
     @Published var weekScrub: WeekScrub?
+    /// Set / keep / clear rule for `weekScrub` (UILogicWeekScrubRule). Not published: it only
+    /// decides whether a row-gesture event may still write the scrub.
+    private(set) var weekScrubGate = UILogicWeekScrubRule.Gate()
     @Published var showSources = false
     @Published var showHistory = false
     @Published var noteContext: NoteContext?
@@ -242,8 +245,22 @@ final class AppModel: ObservableObject {
     func openDayFromWeek(_ id: String, hour: Int?) {
         selectedDayID = id == todayID ? nil : id
         scrubHour = hour
-        weekScrub = nil
+        clearWeekScrub(.openDay)
         section = .today
+    }
+
+    /// Clears the Week scrub and starts a new gate generation, so a row touch that began before
+    /// this clear (e.g. on the tab that just left the screen) can no longer write the scrub.
+    func clearWeekScrub(_ event: UILogicWeekScrubRule.Event = .emptyTap) {
+        _ = weekScrubGate.apply(event)
+        if weekScrub != nil { weekScrub = nil }
+    }
+
+    /// A Week row drag. `token` is `weekScrubGate.token` captured when the touch went down.
+    func scrubWeek(row: Int, hour: Int, token: Int) {
+        guard weekScrubGate.apply(.touchScrub(token: token)) == .set else { return }
+        let next = WeekScrub(row: row, hour: hour)
+        if weekScrub != next { weekScrub = next }
     }
 
     /// History calendar / quick-jump tap: the Day screen in hindcast mode.

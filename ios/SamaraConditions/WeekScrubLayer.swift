@@ -135,7 +135,7 @@ struct WeekTimeChipRow: View {
         }
         .frame(height: metrics.timeChipH)
         .contentShape(Rectangle())
-        .onTapGesture { model.weekScrub = nil }
+        .onTapGesture { model.clearWeekScrub() }
     }
 
     private func chipX(hour: Int, width: CGFloat) -> CGFloat {
@@ -157,6 +157,7 @@ struct WeekTimeChipRow: View {
             .padding(.horizontal, 7)
             .padding(.vertical, 1)
             .background(Capsule().fill(Palette.cream))
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(visible)
             .accessibilityValue(UILogicUnits.spokenHour(hour))
             .accessibilityIdentifier("week-time-chip")

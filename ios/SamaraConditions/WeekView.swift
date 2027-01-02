@@ -1,5 +1,6 @@
 import SamaraCore
 import SwiftUI
+import UIKit
 
 /// Week screen below the app's top bar (spec sections 3 and 4): header, `Waves | Heat | Rain · UV`
 /// sub-tabs, seven aligned day rows with one shared scrub hairline, and a time axis.
@@ -15,16 +16,32 @@ struct WeekView: View {
                 ScrollView(.vertical) {
                     tabBody
                         .padding(.bottom, 16)
+                        // Exactly the screen width: a child that is still too wide can never
+                        // widen the whole stack and push the day labels off the left edge.
+                        .containerRelativeFrame(.horizontal, alignment: .leading)
                 }
             } else {
                 tabBody
                 Color.clear
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(Rectangle())
-                    .onTapGesture { model.weekScrub = nil }
+                    .onTapGesture { model.clearWeekScrub() }
             }
         }
         .sensoryFeedback(.selection, trigger: model.weekScrub?.hour)
+        // The rows, pills and time chip just left the screen: tell accessibility clients
+        // (VoiceOver, UI tests) to re-read the tree now instead of serving the old elements.
+        .onChange(of: model.weekTab) { _, _ in WeekView.postLayoutChanged() }
+        .onChange(of: model.weekScrub == nil) { _, cleared in
+            if cleared { WeekView.postLayoutChanged() }
+        }
+    }
+
+    /// Posted on the next main-queue turn so the new tree is committed first.
+    private static func postLayoutChanged() {
+        DispatchQueue.main.async {
+            UIAccessibility.post(notification: .layoutChanged, argument: nil)
+        }
     }
 
     @ViewBuilder private var tabBody: some View {
@@ -60,7 +77,7 @@ struct WeekHeader: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture { model.weekScrub = nil }
+        .onTapGesture { model.clearWeekScrub() }
     }
 
     private var title: some View {
@@ -219,20 +236,45 @@ struct WeekWavesLegend: View {
     var body: some View {
         let pin = model.selectedPinID
         let example = model.isExample(.energy, pin: pin) || model.isExample(.breakTide, pin: pin)
-        HStack(spacing: 8) {
-            item(mark: "—", color: Palette.weekKjLine, word: "kJ")
-            item(mark: "■", color: Palette.breakerSpill, word: "spill")
-            item(mark: "■", color: Palette.breakerPlunge, word: "plunge")
-            item(mark: "■", color: Palette.breakerDump, word: "dump")
-            item(mark: "┆", color: Palette.nowGold, word: "sunset")
-            Spacer(minLength: 4)
-            if example { ExampleBadge() }
+        // One line whenever it fits (spec: 1-line compact legend). At AX3 the keys wrap onto a
+        // second line, then the badge onto a third, so nothing is wider than the screen.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                breakKeys
+                dumpAndSunset
+                Spacer(minLength: 4)
+                if example { ExampleBadge() }
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 8) { breakKeys }
+                HStack(spacing: 8) {
+                    dumpAndSunset
+                    Spacer(minLength: 4)
+                    if example { ExampleBadge() }
+                }
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 8) { breakKeys }
+                HStack(spacing: 8) { dumpAndSunset }
+                if example { ExampleBadge() }
+            }
         }
         .lineLimit(1)
         .contentShape(Rectangle())
-        .onTapGesture { model.weekScrub = nil }
+        .onTapGesture { model.clearWeekScrub() }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("week-legend")
+    }
+
+    @ViewBuilder private var breakKeys: some View {
+        item(mark: "—", color: Palette.weekKjLine, word: "kJ")
+        item(mark: "■", color: Palette.breakerSpill, word: "spill")
+        item(mark: "■", color: Palette.breakerPlunge, word: "plunge")
+    }
+
+    @ViewBuilder private var dumpAndSunset: some View {
+        item(mark: "■", color: Palette.breakerDump, word: "dump")
+        item(mark: "┆", color: Palette.nowGold, word: "sunset")
     }
 
     private func item(mark: String, color: Color, word: String) -> some View {
@@ -272,7 +314,7 @@ struct WeekPlotHeaderLine: View {
         }
         .padding(.horizontal, 4)
         .contentShape(Rectangle())
-        .onTapGesture { model.weekScrub = nil }
+        .onTapGesture { model.clearWeekScrub() }
     }
 }
 
@@ -299,7 +341,7 @@ struct WeekTimeAxis: View {
         }
         .frame(height: metrics.timeAxisH)
         .contentShape(Rectangle())
-        .onTapGesture { model.weekScrub = nil }
+        .onTapGesture { model.clearWeekScrub() }
         .accessibilityHidden(true)
     }
 

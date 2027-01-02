@@ -150,6 +150,20 @@ final class WeekUITests: SamaraUITestCase {
         XCTAssertTrue(waitGone(chip, timeout: 5), "switching tabs clears the Week scrub")
     }
 
+    /// AX3: the legend wraps instead of widening the Week stack, so the rows (day labels on the
+    /// left) and the legend (Example data badge on the right) stay inside the screen.
+    @MainActor
+    func testAX3WavesFitsScreenWidth() {
+        let app = launchWeek(["-pin", "6", "-dynamic-type", "ax3"])
+        let screen = app.windowFrame
+        let legend = waitFor(app, "week-legend")
+        XCTAssertGreaterThanOrEqual(legend.frame.minX, screen.minX - 0.5, "legend clipped on the left: \(legend.frame)")
+        XCTAssertLessThanOrEqual(legend.frame.maxX, screen.maxX + 0.5, "legend clipped on the right: \(legend.frame)")
+        let row = waitFor(app, "week-row-0")
+        XCTAssertGreaterThanOrEqual(row.frame.minX, screen.minX - 0.5, "day labels clipped on the left: \(row.frame)")
+        XCTAssertLessThanOrEqual(row.frame.maxX, screen.maxX + 0.5, "row runs past the right edge: \(row.frame)")
+    }
+
     // MARK: Criterion 7 — tap to Day
 
     @MainActor
