@@ -373,25 +373,32 @@ struct BeachSnapshot: Equatable {
 // MARK: - Labels
 
 enum DayLabels {
-    static func format(_ date: Date, _ pattern: String) -> String {
+    /// One formatter per pattern; building a DateFormatter for every hour of every day is slow.
+    private static var formatters: [String: DateFormatter] = [:]
+    private static let lock = NSLock()
+
+    private static func formatter(_ pattern: String) -> DateFormatter {
+        lock.lock()
+        defer { lock.unlock() }
+        if let cached = formatters[pattern] { return cached }
         let formatter = DateFormatter()
         formatter.calendar = CostaRica.calendar
         formatter.timeZone = CostaRica.zone
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = pattern
-        return formatter.string(from: date)
+        formatters[pattern] = formatter
+        return formatter
+    }
+
+    static func format(_ date: Date, _ pattern: String) -> String {
+        formatter(pattern).string(from: date)
     }
 
     /// "2027-01-02"
     static func id(_ date: Date) -> String { format(date, "yyyy-MM-dd") }
 
     static func date(id: String) -> Date? {
-        let formatter = DateFormatter()
-        formatter.calendar = CostaRica.calendar
-        formatter.timeZone = CostaRica.zone
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.date(from: id)
+        formatter("yyyy-MM-dd").date(from: id)
     }
 
     /// Fractional hour of the Costa Rica day.
