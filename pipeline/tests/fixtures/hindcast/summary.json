@@ -1,0 +1,42 @@
+{
+ "carrillo_east": {
+  "date": "2027-01-01",
+  "daily_kj": 10.259498861643934,
+  "label": "calm",
+  "day_p10_median": 7.900828609758185,
+  "day_p90_median": 18.42905803446381,
+  "q1": 18.7,
+  "median": 31.9,
+  "q3": 55.9,
+  "daylight_median_kj": 9.376845246465335,
+  "max_diff_vs_original": {
+   "kj_beach": 0.04339543978046301,
+   "kj_beach_p10": 0.0489426262484578,
+   "kj_beach_p90": 0.04506500767436172,
+   "breaker_ft": 0.004662686992191523,
+   "break_dist_ft": 0.4948672840488939,
+   "break_dist_ft_p10": 0.3878351951414061,
+   "break_dist_ft_p90": 0.43009435156673703
+  }
+ },
+ "samara_town": {
+  "date": "2026-12-31",
+  "daily_kj": 6.540980102154325,
+  "label": "normal",
+  "day_p10_median": 4.141345718089106,
+  "day_p90_median": 11.709939938324222,
+  "q1": 6.4,
+  "median": 9.0,
+  "q3": 12.8,
+  "daylight_median_kj": 7.657602085597176,
+  "max_diff_vs_original": {
+   "kj_beach": 0.04340079216203652,
+   "kj_beach_p10": 0.04215270618861311,
+   "kj_beach_p90": 0.0438748853216282,
+   "breaker_ft": 0.0044655065607750455,
+   "break_dist_ft": 0.48218272787691774,
+   "break_dist_ft_p10": 0.4959761609818898,
+   "break_dist_ft_p90": 0.49830270284485323
+  }
+ }
+}

@@ -22,12 +22,19 @@ import numpy as np
 G = 9.81
 RHO = 1025.0
 FT = 0.3048
-# The app's energy constant (pipeline/src/samara/energy.py): rho g^2 /(16 pi) / 1000.
-K_APP = RHO * G * G / (16 * math.pi) / 1000.0
+# Energy constant, kJ per m^2 s^2.  Build 5: the TEXTBOOK constant
+#   E = rho g^2 Hs^2 T^2 / (32 pi) / 1000 kJ per metre of crest per wave
+# ((1/8) rho g Hrms^2 x L0 with Hs = sqrt(2) Hrms), the same as
+# pipeline/src/samara/beach/wavephys.py ENERGY_K.  Until Build 5 this was the
+# app's constant rho g^2 / (16 pi) / 1000 (twice as large), which the shipped
+# app's pipeline/src/samara/energy.py keeps for conditions.json schema 1.
+# Outputs written before this change (out/kj_scale.json, out/*.csv, the
+# report's kJ figures) are on the old constant: halve them to compare.
+K_APP = RHO * G * G / (32 * math.pi) / 1000.0
 
 
 def energy_kj(h_m, t_s):
-    """The app's own number: kJ per metre of crest per wave, H^2/8 form."""
+    """Wave energy, kJ per metre of crest per wave, textbook constant (K_APP)."""
     return K_APP * np.asarray(h_m, float) ** 2 * np.asarray(t_s, float) ** 2
 
 

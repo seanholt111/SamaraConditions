@@ -1,0 +1,353 @@
+{
+ "version": 1,
+ "note": "Model inputs per pin, from analysis/wave-review/breaking/pins_input.json. reference_kj = fixed year-round reference values of the daily beach kJ on the textbook constant.",
+ "reference": {
+  "period": "2025-04-13..2026-12-31",
+  "rule": "daily median of 06:00-21:00 hours; quartiles over days, each calendar month weighted equally",
+  "tide_table_m": 1.4
+ },
+ "pins": [
+  {
+   "id": "P1",
+   "key": "samara_north",
+   "name": "Sámara north end",
+   "short_name": "Sámara N",
+   "beach": "samara",
+   "lat": 9.876198,
+   "lon": -85.531248,
+   "shore_normal_deg": 123,
+   "shore_normal_pm_deg": 8,
+   "sectors_land": [
+    [
+     136,
+     209
+    ]
+   ],
+   "sectors_clear": [
+    [
+     136,
+     145
+    ],
+    [
+     174,
+     193
+    ]
+   ],
+   "k_local": {
+    "lo": 0.26,
+    "mid": 0.4,
+    "hi": 0.66
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "tanb_table_frame": 0.0184,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.3,
+    "segments_table": [
+     [
+      2.3,
+      1.59,
+      0.011
+     ],
+     [
+      1.59,
+      -0.39,
+      0.0219
+     ]
+    ],
+    "sub_factor": {
+     "lo": 0.8,
+     "mid": 1.5,
+     "hi": 2.5
+    }
+   },
+   "reference_kj": {
+    "q1": 3.3,
+    "median": 5.05,
+    "q3": 7.9,
+    "p90": 11.25
+   }
+  },
+  {
+   "id": "P2",
+   "key": "samara_town",
+   "name": "Sámara town center",
+   "short_name": "Sámara town",
+   "beach": "samara",
+   "lat": 9.879045,
+   "lon": -85.527758,
+   "shore_normal_deg": 156.7,
+   "shore_normal_pm_deg": 1.1,
+   "sectors_land": [
+    [
+     136,
+     137
+    ],
+    [
+     147,
+     225
+    ]
+   ],
+   "sectors_clear": [
+    [
+     136,
+     137
+    ],
+    [
+     147,
+     171
+    ],
+    [
+     197,
+     206
+    ],
+    [
+     213,
+     214
+    ]
+   ],
+   "k_local": {
+    "lo": 0.22,
+    "mid": 0.34,
+    "hi": 0.5
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "tanb_table_frame": 0.0197,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.3,
+    "sub_factor": {
+     "lo": 0.8,
+     "mid": 1.5,
+     "hi": 2.5
+    }
+   },
+   "reference_kj": {
+    "q1": 3.2,
+    "median": 4.5,
+    "q3": 6.4,
+    "p90": 8.9
+   }
+  },
+  {
+   "id": "P3",
+   "key": "samara_south",
+   "name": "Sámara south end",
+   "short_name": "Sámara S",
+   "beach": "samara",
+   "lat": 9.871714,
+   "lon": -85.510179,
+   "shore_normal_deg": 218.3,
+   "shore_normal_pm_deg": 1.0,
+   "sectors_land": [
+    [
+     183,
+     196
+    ],
+    [
+     212,
+     272
+    ]
+   ],
+   "sectors_clear": [
+    [
+     183,
+     196
+    ],
+    [
+     225,
+     236
+    ]
+   ],
+   "k_local": {
+    "lo": 0.15,
+    "mid": 0.3,
+    "hi": 0.34
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "tanb_table_frame": 0.0373,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.3,
+    "sub_factor": {
+     "lo": 0.8,
+     "mid": 1.5,
+     "hi": 2.5
+    }
+   },
+   "reference_kj": {
+    "q1": 2.65,
+    "median": 4.05,
+    "q3": 5.6,
+    "p90": 7.8
+   }
+  },
+  {
+   "id": "P4",
+   "key": "carrillo_west",
+   "name": "Carrillo west end",
+   "short_name": "Carrillo W",
+   "beach": "carrillo",
+   "lat": 9.867149,
+   "lon": -85.499279,
+   "shore_normal_deg": 124.8,
+   "shore_normal_pm_deg": 0.5,
+   "sectors_land": [
+    [
+     125,
+     178
+    ]
+   ],
+   "sectors_clear": [
+    [
+     125,
+     157
+    ],
+    [
+     175,
+     178
+    ]
+   ],
+   "k_local": {
+    "lo": 0.74,
+    "mid": 0.84,
+    "hi": 1.06
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "tanb_table_frame": 0.0351,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.3,
+    "sub_factor": {
+     "lo": 0.6,
+     "mid": 1.0,
+     "hi": 1.5
+    }
+   },
+   "reference_kj": {
+    "q1": 2.9,
+    "median": 5.1,
+    "q3": 8.35,
+    "p90": 11.85
+   }
+  },
+  {
+   "id": "P5",
+   "key": "carrillo_middle",
+   "name": "Carrillo middle",
+   "short_name": "Carrillo mid",
+   "beach": "carrillo",
+   "lat": 9.87095,
+   "lon": -85.490952,
+   "shore_normal_deg": 185.9,
+   "shore_normal_pm_deg": 1.5,
+   "sectors_land": [
+    [
+     161,
+     223
+    ]
+   ],
+   "sectors_clear": [
+    [
+     161,
+     198
+    ]
+   ],
+   "k_local": {
+    "lo": 0.34,
+    "mid": 0.52,
+    "hi": 0.72
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "tanb_table_frame": 0.0318,
+    "z_min_table_m": -0.37,
+    "z_max_table_m": 2.3,
+    "sub_factor": {
+     "lo": 0.6,
+     "mid": 1.0,
+     "hi": 1.5
+    }
+   },
+   "reference_kj": {
+    "q1": 7.8,
+    "median": 11.65,
+    "q3": 18.95,
+    "p90": 26.55
+   }
+  },
+  {
+   "id": "P6",
+   "key": "carrillo_east",
+   "name": "Carrillo east end",
+   "short_name": "Carrillo E",
+   "beach": "carrillo",
+   "lat": 9.867202,
+   "lon": -85.483922,
+   "shore_normal_deg": 250.4,
+   "shore_normal_pm_deg": 5.2,
+   "sectors_land": [
+    [
+     199,
+     243
+    ],
+    [
+     249,
+     249
+    ]
+   ],
+   "sectors_clear": [
+    [
+     205,
+     230
+    ]
+   ],
+   "k_local": {
+    "lo": 0.58,
+    "mid": 0.7,
+    "hi": 0.92
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "tanb_table_frame": 0.034,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.22,
+    "sub_factor": {
+     "lo": 0.6,
+     "mid": 1.0,
+     "hi": 1.5
+    }
+   },
+   "reference_kj": {
+    "q1": 9.35,
+    "median": 15.95,
+    "q3": 27.95,
+    "p90": 43.05
+   }
+  }
+ ]
+}

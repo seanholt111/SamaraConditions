@@ -60,12 +60,18 @@ bp = wp.break_point(p, tide_m=1.0, hb_m=0.78, t_s=12, gamma=0.78)
 check("break dist on terrace", float(bp["dist_m"]), 50.0, 1e-6)
 bp = wp.break_point(p, tide_m=2.8, hb_m=0.78, t_s=12, gamma=0.78)
 check("break dist on beach face", float(bp["dist_m"]), 10.0, 1e-6)
-# energy constant equals the app's
+# energy constant.  Build 5 moved this model to the textbook constant
+# rho g^2 Hs^2 T^2 / (32 pi) / 1000, half the shipped app's 16 pi constant in
+# pipeline/src/samara/energy.py (which stays on 16 pi for conditions.json
+# schema 1).  So the Oct 11 anchor, 343 kJ on the app's constant for
+# 1.12 m / 11.8 s, is 171.4 kJ here, and the constant must equal the one the
+# Build 5 pipeline ships (samara.beach.wavephys.ENERGY_K), no longer the app's.
 sys.path.insert(0, str(root / "pipeline" / "src"))
-from samara import energy as app_energy  # noqa: E402
 from samara import tides as app_tides  # noqa: E402
+from samara.beach import wavephys as beach_wp  # noqa: E402
 got = float(wp.energy_kj(1.12, 11.8))
-check("energy constant vs Oct 11 anchor (343 kJ)", got, 343.0, 1.0)
+check("energy constant vs Oct 11 anchor (171.4 kJ textbook = 343 / 2)", got, 171.4, 0.5)
+check("energy constant equals samara.beach ENERGY_K", wp.K_APP, beach_wp.ENERGY_K, 1e-12)
 # tide: vectorised cosine rule equals the pipeline's height_at
 tt = TideTable(root / "data" / "tides-puntarenas-2026-2027.json")
 ext = [app_tides.Extremum(datetime.strptime(str(t).replace("T", " ")[:16], "%Y-%m-%d %H:%M"), f, k)
