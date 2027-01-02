@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samara-conditions.local/schema/beaches.schema.json",
+  "title": "Per-beach forecast and history (schema_version 2)",
+  "description": "One schema for docs/beaches.json (kind forecast) and docs/history/beaches-history.json (kind history). See docs/DATA-CONTRACT-build5.md. Objects are closed: no label, rating or other free-form property can be added.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "generated_at", "timezone", "model", "sources", "pins", "days"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "kind": {"enum": ["forecast", "history"]},
+    "generated_at": {"$ref": "#/$defs/time"},
+    "timezone": {"const": "America/Costa_Rica"},
+    "model": {"$ref": "#/$defs/model"},
+    "sources": {"$ref": "#/$defs/sources"},
+    "pins": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {"$ref": "#/$defs/pin", "properties": {"id": {"const": "P1"}, "key": {"const": "samara_north"}, "beach": {"const": "samara"}}},
+        {"$ref": "#/$defs/pin", "properties": {"id": {"const": "P2"}, "key": {"const": "samara_town"}, "beach": {"const": "samara"}}},
+        {"$ref": "#/$defs/pin", "properties": {"id": {"const": "P3"}, "key": {"const": "samara_south"}, "beach": {"const": "samara"}}},
+        {"$ref": "#/$defs/pin", "properties": {"id": {"const": "P4"}, "key": {"const": "carrillo_west"}, "beach": {"const": "carrillo"}}},
+        {"$ref": "#/$defs/pin", "properties": {"id": {"const": "P5"}, "key": {"const": "carrillo_middle"}, "beach": {"const": "carrillo"}}},
+        {"$ref": "#/$defs/pin", "properties": {"id": {"const": "P6"}, "key": {"const": "carrillo_east"}, "beach": {"const": "carrillo"}}}
+      ],
+      "items": false
+    },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/day"}
+    },
+    "week": {"$ref": "#/$defs/week"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "forecast"}}, "required": ["kind"]},
+      "then": {
+        "required": ["week"],
+        "properties": {"days": {"minItems": 7, "maxItems": 7}}
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "history"}}, "required": ["kind"]},
+      "then": {
+        "not": {"required": ["week"]},
+        "properties": {"days": {"minItems": 1}}
+      }
+    }
+  ],
+  "$defs": {
+    "date": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},
+    "time": {
+      "description": "ISO 8601 with seconds and the Costa Rica offset, e.g. 2027-01-02T06:00:00-06:00.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]-06:00$"
+    },
+    "hour_time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):00:00-06:00$"
+    },
+    "time_or_null": {"anyOf": [{"$ref": "#/$defs/time"}, {"type": "null"}]},
+    "num_or_null": {"type": ["number", "null"]},
+    "nonneg_or_null": {"type": ["number", "null"], "minimum": 0},
+    "pct_or_null": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "lat": {"type": "number", "minimum": -90, "maximum": 90},
+    "lon": {"type": "number", "minimum": -180, "maximum": 180},
+    "lat_or_null": {"type": ["number", "null"], "minimum": -90, "maximum": 90},
+    "lon_or_null": {"type": ["number", "null"], "minimum": -180, "maximum": 180},
+    "bearing": {"type": "number", "minimum": 0, "maximum": 360},
+    "range3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lo", "mid", "hi"],
+      "properties": {
+        "lo": {"type": "number", "minimum": 0},
+        "mid": {"type": "number", "minimum": 0},
+        "hi": {"type": "number", "minimum": 0}
+      }
+    },
+    "hourly": {
+      "type": "array", "minItems": 24, "maxItems": 24,
+      "items": {"type": ["number", "null"]}
+    },
+    "hourly_nonneg": {
+      "type": "array", "minItems": 24, "maxItems": 24,
+      "items": {"type": ["number", "null"], "minimum": 0}
+    },
+    "hourly_pct": {
+      "type": "array", "minItems": 24, "maxItems": 24,
+      "items": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+    },
+    "hourly_deg": {
+      "type": "array", "minItems": 24, "maxItems": 24,
+      "items": {"type": ["number", "null"], "minimum": 0, "maximum": 360}
+    },
+    "hourly_breaker_type": {
+      "type": "array", "minItems": 24, "maxItems": 24,
+      "items": {"enum": ["spilling", "plunging", "shore_dump", "surging", "flat", null]}
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name", "version", "energy_formula", "energy_constant", "tide_scale", "reef_gamma",
+        "reference_tide_table_m", "daily_reference_hours", "daylight_hours",
+        "iribarren_spilling_below", "iribarren_plunging_to", "shore_dump_within_ft",
+        "uncertainty_draws", "range_percentiles", "breaker_types_assume_calm_air"
+      ],
+      "properties": {
+        "name": {"const": "per-beach-breaking"},
+        "version": {"type": "string", "pattern": "^5\\.[0-9]+\\.[0-9]+$"},
+        "energy_formula": {"const": "rho*g^2*Hs^2*T^2/(32*pi)/1000"},
+        "energy_constant": {
+          "description": "kJ per m^2 s^2; textbook value, half of the shipped app's 1.96.",
+          "type": "number", "minimum": 0.975, "maximum": 0.985
+        },
+        "tide_scale": {
+          "type": "object", "additionalProperties": false, "required": ["lo", "mid", "hi"],
+          "properties": {"lo": {"const": 0.72}, "mid": {"const": 0.78}, "hi": {"const": 0.84}}
+        },
+        "reef_gamma": {
+          "type": "object", "additionalProperties": false, "required": ["lo", "mid", "hi"],
+          "properties": {"lo": {"const": 0.40}, "mid": {"const": 0.55}, "hi": {"const": 0.70}}
+        },
+        "reference_tide_table_m": {"const": 1.4},
+        "daily_reference_hours": {"const": [6, 21]},
+        "daylight_hours": {"const": [6, 18]},
+        "iribarren_spilling_below": {"const": 0.4},
+        "iribarren_plunging_to": {"const": 2.0},
+        "shore_dump_within_ft": {"const": 50},
+        "uncertainty_draws": {"const": 400},
+        "range_percentiles": {"const": [10, 90]},
+        "breaker_types_assume_calm_air": {"const": true}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["marine", "weather", "tides"],
+      "properties": {
+        "marine": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["provider", "model", "requested_lat", "requested_lon", "grid_lat", "grid_lon",
+                       "expected_grid_lat", "expected_grid_lon", "grid_changed", "as_of", "ok"],
+          "properties": {
+            "provider": {"type": "string", "minLength": 1},
+            "model": {"const": "meteofrance_wave"},
+            "requested_lat": {"$ref": "#/$defs/lat"},
+            "requested_lon": {"$ref": "#/$defs/lon"},
+            "grid_lat": {"$ref": "#/$defs/lat_or_null"},
+            "grid_lon": {"$ref": "#/$defs/lon_or_null"},
+            "expected_grid_lat": {"const": 9.8333},
+            "expected_grid_lon": {"const": -85.5},
+            "grid_changed": {"type": "boolean"},
+            "as_of": {"$ref": "#/$defs/time_or_null"},
+            "ok": {"type": "boolean"}
+          }
+        },
+        "weather": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["provider", "requested_lat", "requested_lon", "grid_lat", "grid_lon", "as_of", "ok"],
+          "properties": {
+            "provider": {"type": "string", "minLength": 1},
+            "requested_lat": {"$ref": "#/$defs/lat"},
+            "requested_lon": {"$ref": "#/$defs/lon"},
+            "grid_lat": {"$ref": "#/$defs/lat_or_null"},
+            "grid_lon": {"$ref": "#/$defs/lon_or_null"},
+            "as_of": {"$ref": "#/$defs/time_or_null"},
+            "ok": {"type": "boolean"}
+          }
+        },
+        "tides": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["provider", "station", "datum", "ok"],
+          "properties": {
+            "provider": {"type": "string", "minLength": 1},
+            "station": {"const": "9684403"},
+            "datum": {"const": "MLLW"},
+            "ok": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "window_list": {
+      "type": "array",
+      "items": {
+        "type": "array", "minItems": 2, "maxItems": 2,
+        "items": {"$ref": "#/$defs/bearing"}
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "key", "name", "short_name", "beach", "lat", "lon", "shore_normal_deg",
+                   "open_window_deg", "clear_window_deg", "local_factor", "reference_kj"],
+      "properties": {
+        "id": {"enum": ["P1", "P2", "P3", "P4", "P5", "P6"]},
+        "key": {"$ref": "#/$defs/pin_key"},
+        "name": {"type": "string", "minLength": 1},
+        "short_name": {"type": "string", "minLength": 1},
+        "beach": {"enum": ["samara", "carrillo"]},
+        "lat": {"$ref": "#/$defs/lat"},
+        "lon": {"$ref": "#/$defs/lon"},
+        "shore_normal_deg": {"$ref": "#/$defs/bearing"},
+        "open_window_deg": {"$ref": "#/$defs/window_list"},
+        "clear_window_deg": {"$ref": "#/$defs/window_list"},
+        "local_factor": {"$ref": "#/$defs/range3"},
+        "reference_kj": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["q1", "median", "q3", "p90"],
+          "properties": {
+            "q1": {"type": "number", "minimum": 0},
+            "median": {"type": "number", "minimum": 0},
+            "q3": {"type": "number", "minimum": 0},
+            "p90": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    },
+    "pin_key": {"enum": ["samara_north", "samara_town", "samara_south", "carrillo_west", "carrillo_middle", "carrillo_east"]},
+    "tide_extremum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "kind", "table_ft", "real_ft"],
+      "properties": {
+        "time": {"$ref": "#/$defs/time"},
+        "kind": {"enum": ["H", "L"]},
+        "table_ft": {"type": "number"},
+        "real_ft": {"type": "number"}
+      }
+    },
+    "bay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tide_ft", "tide_real_ft", "uv_index", "wind_kmh", "wind_gust_kmh", "wind_from_deg",
+        "cloud_pct", "rain_prob_pct", "rain_mm", "temp_c", "rh_pct", "wbgt_sun_c", "wbgt_shade_c",
+        "swell_m", "swell_period_s", "swell_from_deg", "swell2_m", "swell2_period_s", "swell2_from_deg",
+        "windsea_m", "windsea_period_s", "windsea_from_deg", "kj_offshore"
+      ],
+      "properties": {
+        "tide_ft": {"$ref": "#/$defs/hourly"},
+        "tide_real_ft": {"$ref": "#/$defs/hourly"},
+        "uv_index": {"$ref": "#/$defs/hourly_nonneg"},
+        "wind_kmh": {"$ref": "#/$defs/hourly_nonneg"},
+        "wind_gust_kmh": {"$ref": "#/$defs/hourly_nonneg"},
+        "wind_from_deg": {"$ref": "#/$defs/hourly_deg"},
+        "cloud_pct": {"$ref": "#/$defs/hourly_pct"},
+        "rain_prob_pct": {"$ref": "#/$defs/hourly_pct"},
+        "rain_mm": {"$ref": "#/$defs/hourly_nonneg"},
+        "temp_c": {"$ref": "#/$defs/hourly"},
+        "rh_pct": {"$ref": "#/$defs/hourly_pct"},
+        "wbgt_sun_c": {"$ref": "#/$defs/hourly"},
+        "wbgt_shade_c": {"$ref": "#/$defs/hourly"},
+        "swell_m": {"$ref": "#/$defs/hourly_nonneg"},
+        "swell_period_s": {"$ref": "#/$defs/hourly_nonneg"},
+        "swell_from_deg": {"$ref": "#/$defs/hourly_deg"},
+        "swell2_m": {"$ref": "#/$defs/hourly_nonneg"},
+        "swell2_period_s": {"$ref": "#/$defs/hourly_nonneg"},
+        "swell2_from_deg": {"$ref": "#/$defs/hourly_deg"},
+        "windsea_m": {"$ref": "#/$defs/hourly_nonneg"},
+        "windsea_period_s": {"$ref": "#/$defs/hourly_nonneg"},
+        "windsea_from_deg": {"$ref": "#/$defs/hourly_deg"},
+        "kj_offshore": {"$ref": "#/$defs/hourly_nonneg"}
+      }
+    },
+    "bay_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uv_max", "wind_kmh_min", "wind_kmh_max", "gust_kmh_max", "cloud_pct_mean",
+                   "rain_prob_pct_max", "rain_mm_total", "wbgt_sun_max_c"],
+      "properties": {
+        "uv_max": {"$ref": "#/$defs/nonneg_or_null"},
+        "wind_kmh_min": {"$ref": "#/$defs/nonneg_or_null"},
+        "wind_kmh_max": {"$ref": "#/$defs/nonneg_or_null"},
+        "gust_kmh_max": {"$ref": "#/$defs/nonneg_or_null"},
+        "cloud_pct_mean": {"$ref": "#/$defs/pct_or_null"},
+        "rain_prob_pct_max": {"$ref": "#/$defs/pct_or_null"},
+        "rain_mm_total": {"$ref": "#/$defs/nonneg_or_null"},
+        "wbgt_sun_max_c": {"$ref": "#/$defs/num_or_null"}
+      }
+    },
+    "pin_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["peak_kj", "peak_time", "min_kj", "max_kj", "ref_kj", "dump_hours", "dump_hours_daylight"],
+      "properties": {
+        "peak_kj": {"$ref": "#/$defs/nonneg_or_null"},
+        "peak_time": {"$ref": "#/$defs/time_or_null"},
+        "min_kj": {"$ref": "#/$defs/nonneg_or_null"},
+        "max_kj": {"$ref": "#/$defs/nonneg_or_null"},
+        "ref_kj": {"$ref": "#/$defs/nonneg_or_null"},
+        "dump_hours": {"type": "integer", "minimum": 0, "maximum": 24},
+        "dump_hours_daylight": {"type": "integer", "minimum": 0, "maximum": 13}
+      }
+    },
+    "pin_day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kj", "breaker_ft", "break_ft", "break_ft_p10", "break_ft_p90", "iribarren", "breaker_type", "summary"],
+      "properties": {
+        "kj": {"$ref": "#/$defs/hourly_nonneg"},
+        "breaker_ft": {"$ref": "#/$defs/hourly_nonneg"},
+        "break_ft": {"$ref": "#/$defs/hourly_nonneg"},
+        "break_ft_p10": {"$ref": "#/$defs/hourly_nonneg"},
+        "break_ft_p90": {"$ref": "#/$defs/hourly_nonneg"},
+        "iribarren": {"$ref": "#/$defs/hourly_nonneg"},
+        "breaker_type": {"$ref": "#/$defs/hourly_breaker_type"},
+        "summary": {"$ref": "#/$defs/pin_summary"}
+      }
+    },
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "weekday", "data_kind", "complete", "sunrise", "sunset", "tide_extrema",
+                   "times", "bay", "bay_summary", "pins"],
+      "properties": {
+        "date": {"$ref": "#/$defs/date"},
+        "weekday": {"enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]},
+        "data_kind": {"enum": ["forecast", "hindcast"]},
+        "complete": {"type": "boolean"},
+        "sunrise": {"$ref": "#/$defs/time_or_null"},
+        "sunset": {"$ref": "#/$defs/time_or_null"},
+        "tide_extrema": {"type": "array", "items": {"$ref": "#/$defs/tide_extremum"}},
+        "times": {
+          "type": "array", "minItems": 24, "maxItems": 24,
+          "items": {"$ref": "#/$defs/hour_time"}
+        },
+        "bay": {"$ref": "#/$defs/bay"},
+        "bay_summary": {"$ref": "#/$defs/bay_summary"},
+        "pins": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["samara_north", "samara_town", "samara_south", "carrillo_west", "carrillo_middle", "carrillo_east"],
+          "properties": {
+            "samara_north": {"$ref": "#/$defs/pin_day"},
+            "samara_town": {"$ref": "#/$defs/pin_day"},
+            "samara_south": {"$ref": "#/$defs/pin_day"},
+            "carrillo_west": {"$ref": "#/$defs/pin_day"},
+            "carrillo_middle": {"$ref": "#/$defs/pin_day"},
+            "carrillo_east": {"$ref": "#/$defs/pin_day"}
+          }
+        }
+      }
+    },
+    "week_pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["peak_kj", "peak_time", "dump_hours"],
+      "properties": {
+        "peak_kj": {"$ref": "#/$defs/nonneg_or_null"},
+        "peak_time": {"$ref": "#/$defs/time_or_null"},
+        "dump_hours": {"type": "integer", "minimum": 0, "maximum": 168}
+      }
+    },
+    "week": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pins"],
+      "properties": {
+        "pins": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["samara_north", "samara_town", "samara_south", "carrillo_west", "carrillo_middle", "carrillo_east"],
+          "properties": {
+            "samara_north": {"$ref": "#/$defs/week_pin"},
+            "samara_town": {"$ref": "#/$defs/week_pin"},
+            "samara_south": {"$ref": "#/$defs/week_pin"},
+            "carrillo_west": {"$ref": "#/$defs/week_pin"},
+            "carrillo_middle": {"$ref": "#/$defs/week_pin"},
+            "carrillo_east": {"$ref": "#/$defs/week_pin"}
+          }
+        }
+      }
+    }
+  }
+}
