@@ -3,7 +3,15 @@ import Foundation
 /// Build 5 UI logic (Job B). kJ VISUAL domains from the design spec, Rev 2 / Rev 2b.
 /// These are design tokens for drawing, not science and not ratings. Every kJ axis, map
 /// legend, glow color and sparkline top is generated from here; nothing else hard-codes them.
-/// MERGE (5.01c): set the final values from Job A's real data distribution.
+///
+/// Final values (merge 5.01c), checked against daylight hours (06:00–18:00) of the two published
+/// files as regenerated on 2027-01-02: 35 days (Dec 5 – Jan 8), 6 pins, 2,730 pin-hours.
+/// All pins: median 3.1 kJ, 25–75% 1.5–5.5 kJ, 90% 9.2 kJ, 8.8% of hours above 10 kJ.
+/// Day peaks (210): median 5.2 kJ, 90% 12.9 kJ. Five pins sit on the 0–10 scale almost always
+/// (90% of their daylight hours are under 7.1 kJ). Carrillo east is the exception (median 7.0 kJ,
+/// day peak above 10 kJ on 20 of 35 days, largest 42.5 kJ) and is carried by the clamp and the
+/// "▲ NN kJ" cap, as the spec intends. The glow stops 2 / 4 / 6 split the daylight hours
+/// 33% / 29% / 15% / 22%. So the spec's provisional values are kept: 10 / 1–8 / [2, 4, 6] / 10.
 public enum UILogicKjScale {
     /// Fixed upper bound of the Day energy axis and the Week right-side energy axis.
     public static let scaleMax: Double = 10
