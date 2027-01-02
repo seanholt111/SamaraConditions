@@ -90,6 +90,7 @@ final class AppModel: ObservableObject {
     private(set) var uiTesting = false
     private var fixedNow = false
     private var clock: Timer?
+    private var lastRefresh: Date?
 
     init() {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
@@ -127,10 +128,18 @@ final class AppModel: ObservableObject {
             snapshot = withTideFallback(fresh)
             phase = .loaded
             offline = false
+            lastRefresh = Date()
         } catch {
             offline = true
             phase = snapshot == nil ? .empty : .loaded
         }
+    }
+
+    /// Foreground refresh. Skips when a fetch just succeeded (boot already fetched on open).
+    func refreshOnForeground() async {
+        if uiTesting || phase == .loading { return }
+        if let lastRefresh, Date().timeIntervalSince(lastRefresh) < 60 { return }
+        await refresh()
     }
 
     private func startClock() {
