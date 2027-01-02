@@ -1,61 +1,102 @@
 import SamaraCore
 import SwiftUI
 
+/// Build 5 design tokens (spec section 9, Rev 1).
 enum Palette {
-    static let night = Color(red: 0.039, green: 0.055, blue: 0.078)
-    static let track = Color(red: 0.086, green: 0.110, blue: 0.145)
-    static let text = Color(red: 0.949, green: 0.949, blue: 0.941)
-    static let muted = Color(red: 0.604, green: 0.620, blue: 0.651)
-    static let amber = Color(red: 0.976, green: 0.549, blue: 0.039)
-    static let c50 = Color(red: 0.965, green: 0.843, blue: 0.275)
-    static let c40 = Color(red: 0.976, green: 0.549, blue: 0.039)
-    static let c30 = Color(red: 0.831, green: 0.282, blue: 0.259)
-    static let c20 = Color(red: 0.635, green: 0.200, blue: 0.478)
-    static let hatch = Color(red: 0.071, green: 0.031, blue: 0.078)
-    static let hatchLine = Color(red: 0.961, green: 0.776, blue: 0.878)
-    static let lagoon = Color(red: 0.557, green: 0.902, blue: 0.933)
-    static let mid = Color(red: 0.247, green: 0.663, blue: 0.863)
-    static let ocean = Color(red: 0.184, green: 0.400, blue: 0.878)
-    static let deep = Color(red: 0.141, green: 0.314, blue: 0.784)
-    static let cloud = Color(red: 0.788, green: 0.808, blue: 0.839)
-    static let chipFill = Color(red: 0.110, green: 0.141, blue: 0.188)
-    static let chipEdge = Color(red: 0.227, green: 0.259, blue: 0.298)
-    static let line = Color.white
+    static let night = Color(hex: 0x0A0E14)
+    static let surface = Color(hex: 0x111A24)
+    static let track = Color(hex: 0x141D28)
+    static let activeFill = Color(hex: 0x1F3A52)
+    static let border = Color(hex: 0x1F2E3D)
+    static let text = Color(hex: 0xF2F2F0)
+    static let cream = Color(hex: 0xFFF5D0)
+    static let muted = Color(hex: 0x8E9BAA)
+    static let tick = Color(hex: 0x9BB0C4)
+    static let nowGold = Color(hex: 0xFAD564)
+    /// Day energy line and Day energy axis.
+    static let kjLine = Color(hex: 0x78D4E6)
+    /// Week energy line and Week right kJ axis.
+    static let weekKjLine = Color(hex: 0x9CE5F5)
+    /// Break-distance axis on Day and Week.
+    static let axisBreak = Color(hex: 0xF2F2F0)
+    /// Sequential kJ scale for the map glow and History bars. Separate from breaker colors.
+    static let kjSeq: [Color] = [Color(hex: 0x67C5D6), Color(hex: 0x3E8ED0), Color(hex: 0x5A67D8), Color(hex: 0x8858E0)]
+    static let breakerSpill = Color(hex: 0x4E9AA8)
+    static let breakerPlunge = Color(hex: 0xE59A38)
+    /// Shore dump ONLY.
+    static let breakerDump = Color(hex: 0xE5484D)
+    /// Surging: neutral slate bar with a 45° hatch. Not a warning hue.
+    static let breakerSurge = Color(hex: 0x8A94A6)
+    /// Flat (no breaking waves): no bar, a thin 2 pt tick on the 0 ft line.
+    static let breakerFlat = Color(hex: 0x5A6270)
+    static let uv = Color(hex: 0xD96BFF)
+    static let tide = Color(hex: 0x85C7F2)
+    static let reefEst = Color(hex: 0xD9A86C)
+    static let wbgt: [Color] = [Color(hex: 0xE8C33A), Color(hex: 0xE5851E), Color(hex: 0xCC4D43), Color(hex: 0xA83B78)]
+    static let wbgtSun = Color(hex: 0xFFF4DC)
+    static let wbgtShade = Color.white
+    /// Stale sync pill and the IMN banner.
+    static let amber = Color(hex: 0xF98C0A)
+    /// Dark glass behind map pills and scrub readouts.
+    static let glass = Color(hex: 0x07101A)
+    static let glassBorder = Color(hex: 0x263B50)
+    static let readoutGlass = Color(hex: 0x0B131E)
+    /// Cloud bars (neutral) and the rain share of a bar.
+    static let cloudBar = Color(hex: 0x4A5563)
+    static let rainBar = Color(hex: 0x3E8ED0)
 
-    static func zone(_ minutes: HeatMinutes) -> Color {
-        switch minutes {
-        case .minutes(50): return c50
-        case .minutes(40): return c40
-        case .minutes(30): return c30
-        case .minutes(20): return c20
-        case .stop: return hatch
-        default: return c20
+    static func breaker(_ kind: BreakerKind?) -> Color {
+        switch kind {
+        case .spilling: return breakerSpill
+        case .plunging: return breakerPlunge
+        case .shoreDump: return breakerDump
+        case .surging: return breakerSurge
+        case .flat: return breakerFlat
+        case nil: return muted.opacity(0.4)
         }
+    }
+
+    /// Sequential kJ color. The stops are design tokens (UILogicKjScale.glowStops, spec Rev 2):
+    /// a color scale for drawing, not ratings.
+    static func kjSequential(_ kj: Double?) -> Color {
+        guard let kj else { return muted }
+        return kjSeq[min(max(UILogicKjScale.glowIndex(kj), 0), kjSeq.count - 1)]
+    }
+}
+
+extension Color {
+    init(hex: UInt32) {
+        self.init(
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255
+        )
     }
 }
 
 enum SamaraFont {
-    static func chip() -> Font { .system(size: 13, weight: .semibold) }
-    static func tab() -> Font { .system(size: 15, weight: .semibold) }
-    static func readout() -> Font { .system(size: 22, weight: .medium) }
-    static func band() -> Font { .system(size: 12, weight: .semibold) }
-    static func window(_ large: Bool) -> Font { .system(size: large ? 22 : 17, weight: .bold) }
+    /// Fixed-size system font with tabular digits. Sizes come from `LayoutMetrics`, which
+    /// already accounts for the accessibility layout.
+    static func num(_ size: CGFloat, _ weight: Font.Weight = .semibold) -> Font {
+        .system(size: size, weight: weight).monospacedDigit()
+    }
 }
 
-func tempText(_ value: Double) -> String {
-    String(format: "%.1f°", value)
-}
+/// `Example data` honesty badge. Show it on a layer while `BeachSnapshot.isExample(layer, pin:)`
+/// is true; it disappears on its own once the data says validated.
+struct ExampleBadge: View {
+    var compact = false
+    var scale: CGFloat = 1
 
-func axisTick(_ date: Date) -> String {
-    let parts = CostaRica.calendar.dateComponents([.hour, .minute], from: date)
-    let hour = parts.hour ?? 0
-    let minute = parts.minute ?? 0
-    let hour12 = hour % 12 == 0 ? 12 : hour % 12
-    let suffix = hour < 12 ? "a" : "p"
-    if minute == 0 { return "\(hour12)\(suffix)" }
-    return String(format: "%d:%02d%@", hour12, minute, suffix)
-}
-
-func shortRange(_ span: TimeSpan) -> String {
-    WindowText.range(span)
+    var body: some View {
+        Text(compact ? "Ex." : "Example data")
+            .font(.system(size: 8.6 * scale, weight: .bold))
+            .foregroundStyle(Palette.tick)
+            .padding(.horizontal, 5 * scale)
+            .padding(.vertical, 1.5 * scale)
+            .overlay(RoundedRectangle(cornerRadius: 4 * scale).stroke(Palette.glassBorder, lineWidth: 1))
+            .fixedSize()
+            .accessibilityLabel("Example data")
+            .accessibilityIdentifier("example-badge")
+    }
 }
