@@ -7,10 +7,42 @@ final class UILogicKjScaleTests: XCTestCase {
         XCTAssertEqual(UILogicKjScale.dayTicks.last, UILogicKjScale.scaleMax)
         let labels = UILogicKjScale.dayTickLabels
         XCTAssertEqual(labels.first, "0")
-        XCTAssertEqual(labels.last, "\(Int(UILogicKjScale.scaleMax)) kJ")
+        XCTAssertEqual(labels.last, "\(UILogicKjScale.number(UILogicKjScale.scaleMax)) kJ")
         XCTAssertEqual(labels.filter { $0.contains("kJ") }.count, 1)
         XCTAssertTrue(UILogicKjScale.weekTopTickLabel.hasSuffix(" kJ"))
         XCTAssertTrue(UILogicKjScale.historyTopTickLabel.hasSuffix(" kJ"))
+    }
+
+    /// Tick step and count follow whatever scaleMax the merge picks; the top tick is always the
+    /// token itself and there are never more than 6 ticks (SE energy plot height).
+    func testTickStepDerivesFromAnyScaleMax() {
+        XCTAssertEqual(UILogicKjScale.tickStep(for: 10), 2)
+        XCTAssertEqual(UILogicKjScale.tickStep(for: 8), 2)
+        XCTAssertEqual(UILogicKjScale.tickStep(for: 12), 3)
+        XCTAssertEqual(UILogicKjScale.tickStep(for: 15), 3)
+        XCTAssertEqual(UILogicKjScale.tickStep(for: 6), 2)
+        XCTAssertEqual(UILogicKjScale.tickStep(for: 5), 1)
+        XCTAssertEqual(UILogicKjScale.tickStep(for: 7.5), 2.5)
+        for top in [4.0, 5, 6, 7, 7.5, 8, 9, 10, 11, 12, 14, 15, 16, 20, 25, 30] {
+            let step = UILogicKjScale.tickStep(for: top)
+            let intervals = (top / step).rounded()
+            XCTAssertLessThanOrEqual(intervals, Double(UILogicKjScale.maxTickIntervals), "top \(top)")
+            XCTAssertEqual(intervals * step, top, accuracy: 1e-9, "top \(top) must be the top tick")
+        }
+        XCTAssertEqual(UILogicKjScale.dayTickStep, UILogicKjScale.tickStep(for: UILogicKjScale.scaleMax))
+        XCTAssertLessThanOrEqual(UILogicKjScale.dayTicks.count, UILogicKjScale.maxTickIntervals + 1)
+    }
+
+    func testTokenNumbersAreNotTruncated() {
+        XCTAssertEqual(UILogicKjScale.number(10), "10")
+        XCTAssertEqual(UILogicKjScale.number(7.5), "7.5")
+        XCTAssertEqual(UILogicKjScale.tickLabel(12), "12 kJ")
+    }
+
+    func testCapLabelNeverReadsOnScale() {
+        XCTAssertEqual(UILogicKjScale.capLabel(peak: 8.4, top: 8), "▲ 8.4 kJ")
+        XCTAssertEqual(UILogicKjScale.capLabel(peak: 8.6, top: 8), "▲ 9 kJ")
+        XCTAssertEqual(UILogicKjScale.capLabel(peak: 49, top: 10), "▲ 49 kJ")
     }
 
     func testFixedScaleClampsAndCaps() {

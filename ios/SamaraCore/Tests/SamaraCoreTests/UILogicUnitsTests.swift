@@ -30,7 +30,7 @@ final class UILogicUnitsTests: XCTestCase {
         XCTAssertEqual(UILogicUnits.windArrowRotation(fromDeg: 270), 90, accuracy: 0.001)
         XCTAssertEqual(
             UILogicUnits.spokenWind(fromDeg: 45, kmh: 14, gustKmh: 24),
-            "Wind from northeast, 14 kilometers per hour, gusts to 24"
+            "Wind from northeast, 14 kilometers per hour, gusts to 24 kilometers per hour"
         )
     }
 

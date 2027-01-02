@@ -2,7 +2,7 @@ import Foundation
 
 /// Build 5 UI logic for Weather History (Job B). Pure layout math and strings, Foundation only.
 /// Every visible and spoken number states its unit (rule of Jan 2 2027). No judgment words:
-/// the two computed quick jumps are named by what they are, `Highest kJ` and `Lowest kJ`.
+/// the two computed quick jumps are named by what they are, `Highest day peak` and `Lowest day peak`.
 public enum UILogicHistory {
     // MARK: Calendar layout
 
@@ -129,11 +129,11 @@ public enum UILogicHistory {
     public enum JumpKind: Equatable {
         case highest, lowest, recent
 
-        /// Card caption.
+        /// Card caption. "day peak" = daylight hours (spec Rev 2); the half-width card has room.
         public var caption: String {
             switch self {
-            case .highest: return "Highest kJ"
-            case .lowest: return "Lowest kJ"
+            case .highest: return "Highest day peak"
+            case .lowest: return "Lowest day peak"
             case .recent: return "Hindcast"
             }
         }

@@ -292,16 +292,14 @@ public enum UILogicMap {
 
     // MARK: Legend (numbers come only from UILogicKjScale, spec Rev 2)
 
-    private static func whole(_ value: Double) -> String { "\(Int(value.rounded()))" }
-
     /// Text left of the gradient swatch: "1" (Day), "7d day peak 1" (Week).
     public static func legendLow(week: Bool) -> String {
-        let low = whole(UILogicKjScale.legendMin)
+        let low = UILogicKjScale.number(UILogicKjScale.legendMin)
         return week ? "7d day peak \(low)" : low
     }
 
     /// Text right of the swatch: "8+ kJ".
-    public static func legendHigh() -> String { "\(whole(UILogicKjScale.legendMax))+ kJ" }
+    public static func legendHigh() -> String { "\(UILogicKjScale.number(UILogicKjScale.legendMax))+ kJ" }
 
     /// "dump" (Day), "dump day" (Week).
     public static func legendDumpWord(week: Bool) -> String { week ? "dump day" : "dump" }
@@ -336,7 +334,7 @@ public enum UILogicMap {
     public struct WindPill: Equatable, Sendable {
         /// "from NE · 14 km/h · gust 24 km/h" / "from NE · 12–22 km/h"
         public var text: String
-        /// "Wind from northeast, 14 kilometers per hour, gusts to 24"
+        /// "Wind from northeast, 14 kilometers per hour, gusts to 24 kilometers per hour"
         public var spoken: String
         /// Flow-convention arrow: degrees clockwise from up (points where the wind blows toward).
         public var arrowRotation: Double

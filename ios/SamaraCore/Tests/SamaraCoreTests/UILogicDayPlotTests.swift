@@ -108,7 +108,7 @@ final class UILogicDayPlotTests: XCTestCase {
         XCTAssertEqual(axis.lower, 0)
         XCTAssertEqual(axis.upper, UILogicKjScale.scaleMax)
         XCTAssertEqual(axis.labels, UILogicKjScale.dayTickLabels)
-        XCTAssertEqual(axis.labels.last, UILogicUnits.kjWhole(UILogicKjScale.scaleMax))
+        XCTAssertEqual(axis.labels.last, UILogicKjScale.tickLabel(UILogicKjScale.scaleMax))
         XCTAssertEqual(axis.ticks.count, axis.labels.count)
     }
 
@@ -206,7 +206,7 @@ final class UILogicDayPlotTests: XCTestCase {
     func testEnergySummary() {
         XCTAssertEqual(
             P.energySummary(pinName: "Carrillo east end", kj: 7.8, hour: 16, minKj: 7.1, maxKj: 14.2),
-            "Wave energy at Carrillo east end, 7.8 kilojoules at 4 PM. Daily range 7.1 to 14.2 kilojoules."
+            "Wave energy at Carrillo east end, 7.8 kilojoules at 4 PM. Daylight range 7.1 to 14.2 kilojoules."
         )
         XCTAssertEqual(P.energyAxisSummary(), "Left axis, \(UILogicKjScale.spokenAxis).")
     }

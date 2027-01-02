@@ -210,10 +210,11 @@ public enum UILogicUnits {
         "\(spokenKj(kj)), \(spokenFeet(feet))"
     }
 
-    /// "Wind from northeast, 14 kilometers per hour, gusts to 24"
+    /// "Wind from northeast, 14 kilometers per hour, gusts to 24 kilometers per hour" (Rev 1:
+    /// every spoken number carries its unit, the gust included)
     public static func spokenWind(fromDeg: Double, kmh: Double, gustKmh: Double?) -> String {
         var text = "Wind from \(compassSpoken(fromDeg)), \(Int(kmh.rounded())) kilometers per hour"
-        if let gustKmh { text += ", gusts to \(Int(gustKmh.rounded()))" }
+        if let gustKmh { text += ", gusts to \(Int(gustKmh.rounded())) kilometers per hour" }
         return text
     }
 }

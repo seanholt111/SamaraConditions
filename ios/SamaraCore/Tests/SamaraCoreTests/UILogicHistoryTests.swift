@@ -66,7 +66,8 @@ final class UILogicHistoryTests: XCTestCase {
         XCTAssertEqual(cap?.index, 3)
         XCTAssertEqual(cap?.label, "▲ 49 kJ")
         XCTAssertEqual(UILogicHistory.sparklineTopTick, UILogicKjScale.historyTopTickLabel)
-        XCTAssertEqual(UILogicHistory.sparklineTopTick, "10 kJ")
+        XCTAssertEqual(UILogicHistory.sparklineTopTick,
+                       "\(UILogicKjScale.number(UILogicKjScale.historySparklineMax)) kJ")
     }
 
     func testHighestLowestTiesGoToMostRecent() {
@@ -88,7 +89,7 @@ final class UILogicHistoryTests: XCTestCase {
             UILogicHistory.Jump(kind: .recent, index: 2),
             UILogicHistory.Jump(kind: .recent, index: 1),
         ])
-        XCTAssertEqual(jumps.map { $0.kind.caption }, ["Highest kJ", "Lowest kJ", "Hindcast", "Hindcast"])
+        XCTAssertEqual(jumps.map { $0.kind.caption }, ["Highest day peak", "Lowest day peak", "Hindcast", "Hindcast"])
         XCTAssertEqual(UILogicHistory.quickJumps(ids: ["2027-01-02"], peaks: [4], todayID: "2027-01-02"), [])
         let noValues = UILogicHistory.quickJumps(ids: ["2027-01-01"], peaks: [nil], todayID: "2027-01-02")
         XCTAssertEqual(noValues, [UILogicHistory.Jump(kind: .recent, index: 0)])

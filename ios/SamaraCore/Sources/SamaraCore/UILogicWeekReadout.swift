@@ -250,18 +250,19 @@ public enum UILogicWeekReadout {
 
     // MARK: Daily summaries (accessibility value when no scrub is active)
 
-    /// "7–14 kJ, ▲ 4h"
+    /// "7–14 kJ, ▲ 4h" (daylight min – day peak; the 50 pt left column has no room for "day peak")
     public static func wavesDailyText(minKj: Double?, peakKj: Double?, dumpHours: Int) -> String {
         let range = kjRangeText(min: minKj, max: peakKj)
         guard let badge = dumpBadge(hours: dumpHours) else { return range }
         return "\(range), \(badge)"
     }
 
-    /// "daily range 7 to 14 kilojoules, shore dump 4 hours"
+    /// "daylight range 7 to 14 kilojoules, shore dump 4 hours". min / peak are daylight values
+    /// (06:00–18:00, spec Rev 2), hence "daylight range".
     public static func wavesDailySpoken(minKj: Double?, peakKj: Double?, dumpHours: Int) -> String {
         var text: String
         if let minKj, let peakKj {
-            text = "daily range \(Int(minKj.rounded())) to \(Int(peakKj.rounded())) kilojoules"
+            text = "daylight range \(Int(minKj.rounded())) to \(Int(peakKj.rounded())) kilojoules"
         } else {
             text = "wave energy not available"
         }

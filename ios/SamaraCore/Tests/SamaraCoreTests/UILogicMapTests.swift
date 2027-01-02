@@ -268,7 +268,7 @@ final class UILogicMapTests: XCTestCase {
     func testWindPill() {
         let day = M.dayWind(fromDeg: 45, kmh: 14.2, gustKmh: 24.4)
         XCTAssertEqual(day?.text, "from NE · 14 km/h · gust 24 km/h")
-        XCTAssertEqual(day?.spoken, "Wind from northeast, 14 kilometers per hour, gusts to 24")
+        XCTAssertEqual(day?.spoken, "Wind from northeast, 14 kilometers per hour, gusts to 24 kilometers per hour")
         XCTAssertEqual(day?.arrowRotation ?? -1, 225, accuracy: 1e-9)
         XCTAssertNil(M.dayWind(fromDeg: nil, kmh: 14, gustKmh: 20))
         XCTAssertNil(M.dayWind(fromDeg: 45, kmh: nil, gustKmh: 20))

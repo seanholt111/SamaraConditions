@@ -7,8 +7,6 @@ import Foundation
 public enum UILogicKjScale {
     /// Fixed upper bound of the Day energy axis and the Week right-side energy axis.
     public static let scaleMax: Double = 10
-    /// Day axis ticks, bottom to top: 0 / 2 / 4 / 6 / 8 / 10. The top one carries " kJ".
-    public static let dayTickStep: Double = 2
     public static let legendMin: Double = 1
     public static let legendMax: Double = 8
     /// Ascending boundaries between the four sequential glow colors.
@@ -17,21 +15,56 @@ public enum UILogicKjScale {
     /// "Peak" always means daylight hours, 06:00–18:00 local: clock hours 6 through 18.
     public static let daylightPeakHours: ClosedRange<Int> = 6...18
 
+    // MARK: Day axis ticks (derived from `scaleMax`; nothing else hard-codes a step or a count)
+
+    /// Most intervals a kJ axis may have (6 ticks). The SE energy plot (84 pt) has no room for
+    /// more 11 pt labels.
+    public static let maxTickIntervals = 5
+
+    /// "Nice" step for a 0…`top` axis: the smallest of 1, 2, 2.5, 3, 4, 5, 10, 20, 25, 50 that
+    /// divides `top` evenly into at most `maxTickIntervals` intervals, so the top tick is always
+    /// `top` itself. 10 → 2 (0/2/…/10), 8 → 2, 12 → 3, 15 → 3, 6 → 2. Otherwise `top / 4`.
+    public static func tickStep(for top: Double) -> Double {
+        guard top > 0, top.isFinite else { return 1 }
+        for step in [1, 2, 2.5, 3, 4, 5, 10, 20, 25, 50] as [Double] {
+            let intervals = (top / step).rounded()
+            guard intervals >= 1, intervals <= Double(maxTickIntervals) else { continue }
+            if abs(intervals * step - top) < 1e-9 { return step }
+        }
+        return top / 4
+    }
+
+    /// Day axis tick step from the token: 2 while `scaleMax` is 10.
+    public static var dayTickStep: Double { tickStep(for: scaleMax) }
+
+    /// Day axis ticks bottom to top, 0 … `scaleMax` (the last one is exactly `scaleMax`).
     public static var dayTicks: [Double] {
-        Array(stride(from: 0, through: scaleMax, by: dayTickStep))
+        let step = dayTickStep
+        let count = max(1, Int((scaleMax / step).rounded()))
+        return (0...count).map { $0 == count ? scaleMax : Double($0) * step }
     }
 
     /// Tick labels bottom to top; only the top tick carries the unit: ["0","2",…,"10 kJ"].
     public static var dayTickLabels: [String] {
         let ticks = dayTicks
         return ticks.enumerated().map { index, value in
-            index == ticks.count - 1 ? UILogicUnits.kjWhole(value) : "\(Int(value.rounded()))"
+            index == ticks.count - 1 ? tickLabel(value) : number(value)
         }
     }
 
     /// Week right axis top tick, "10 kJ".
-    public static var weekTopTickLabel: String { UILogicUnits.kjWhole(scaleMax) }
-    public static var historyTopTickLabel: String { UILogicUnits.kjWhole(historySparklineMax) }
+    public static var weekTopTickLabel: String { tickLabel(scaleMax) }
+    public static var historyTopTickLabel: String { tickLabel(historySparklineMax) }
+
+    /// A token number as written on screen: whole when whole ("10"), else one decimal ("7.5").
+    /// Tokens are never truncated (a 7.5 top must not read "7").
+    public static func number(_ value: Double) -> String {
+        let text = String(format: "%.1f", value)
+        return text.hasSuffix(".0") ? String(text.dropLast(2)) : text
+    }
+
+    /// "10 kJ"
+    public static func tickLabel(_ value: Double) -> String { "\(number(value)) kJ" }
 
     /// The scale is FIXED. Values above the top clamp to the top edge (never silently clipped:
     /// see `capLabel`).
@@ -47,10 +80,12 @@ public enum UILogicKjScale {
     public static func isClamped(_ kj: Double, top: Double = scaleMax) -> Bool { kj > top }
 
     /// Cap label drawn at the top of the plot at the peak hour when the peak is off the scale:
-    /// "▲ 31 kJ" (true value). nil when everything fits.
+    /// "▲ 31 kJ" (true value). nil when everything fits. Whole kJ when that still reads above the
+    /// top; one decimal when rounding would make it look on-scale (8.4 over an 8 top → "▲ 8.4 kJ").
     public static func capLabel(peak: Double?, top: Double = scaleMax) -> String? {
         guard let peak, peak > top else { return nil }
-        return "▲ \(UILogicUnits.kjWhole(peak))"
+        if peak.rounded() > top { return "▲ \(UILogicUnits.kjWhole(peak))" }
+        return "▲ \(UILogicUnits.kj(peak))"
     }
 
     /// Index and value of the highest value above the scale, for placing the cap label.
@@ -72,22 +107,22 @@ public enum UILogicKjScale {
 
     /// Day map legend: "1 … 8+ kJ · ▲ dump · --- reef est."
     public static var dayLegend: String {
-        "\(Int(legendMin)) … \(Int(legendMax))+ kJ · ▲ dump · --- reef est."
+        "\(number(legendMin)) … \(number(legendMax))+ kJ · ▲ dump · --- reef est."
     }
 
     /// Week map legend: "7d day peak 1 … 8+ kJ · ▲ dump day · --- reef est."
     public static var weekLegend: String {
-        "7d day peak \(Int(legendMin)) … \(Int(legendMax))+ kJ · ▲ dump day · --- reef est."
+        "7d day peak \(number(legendMin)) … \(number(legendMax))+ kJ · ▲ dump day · --- reef est."
     }
 
     /// "Wave energy, 1 to 8 or more kilojoules"
     public static var spokenLegend: String {
-        "Wave energy, \(Int(legendMin)) to \(Int(legendMax)) or more kilojoules"
+        "Wave energy, \(number(legendMin)) to \(number(legendMax)) or more kilojoules"
     }
 
-    /// "Wave energy, 0 to 10 kilojoules" (axis summary for VoiceOver).
+    /// "wave energy, 0 to 10 kilojoules" (axis summary for VoiceOver).
     public static var spokenAxis: String {
-        "wave energy, 0 to \(Int(scaleMax)) kilojoules"
+        "wave energy, 0 to \(number(scaleMax)) kilojoules"
     }
 
     /// Daylight (06:00–18:00) min and max of 24 hourly values.

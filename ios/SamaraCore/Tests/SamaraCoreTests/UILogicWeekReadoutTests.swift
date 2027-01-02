@@ -24,8 +24,10 @@ final class UILogicWeekReadoutTests: XCTestCase {
     }
 
     func testKjScaleIsFixedToken() {
-        XCTAssertEqual(UILogicKjScale.weekTopTickLabel, "10 kJ")
-        XCTAssertTrue(R.wavesAxisSummary(feetTop: 150).hasSuffix("0 to 10 kilojoules."))
+        // Derived from the token, so a new scaleMax needs no edit here.
+        let top = UILogicKjScale.number(UILogicKjScale.scaleMax)
+        XCTAssertEqual(UILogicKjScale.weekTopTickLabel, "\(top) kJ")
+        XCTAssertTrue(R.wavesAxisSummary(feetTop: 150).hasSuffix("0 to \(top) kilojoules."))
     }
 
     func testWbgtBands() {
@@ -153,7 +155,7 @@ final class UILogicWeekReadoutTests: XCTestCase {
         XCTAssertEqual(R.wavesDailyText(minKj: 7, peakKj: 14, dumpHours: 4), "7–14 kJ, ▲ 4h")
         XCTAssertEqual(R.wavesDailyText(minKj: 3, peakKj: 5, dumpHours: 0), "3–5 kJ")
         XCTAssertEqual(R.wavesDailySpoken(minKj: 7, peakKj: 14, dumpHours: 1),
-                       "daily range 7 to 14 kilojoules, shore dump 1 hour")
+                       "daylight range 7 to 14 kilojoules, shore dump 1 hour")
         XCTAssertEqual(R.heatDailyText(peakSun: 31.6, coolStart: 6.25, coolEnd: 8.5), "31.6°C, 6:15–8:30a")
         XCTAssertEqual(R.heatDailySpoken(peakSun: 31.6, coolStart: 6.25, coolEnd: 8.5),
                        "peak WBGT 31.6 degrees Celsius in sun, cool window 6:15 AM to 8:30 AM")
@@ -174,7 +176,7 @@ final class UILogicWeekReadoutTests: XCTestCase {
         XCTAssertEqual(
             R.rowLabel(sentence: sentence, axisSummary: R.wavesAxisSummary(feetTop: 100)),
             "Saturday January 2 at 4 PM, 3.9 kilojoules, breaks 32 feet out, shore dump. "
-                + "Left axis, break distance, 0 to 100 feet. Right axis, wave energy, 0 to 10 kilojoules."
+                + "Left axis, break distance, 0 to 100 feet. Right axis, \(UILogicKjScale.spokenAxis)."
         )
     }
 

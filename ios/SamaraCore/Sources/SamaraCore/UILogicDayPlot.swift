@@ -458,12 +458,14 @@ public enum UILogicDayPlot {
         "Left axis, WBGT, \(Int(bottomTick.rounded())) to \(Int(topTick.rounded())) degrees Celsius."
     }
 
-    /// "Wave energy at Carrillo east end, 7.8 kilojoules at 4 PM. Daily range 7.1 to 14.2 kilojoules."
+    /// "Wave energy at Carrillo east end, 7.8 kilojoules at 4 PM. Daylight range 7.1 to 14.2 kilojoules."
+    /// `minKj` / `maxKj` are the DAYLIGHT (06:00–18:00) min and day peak (spec Rev 2), so the
+    /// spoken range says "Daylight", not "Daily".
     public static func energySummary(pinName: String, kj: Double?, hour: Int, minKj: Double?, maxKj: Double?) -> String {
         let value = spokenOrMissing(kj, UILogicUnits.spokenKj)
         var text = "Wave energy at \(pinName), \(value) at \(UILogicUnits.spokenHour(hour))."
         if let minKj, let maxKj, minKj.isFinite, maxKj.isFinite {
-            text += " Daily range \(trimmed(minKj)) to \(UILogicUnits.spokenKj(maxKj))."
+            text += " Daylight range \(trimmed(minKj)) to \(UILogicUnits.spokenKj(maxKj))."
         }
         return text
     }
