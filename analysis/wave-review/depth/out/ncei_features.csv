@@ -1,0 +1,34 @@
+kind,id,platform,provider,instrument,start_utc,n_vertices,samara_min_dist_m,carrillo_min_dist_m
+CSB line,20250106011511172901_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 00:47,153,81,103
+CSB line,20250106005137436666_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 00:26,136,1731,5898
+CSB line,20250106061353574204_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 05:45,2,446,0
+CSB line,20250106020431264705_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 01:35,2,484,0
+CSB line,20250106095604282564_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 09:27,2,449,0
+CSB line,20250106045848916950_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 04:30,2,476,0
+CSB line,20250106104526099413_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 10:17,6,446,0
+CSB line,20250106093121291423_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 09:02,2,460,0
+CSB line,20250106072850570942_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 07:00,2,447,0
+CSB line,20250106110956490663_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 10:42,133,623,0
+CSB line,20250106034424863350_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 03:15,2,485,0
+CSB line,20250106090607574763_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 08:38,2,444,0
+CSB line,20250106054906755631_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 05:20,2,463,0
+CSB line,20250106013936695262_f8f0b4d7-96c6-11ef-8ae8-57f14c2fcdd5.tar.gz,Prime Time,SeaKeepers,Furuno DFF-3D,2025-01-06 01:11,35,485,0
+CSB line,20261117131027148617_00000000-0000-0000-0000-000009230402.tar.gz,Island Princess,Carnival,,2025-12-16 00:00,4555,9462,11631
+CSB line,20250314163058636046_cb79375b-6320-47cd-9a7c-d3014ab4f537.tar.gz,Nat Geo Quest,Rosepoint,,2025-03-03 08:09,4742,10208,13884
+CSB line,20260207111214686931_00000000-0000-0000-0000-000009221279.tar.gz,MS Zuiderdam,Carnival,,2026-02-06 00:00,8659,10561,12531
+CSB line,20260201094415088746_00000000-0000-0000-0000-000009230402.tar.gz,Island Princess,Carnival,,2026-01-16 00:43,4037,8509,10617
+CSB line,20260321120047458091_50dd61c0-005b-47e8-995e-3efca70896cb.tar.gz,Wicked,Signal K,Raymarine ITC5,2026-03-21 06:00,2,0,250
+CSB line,20260321060051967993_50dd61c0-005b-47e8-995e-3efca70896cb.tar.gz,Wicked,Signal K,Raymarine ITC5,2026-03-21 00:00,2,0,224
+CSB line,20260321180049226385_50dd61c0-005b-47e8-995e-3efca70896cb.tar.gz,Wicked,Signal K,Raymarine ITC5,2026-03-21 12:00,900,0,268
+CSB line,20260321000052717124_50dd61c0-005b-47e8-995e-3efca70896cb.tar.gz,Wicked,Signal K,Raymarine ITC5,2026-03-20 18:00,436,0,84
+CSB line,20260922034734965933_e0ea563a-d4f3-11f0-81ba-a47d25ef963a.tar.gz,CV - Power of Seattle,SeaKeepers,Arimar DST810,2026-05-23 21:04,74,8066,11473
+CSB line,20260922034748547897_e0ea563a-d4f3-11f0-81ba-a47d25ef963a.tar.gz,CV - Power of Seattle,SeaKeepers,Arimar DST810,2026-05-23 21:23,80,8028,10791
+CSB line,20261012131049461705_024883f7-1502-4e83-897d-ea9c9adc99dd.tar.gz,Anonymous,FarSounder,,2026-01-19 12:24,1042,614,0
+CSB line,20261123030403295029_7d619291-d4d9-11f0-b6b9-a47d25ef963a.tar.gz,CV - GOSH,SeaKeepers,Arimar DST810,2026-05-23 21:07,61,8510,11822
+CSB line,20261123030423235576_7d619291-d4d9-11f0-b6b9-a47d25ef963a.tar.gz,CV - GOSH,SeaKeepers,Arimar DST810,2026-05-23 21:37,62,8569,10803
+CSB line,20261123030353015452_7d619291-d4d9-11f0-b6b9-a47d25ef963a.tar.gz,CV - GOSH,SeaKeepers,Arimar DST810,2026-05-23 20:53,57,9676,13555
+CSB line,20261123030413402375_7d619291-d4d9-11f0-b6b9-a47d25ef963a.tar.gz,CV - GOSH,SeaKeepers,Arimar DST810,2026-05-23 21:22,61,8376,10862
+multibeam footprint,NEMO04MV,Melville,"University of California San Diego, Scripps Institution of Oceanography (UCSD/SIO)",SeaBeam 2000,2000-06-12 00:00,234993,8280,10635
+trackline bathymetry,YAQ7309,Yaquina,Oregon State University,,,145503,6836,6657
+trackline bathymetry,IG2406,Ida Green,University of Texas Institute for Geophysics,,,107423,7565,9701
+trackline bathymetry,NEMO04MV,Melville,Scripps Institution of Oceanography,,,144667,9780,11898

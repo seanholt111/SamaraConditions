@@ -1,0 +1,19 @@
+source,bay,n_in_band,n_below_0,native,min,max
+GMRT max-res topo,samara,1590,233,1.99 arcsec,-3.857865571975708,28.63374137878418
+GMRT max-res topo,carrillo,679,20,1.99 arcsec,-2.4522898197174072,31.328136444091797
+GMRT topo-mask (real data only),samara,1,0,1.99 arcsec,23.93062973022461,23.93062973022461
+GMRT topo-mask (real data only),carrillo,2,0,1.99 arcsec,13.372222900390625,18.361326217651367
+Copernicus GLO-30,samara,6201,1,1.00 arcsec,-2.595289707183838,4.83324670791626
+Copernicus GLO-30,carrillo,2643,0,1.00 arcsec,0.0,9.325793266296387
+ETOPO 2022 15s surface,samara,27,16,15 arcsec,-302.0,53.0
+ETOPO 2022 15s surface,carrillo,11,4,15 arcsec,-19.0,18.0
+GEBCO 2026 (TID != 0),samara,2,2,15 arcsec,-3.0,-2.0
+GEBCO 2026 (TID != 0),carrillo,0,0,15 arcsec,,
+"GEBCO 2026 (all, incl. TID 0 land)",samara,27,2,15 arcsec,-3.0,25.0
+"GEBCO 2026 (all, incl. TID 0 land)",carrillo,11,0,15 arcsec,3.0,18.0
+SRTM15+ (geo/data),samara,26,19,15 arcsec,-120.0,33.0
+SRTM15+ (geo/data),carrillo,9,7,15 arcsec,-18.0,21.0
+CSB crowdsourced (QC ok),samara,39684,39680,points,-24.22,0.93
+CSB crowdsourced (QC ok),carrillo,28289,28289,points,-18.36,-3.02
+ICESat-2 ATL03 bottom windows (A/B),samara,29,29,80 m windows,-5.19,-0.27
+ICESat-2 ATL03 bottom windows (A/B),carrillo,31,31,80 m windows,-7.49,-4.91

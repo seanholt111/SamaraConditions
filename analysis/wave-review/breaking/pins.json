@@ -1,0 +1,1635 @@
+{
+ "generated": "2027-01-01 (America/Costa_Rica)",
+ "status": "analysis estimate, not used by the app; see BREAKING-AND-BATHYMETRY.md",
+ "tags": {
+  "M": "measured",
+  "C": "computed from measured inputs",
+  "E": "estimated"
+ },
+ "units": {
+  "angles": "degrees clockwise from north; swell directions are where the swell comes FROM",
+  "distances": "feet from the waterline",
+  "tide": "feet on the app's Puntarenas tide table"
+ },
+ "tide_scale": {
+  "value": 0.78,
+  "range": [
+   0.72,
+   0.84
+  ],
+  "meaning": "real tide height at this coast = value x the Puntarenas table height [C]"
+ },
+ "example_days": {
+  "december": {
+   "label": "Typical December day",
+   "basis": "daytime medians, Decembers 2022-2026 (primary) and 2025-2026 (secondary)",
+   "swell_wave_height": 0.7,
+   "swell_wave_period": 8.8,
+   "swell_wave_direction": 192,
+   "secondary_swell_wave_height": 0.38,
+   "secondary_swell_wave_period": 12.1,
+   "secondary_swell_wave_direction": 227
+  },
+  "south_swell": {
+   "label": "Typical April-June south-swell day",
+   "basis": "daytime medians of April-June hours with the primary swell from 180-225 deg (83% of hours), 2022-2026 (primary) and 2025-2026 (secondary)",
+   "swell_wave_height": 0.96,
+   "swell_wave_period": 9.7,
+   "swell_wave_direction": 190,
+   "secondary_swell_wave_height": 0.5,
+   "secondary_swell_wave_period": 11.7,
+   "secondary_swell_wave_direction": 231
+  },
+  "south_swell_strong": {
+   "label": "Strong April-June south swell (top quarter)",
+   "basis": "medians of the top quarter (by energy) of April-June south-swell hours, 2022-2026",
+   "swell_wave_height": 1.18,
+   "swell_wave_period": 11.9,
+   "swell_wave_direction": 196,
+   "secondary_swell_wave_height": 0.4,
+   "secondary_swell_wave_period": 7.65,
+   "secondary_swell_wave_direction": 232
+  }
+ },
+ "example_tides_ft": {
+  "low": 0.9305000000000001,
+  "mid": 4.6034999999999995,
+  "high": 8.276499999999999,
+  "spring_low": -0.6625500000000001,
+  "spring_high": 9.7112
+ },
+ "pins": [
+  {
+   "id": "P1",
+   "key": "samara_north",
+   "name": "Sámara north end",
+   "beach": "samara",
+   "lat": 9.876198,
+   "lon": -85.531248,
+   "on_osm_way": 431125168,
+   "how_chosen": "350 m along the coastline from the beach west end: on open sand in front of the large open field west of the Rio Lagarto estuary, ~150 m past the west-end rocks and ~150 m short of the estuary tidal flats (s_rel ~470-720 m). Campo Ferial is not mapped in OSM; the 400-600 m band asked for falls on the estuary fan, so it was moved west.",
+   "moved_from_nominal_m": 0.0,
+   "alongshore_from_west_end_m": 350,
+   "shore_normal_deg": 123,
+   "shore_normal_pm_deg": 8,
+   "shore_normal_source": "[C] line fit to the OSM coastline (pins/pins.py); averaged with the imagery reading [E]",
+   "window_deg": [
+    [
+     136,
+     209
+    ]
+   ],
+   "window_clear_of_reef_deg": [
+    [
+     136,
+     145
+    ],
+    [
+     174,
+     193
+    ]
+   ],
+   "window_source": "[C] 1-degree straight-line ray sweep from 50 m off the pin, open = no land within 20 km; reef/rock lines digitised by eye from one image [E]",
+   "slope": 0.0144,
+   "slope_one_in": 70,
+   "slope_table_frame": 0.0184,
+   "slope_table_frame_16_84": [
+    0.0179,
+    0.0189
+   ],
+   "slope_levels_covered_table_ft": [
+    -1.3,
+    7.5
+   ],
+   "slope_source": "[C] Sentinel-2 waterline positions against Puntarenas tide, transect P1 (sat/profiles_summary.csv), 116 scenes 2019-2026; true slope = table-frame slope x 0.78 tide scale; realistic uncertainty about +-25%",
+   "slope_bend": "two slopes, bend at 1.59 m on the tide table (delta-BIC 19.9)",
+   "local_height_factor": {
+    "lo": 0.26,
+    "mid": 0.4,
+    "hi": 0.66,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P1, 71 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m_above_local_tide_zero": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "kj_at_beach_fixed_scale": {
+    "kj_beach_q1": 6.6,
+    "kj_beach_median": 10.1,
+    "kj_beach_q3": 15.8,
+    "kj_beach_p90": 22.5
+   },
+   "kj_scale_period": "2025-04-13..2026-12-31",
+   "examples": {
+    "december": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.0,
+      "breaker_height_ft_range": [
+       0.64,
+       1.62
+      ],
+      "break_depth_ft": 1.1,
+      "break_distance_ft": 64.0,
+      "break_distance_ft_range": [
+       38.0,
+       116.0
+      ],
+      "set_wave_break_distance_ft": 82.0,
+      "iribarren": 0.38,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 34.0,
+      "kj_at_beach": 5.4
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.18,
+      "breaker_height_ft_range": [
+       0.74,
+       1.92
+      ],
+      "break_depth_ft": 1.31,
+      "break_distance_ft": 77.0,
+      "break_distance_ft_range": [
+       46.0,
+       153.0
+      ],
+      "set_wave_break_distance_ft": 97.0,
+      "iribarren": 0.35,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 53.0,
+      "kj_at_beach": 8.5
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.33,
+      "breaker_height_ft_range": [
+       0.85,
+       2.11
+      ],
+      "break_depth_ft": 1.57,
+      "break_distance_ft": 160.0,
+      "break_distance_ft_range": [
+       78.0,
+       303.0
+      ],
+      "set_wave_break_distance_ft": 211.0,
+      "iribarren": 0.19,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 70.0,
+      "kj_at_beach": 11.3
+     }
+    },
+    "south_swell": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.37,
+      "breaker_height_ft_range": [
+       0.88,
+       2.19
+      ],
+      "break_depth_ft": 1.52,
+      "break_distance_ft": 89.0,
+      "break_distance_ft_range": [
+       51.0,
+       152.0
+      ],
+      "set_wave_break_distance_ft": 109.0,
+      "iribarren": 0.35,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 79.0,
+      "kj_at_beach": 12.7
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.5,
+      "breaker_height_ft_range": [
+       0.96,
+       2.43
+      ],
+      "break_depth_ft": 1.66,
+      "break_distance_ft": 97.0,
+      "break_distance_ft_range": [
+       61.0,
+       190.0
+      ],
+      "set_wave_break_distance_ft": 124.0,
+      "iribarren": 0.34,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 100.0,
+      "kj_at_beach": 16.0
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.72,
+      "breaker_height_ft_range": [
+       1.11,
+       2.74
+      ],
+      "break_depth_ft": 2.03,
+      "break_distance_ft": 215.0,
+      "break_distance_ft_range": [
+       115.0,
+       362.0
+      ],
+      "set_wave_break_distance_ft": 267.0,
+      "iribarren": 0.18,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 141.0,
+      "kj_at_beach": 22.5
+     }
+    },
+    "south_swell_strong": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.46,
+      "breaker_height_ft_range": [
+       0.89,
+       2.36
+      ],
+      "break_depth_ft": 1.61,
+      "break_distance_ft": 94.0,
+      "break_distance_ft_range": [
+       55.0,
+       165.0
+      ],
+      "set_wave_break_distance_ft": 113.0,
+      "iribarren": 0.42,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 143.0,
+      "kj_at_beach": 22.9
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.56,
+      "breaker_height_ft_range": [
+       0.95,
+       2.54
+      ],
+      "break_depth_ft": 1.72,
+      "break_distance_ft": 101.0,
+      "break_distance_ft_range": [
+       61.0,
+       196.0
+      ],
+      "set_wave_break_distance_ft": 128.0,
+      "iribarren": 0.4,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 168.0,
+      "kj_at_beach": 26.9
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.74,
+      "breaker_height_ft_range": [
+       1.05,
+       2.86
+      ],
+      "break_depth_ft": 2.05,
+      "break_distance_ft": 217.0,
+      "break_distance_ft_range": [
+       116.0,
+       369.0
+      ],
+      "set_wave_break_distance_ft": 269.0,
+      "iribarren": 0.21,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 223.0,
+      "kj_at_beach": 35.6
+     }
+    }
+   }
+  },
+  {
+   "id": "P2",
+   "key": "samara_town",
+   "name": "Sámara town center",
+   "beach": "samara",
+   "lat": 9.879045,
+   "lon": -85.527758,
+   "on_osm_way": 431125167,
+   "how_chosen": "Calle Principal (OSM way 31795769) is the continuation of Via 150 / Ruta del Sol south to the beach; its last segment was extended (bearing 182 deg) 179 m from its end (9.880663, -85.527715) to the coastline.",
+   "moved_from_nominal_m": 0.0,
+   "alongshore_from_west_end_m": 857,
+   "shore_normal_deg": 156.7,
+   "shore_normal_pm_deg": 1.1,
+   "shore_normal_source": "[C] line fit to the OSM coastline (pins/pins.py)",
+   "window_deg": [
+    [
+     136,
+     137
+    ],
+    [
+     147,
+     225
+    ]
+   ],
+   "window_clear_of_reef_deg": [
+    [
+     136,
+     137
+    ],
+    [
+     147,
+     171
+    ],
+    [
+     197,
+     206
+    ],
+    [
+     213,
+     214
+    ]
+   ],
+   "window_source": "[C] 1-degree straight-line ray sweep from 50 m off the pin, open = no land within 20 km; reef/rock lines digitised by eye from one image [E]",
+   "slope": 0.0154,
+   "slope_one_in": 65,
+   "slope_table_frame": 0.0197,
+   "slope_table_frame_16_84": [
+    0.0192,
+    0.0202
+   ],
+   "slope_levels_covered_table_ft": [
+    -1.3,
+    7.5
+   ],
+   "slope_source": "[C] Sentinel-2 waterline positions against Puntarenas tide, transect P2 (sat/profiles_summary.csv), 117 scenes 2019-2026; true slope = table-frame slope x 0.78 tide scale; realistic uncertainty about +-25%",
+   "slope_bend": null,
+   "local_height_factor": {
+    "lo": 0.22,
+    "mid": 0.34,
+    "hi": 0.5,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P2, 79 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m_above_local_tide_zero": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "kj_at_beach_fixed_scale": {
+    "kj_beach_q1": 6.4,
+    "kj_beach_median": 9.0,
+    "kj_beach_q3": 12.8,
+    "kj_beach_p90": 17.8
+   },
+   "kj_scale_period": "2025-04-13..2026-12-31",
+   "examples": {
+    "december": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.08,
+      "breaker_height_ft_range": [
+       0.79,
+       1.64
+      ],
+      "break_depth_ft": 1.22,
+      "break_distance_ft": 79.0,
+      "break_distance_ft_range": [
+       51.0,
+       137.0
+      ],
+      "set_wave_break_distance_ft": 101.0,
+      "iribarren": 0.34,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 30.0,
+      "kj_at_beach": 3.4
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.47,
+      "breaker_height_ft_range": [
+       1.02,
+       2.16
+      ],
+      "break_depth_ft": 1.65,
+      "break_distance_ft": 107.0,
+      "break_distance_ft_range": [
+       68.0,
+       183.0
+      ],
+      "set_wave_break_distance_ft": 136.0,
+      "iribarren": 0.3,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 66.0,
+      "kj_at_beach": 7.7
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.7,
+      "breaker_height_ft_range": [
+       1.21,
+       2.4
+      ],
+      "break_depth_ft": 1.88,
+      "break_distance_ft": 110.0,
+      "break_distance_ft_range": [
+       60.0,
+       204.0
+      ],
+      "set_wave_break_distance_ft": 144.0,
+      "iribarren": 0.3,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 93.0,
+      "kj_at_beach": 10.7
+     }
+    },
+    "south_swell": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.41,
+      "breaker_height_ft_range": [
+       1.03,
+       2.06
+      ],
+      "break_depth_ft": 1.58,
+      "break_distance_ft": 103.0,
+      "break_distance_ft_range": [
+       66.0,
+       169.0
+      ],
+      "set_wave_break_distance_ft": 124.0,
+      "iribarren": 0.32,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 61.0,
+      "kj_at_beach": 7.0
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.71,
+      "breaker_height_ft_range": [
+       1.21,
+       2.51
+      ],
+      "break_depth_ft": 1.92,
+      "break_distance_ft": 125.0,
+      "break_distance_ft_range": [
+       83.0,
+       214.0
+      ],
+      "set_wave_break_distance_ft": 159.0,
+      "iribarren": 0.29,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 101.0,
+      "kj_at_beach": 11.7
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 2.09,
+      "breaker_height_ft_range": [
+       1.48,
+       2.96
+      ],
+      "break_depth_ft": 2.32,
+      "break_distance_ft": 139.0,
+      "break_distance_ft_range": [
+       80.0,
+       252.0
+      ],
+      "set_wave_break_distance_ft": 181.0,
+      "iribarren": 0.29,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 165.0,
+      "kj_at_beach": 19.1
+     }
+    },
+    "south_swell_strong": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.65,
+      "breaker_height_ft_range": [
+       1.21,
+       2.43
+      ],
+      "break_depth_ft": 1.85,
+      "break_distance_ft": 118.0,
+      "break_distance_ft_range": [
+       75.0,
+       194.0
+      ],
+      "set_wave_break_distance_ft": 138.0,
+      "iribarren": 0.36,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 128.0,
+      "kj_at_beach": 14.8
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.87,
+      "breaker_height_ft_range": [
+       1.34,
+       2.7
+      ],
+      "break_depth_ft": 2.09,
+      "break_distance_ft": 136.0,
+      "break_distance_ft_range": [
+       88.0,
+       234.0
+      ],
+      "set_wave_break_distance_ft": 173.0,
+      "iribarren": 0.32,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 166.0,
+      "kj_at_beach": 19.2
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 2.17,
+      "breaker_height_ft_range": [
+       1.55,
+       3.14
+      ],
+      "break_depth_ft": 2.41,
+      "break_distance_ft": 144.0,
+      "break_distance_ft_range": [
+       84.0,
+       262.0
+      ],
+      "set_wave_break_distance_ft": 187.0,
+      "iribarren": 0.33,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 246.0,
+      "kj_at_beach": 28.4
+     }
+    }
+   }
+  },
+  {
+   "id": "P3",
+   "key": "samara_south",
+   "name": "Sámara south end",
+   "beach": "samara",
+   "lat": 9.871714,
+   "lon": -85.510179,
+   "on_osm_way": 431125167,
+   "how_chosen": "500 m along the coastline from the beach east end: open sand ~610 m past the Rio Mala Noche mouth and ~450 m short of the rocks where the beach turns south toward Punta Indio.",
+   "moved_from_nominal_m": 0.0,
+   "alongshore_from_west_end_m": 3214,
+   "shore_normal_deg": 218.3,
+   "shore_normal_pm_deg": 1.0,
+   "shore_normal_source": "[C] line fit to the OSM coastline (pins/pins.py)",
+   "window_deg": [
+    [
+     183,
+     196
+    ],
+    [
+     212,
+     272
+    ]
+   ],
+   "window_clear_of_reef_deg": [
+    [
+     183,
+     196
+    ],
+    [
+     225,
+     236
+    ]
+   ],
+   "window_source": "[C] 1-degree straight-line ray sweep from 50 m off the pin, open = no land within 20 km; reef/rock lines digitised by eye from one image [E]",
+   "slope": 0.0291,
+   "slope_one_in": 34,
+   "slope_table_frame": 0.0373,
+   "slope_table_frame_16_84": [
+    0.0362,
+    0.0383
+   ],
+   "slope_levels_covered_table_ft": [
+    -1.3,
+    7.5
+   ],
+   "slope_source": "[C] Sentinel-2 waterline positions against Puntarenas tide, transect P3 (sat/profiles_summary.csv), 128 scenes 2019-2026; true slope = table-frame slope x 0.78 tide scale; realistic uncertainty about +-25%",
+   "slope_bend": null,
+   "local_height_factor": {
+    "lo": 0.15,
+    "mid": 0.3,
+    "hi": 0.34,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P3, 80 scenes (breaking/calibrate.py); upper bound only (surf zone rarely reaches the 20 m detection limit)"
+   },
+   "reef_crest_m_above_local_tide_zero": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "kj_at_beach_fixed_scale": {
+    "kj_beach_q1": 5.3,
+    "kj_beach_median": 8.1,
+    "kj_beach_q3": 11.2,
+    "kj_beach_p90": 15.6
+   },
+   "kj_scale_period": "2025-04-13..2026-12-31",
+   "examples": {
+    "december": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.21,
+      "breaker_height_ft_range": [
+       0.75,
+       1.54
+      ],
+      "break_depth_ft": 1.22,
+      "break_distance_ft": 42.0,
+      "break_distance_ft_range": [
+       23.0,
+       62.0
+      ],
+      "set_wave_break_distance_ft": 53.0,
+      "iribarren": 0.65,
+      "breaker_type": "plunging",
+      "plain_words": "shore dump",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 42.0,
+      "kj_at_beach": 3.8
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.42,
+      "breaker_height_ft_range": [
+       0.87,
+       1.74
+      ],
+      "break_depth_ft": 1.44,
+      "break_distance_ft": 49.0,
+      "break_distance_ft_range": [
+       27.0,
+       74.0
+      ],
+      "set_wave_break_distance_ft": 63.0,
+      "iribarren": 0.63,
+      "breaker_type": "plunging",
+      "plain_words": "shore dump",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 66.0,
+      "kj_at_beach": 6.0
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.45,
+      "breaker_height_ft_range": [
+       0.91,
+       1.8
+      ],
+      "break_depth_ft": 1.43,
+      "break_distance_ft": 42.0,
+      "break_distance_ft_range": [
+       18.0,
+       73.0
+      ],
+      "set_wave_break_distance_ft": 56.0,
+      "iribarren": 0.71,
+      "breaker_type": "plunging",
+      "plain_words": "shore dump",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 70.0,
+      "kj_at_beach": 6.3
+     }
+    },
+    "south_swell": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.56,
+      "breaker_height_ft_range": [
+       0.97,
+       1.95
+      ],
+      "break_depth_ft": 1.58,
+      "break_distance_ft": 54.0,
+      "break_distance_ft_range": [
+       29.0,
+       78.0
+      ],
+      "set_wave_break_distance_ft": 65.0,
+      "iribarren": 0.59,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 86.0,
+      "kj_at_beach": 7.7
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.77,
+      "breaker_height_ft_range": [
+       1.07,
+       2.19
+      ],
+      "break_depth_ft": 1.79,
+      "break_distance_ft": 62.0,
+      "break_distance_ft_range": [
+       34.0,
+       91.0
+      ],
+      "set_wave_break_distance_ft": 78.0,
+      "iribarren": 0.57,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 118.0,
+      "kj_at_beach": 10.6
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.85,
+      "breaker_height_ft_range": [
+       1.14,
+       2.29
+      ],
+      "break_depth_ft": 1.83,
+      "break_distance_ft": 56.0,
+      "break_distance_ft_range": [
+       26.0,
+       93.0
+      ],
+      "set_wave_break_distance_ft": 74.0,
+      "iribarren": 0.63,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 132.0,
+      "kj_at_beach": 11.9
+     }
+    },
+    "south_swell_strong": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.75,
+      "breaker_height_ft_range": [
+       1.1,
+       2.19
+      ],
+      "break_depth_ft": 1.77,
+      "break_distance_ft": 60.0,
+      "break_distance_ft_range": [
+       33.0,
+       87.0
+      ],
+      "set_wave_break_distance_ft": 71.0,
+      "iribarren": 0.63,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 144.0,
+      "kj_at_beach": 13.0
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.89,
+      "breaker_height_ft_range": [
+       1.17,
+       2.35
+      ],
+      "break_depth_ft": 1.92,
+      "break_distance_ft": 66.0,
+      "break_distance_ft_range": [
+       36.0,
+       98.0
+      ],
+      "set_wave_break_distance_ft": 84.0,
+      "iribarren": 0.58,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 161.0,
+      "kj_at_beach": 14.5
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.95,
+      "breaker_height_ft_range": [
+       1.22,
+       2.42
+      ],
+      "break_depth_ft": 1.94,
+      "break_distance_ft": 60.0,
+      "break_distance_ft_range": [
+       28.0,
+       98.0
+      ],
+      "set_wave_break_distance_ft": 79.0,
+      "iribarren": 0.63,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 176.0,
+      "kj_at_beach": 15.9
+     }
+    }
+   }
+  },
+  {
+   "id": "P4",
+   "key": "carrillo_west",
+   "name": "Carrillo west end",
+   "beach": "carrillo",
+   "lat": 9.867149,
+   "lon": -85.499279,
+   "on_osm_way": 431125167,
+   "how_chosen": "200 m along the coastline from the beach west end: open sand ~150 m north of the west rock platform, ~200 m south of the Quebrada Sangrado mouth and ~600 m from the Quebrada Dormilona mouth.",
+   "moved_from_nominal_m": 0.0,
+   "alongshore_from_west_end_m": 200,
+   "shore_normal_deg": 124.8,
+   "shore_normal_pm_deg": 0.5,
+   "shore_normal_source": "[C] line fit to the OSM coastline (pins/pins.py)",
+   "window_deg": [
+    [
+     125,
+     178
+    ]
+   ],
+   "window_clear_of_reef_deg": [
+    [
+     125,
+     157
+    ],
+    [
+     175,
+     178
+    ]
+   ],
+   "window_source": "[C] 1-degree straight-line ray sweep from 50 m off the pin, open = no land within 20 km; reef/rock lines digitised by eye from one image [E]",
+   "slope": 0.0274,
+   "slope_one_in": 37,
+   "slope_table_frame": 0.0351,
+   "slope_table_frame_16_84": [
+    0.0337,
+    0.0368
+   ],
+   "slope_levels_covered_table_ft": [
+    -1.3,
+    7.5
+   ],
+   "slope_source": "[C] Sentinel-2 waterline positions against Puntarenas tide, transect P4 (sat/profiles_summary.csv), 98 scenes 2019-2026; true slope = table-frame slope x 0.78 tide scale; realistic uncertainty about +-25%",
+   "slope_bend": null,
+   "local_height_factor": {
+    "lo": 0.74,
+    "mid": 0.84,
+    "hi": 1.06,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P4, 66 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m_above_local_tide_zero": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "kj_at_beach_fixed_scale": {
+    "kj_beach_q1": 5.8,
+    "kj_beach_median": 10.2,
+    "kj_beach_q3": 16.7,
+    "kj_beach_p90": 23.7
+   },
+   "kj_scale_period": "2025-04-13..2026-12-31",
+   "examples": {
+    "december": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.09,
+      "breaker_height_ft_range": [
+       0.87,
+       1.66
+      ],
+      "break_depth_ft": 1.12,
+      "break_distance_ft": 41.0,
+      "break_distance_ft_range": [
+       28.0,
+       74.0
+      ],
+      "set_wave_break_distance_ft": 52.0,
+      "iribarren": 0.58,
+      "breaker_type": "plunging",
+      "plain_words": "shore dump",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 6.0,
+      "kj_at_beach": 4.0
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.34,
+      "breaker_height_ft_range": [
+       1.05,
+       2.06
+      ],
+      "break_depth_ft": 1.37,
+      "break_distance_ft": 50.0,
+      "break_distance_ft_range": [
+       34.0,
+       89.0
+      ],
+      "set_wave_break_distance_ft": 64.0,
+      "iribarren": 0.52,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 9.0,
+      "kj_at_beach": 6.6
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.56,
+      "breaker_height_ft_range": [
+       1.21,
+       2.28
+      ],
+      "break_depth_ft": 1.56,
+      "break_distance_ft": 50.0,
+      "break_distance_ft_range": [
+       29.0,
+       99.0
+      ],
+      "set_wave_break_distance_ft": 66.0,
+      "iribarren": 0.55,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 14.0,
+      "kj_at_beach": 9.7
+     }
+    },
+    "south_swell": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.54,
+      "breaker_height_ft_range": [
+       1.23,
+       2.32
+      ],
+      "break_depth_ft": 1.58,
+      "break_distance_ft": 58.0,
+      "break_distance_ft_range": [
+       39.0,
+       110.0
+      ],
+      "set_wave_break_distance_ft": 73.0,
+      "iribarren": 0.53,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 15.0,
+      "kj_at_beach": 10.5
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.74,
+      "breaker_height_ft_range": [
+       1.38,
+       2.61
+      ],
+      "break_depth_ft": 1.78,
+      "break_distance_ft": 65.0,
+      "break_distance_ft_range": [
+       44.0,
+       116.0
+      ],
+      "set_wave_break_distance_ft": 83.0,
+      "iribarren": 0.5,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 20.0,
+      "kj_at_beach": 14.2
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 2.1,
+      "breaker_height_ft_range": [
+       1.62,
+       3.08
+      ],
+      "break_depth_ft": 2.12,
+      "break_distance_ft": 70.0,
+      "break_distance_ft_range": [
+       43.0,
+       136.0
+      ],
+      "set_wave_break_distance_ft": 92.0,
+      "iribarren": 0.5,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 32.0,
+      "kj_at_beach": 22.7
+     }
+    },
+    "south_swell_strong": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 1.53,
+      "breaker_height_ft_range": [
+       1.21,
+       2.35
+      ],
+      "break_depth_ft": 1.56,
+      "break_distance_ft": 57.0,
+      "break_distance_ft_range": [
+       38.0,
+       109.0
+      ],
+      "set_wave_break_distance_ft": 73.0,
+      "iribarren": 0.66,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 20.0,
+      "kj_at_beach": 14.0
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 1.64,
+      "breaker_height_ft_range": [
+       1.29,
+       2.52
+      ],
+      "break_depth_ft": 1.67,
+      "break_distance_ft": 61.0,
+      "break_distance_ft_range": [
+       42.0,
+       113.0
+      ],
+      "set_wave_break_distance_ft": 78.0,
+      "iribarren": 0.63,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 24.0,
+      "kj_at_beach": 16.6
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 1.85,
+      "breaker_height_ft_range": [
+       1.42,
+       2.88
+      ],
+      "break_depth_ft": 1.86,
+      "break_distance_ft": 61.0,
+      "break_distance_ft_range": [
+       39.0,
+       122.0
+      ],
+      "set_wave_break_distance_ft": 80.0,
+      "iribarren": 0.66,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 32.0,
+      "kj_at_beach": 22.7
+     }
+    }
+   }
+  },
+  {
+   "id": "P5",
+   "key": "carrillo_middle",
+   "name": "Carrillo middle",
+   "beach": "carrillo",
+   "lat": 9.87095,
+   "lon": -85.490952,
+   "on_osm_way": 416255292,
+   "how_chosen": "Midpoint by along-coastline distance of the OSM Playa Carrillo beach extent.",
+   "moved_from_nominal_m": 0.0,
+   "alongshore_from_west_end_m": 1257,
+   "shore_normal_deg": 185.9,
+   "shore_normal_pm_deg": 1.5,
+   "shore_normal_source": "[C] line fit to the OSM coastline (pins/pins.py)",
+   "window_deg": [
+    [
+     161,
+     223
+    ]
+   ],
+   "window_clear_of_reef_deg": [
+    [
+     161,
+     198
+    ]
+   ],
+   "window_source": "[C] 1-degree straight-line ray sweep from 50 m off the pin, open = no land within 20 km; reef/rock lines digitised by eye from one image [E]",
+   "slope": 0.0248,
+   "slope_one_in": 40,
+   "slope_table_frame": 0.0318,
+   "slope_table_frame_16_84": [
+    0.0307,
+    0.0332
+   ],
+   "slope_levels_covered_table_ft": [
+    -1.2,
+    7.5
+   ],
+   "slope_source": "[C] Sentinel-2 waterline positions against Puntarenas tide, transect P5 (sat/profiles_summary.csv), 99 scenes 2019-2026; true slope = table-frame slope x 0.78 tide scale; realistic uncertainty about +-25%",
+   "slope_bend": null,
+   "local_height_factor": {
+    "lo": 0.34,
+    "mid": 0.52,
+    "hi": 0.72,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P5, 68 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m_above_local_tide_zero": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "kj_at_beach_fixed_scale": {
+    "kj_beach_q1": 15.6,
+    "kj_beach_median": 23.3,
+    "kj_beach_q3": 37.9,
+    "kj_beach_p90": 53.1
+   },
+   "kj_scale_period": "2025-04-13..2026-12-31",
+   "examples": {
+    "december": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 2.07,
+      "breaker_height_ft_range": [
+       1.47,
+       2.94
+      ],
+      "break_depth_ft": 2.17,
+      "break_distance_ft": 87.0,
+      "break_distance_ft_range": [
+       54.0,
+       158.0
+      ],
+      "set_wave_break_distance_ft": 111.0,
+      "iribarren": 0.38,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 51.0,
+      "kj_at_beach": 13.8
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 2.43,
+      "breaker_height_ft_range": [
+       1.68,
+       3.34
+      ],
+      "break_depth_ft": 2.55,
+      "break_distance_ft": 103.0,
+      "break_distance_ft_range": [
+       64.0,
+       168.0
+      ],
+      "set_wave_break_distance_ft": 131.0,
+      "iribarren": 0.37,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 76.0,
+      "kj_at_beach": 20.6
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 2.59,
+      "breaker_height_ft_range": [
+       1.82,
+       3.54
+      ],
+      "break_depth_ft": 2.68,
+      "break_distance_ft": 100.0,
+      "break_distance_ft_range": [
+       57.0,
+       175.0
+      ],
+      "set_wave_break_distance_ft": 130.0,
+      "iribarren": 0.39,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 89.0,
+      "kj_at_beach": 24.0
+     }
+    },
+    "south_swell": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 2.78,
+      "breaker_height_ft_range": [
+       1.96,
+       3.86
+      ],
+      "break_depth_ft": 2.91,
+      "break_distance_ft": 118.0,
+      "break_distance_ft_range": [
+       69.0,
+       212.0
+      ],
+      "set_wave_break_distance_ft": 150.0,
+      "iribarren": 0.36,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 120.0,
+      "kj_at_beach": 32.3
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 3.04,
+      "breaker_height_ft_range": [
+       2.11,
+       4.18
+      ],
+      "break_depth_ft": 3.19,
+      "break_distance_ft": 129.0,
+      "break_distance_ft_range": [
+       79.0,
+       214.0
+      ],
+      "set_wave_break_distance_ft": 164.0,
+      "iribarren": 0.35,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 145.0,
+      "kj_at_beach": 39.2
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 3.26,
+      "breaker_height_ft_range": [
+       2.29,
+       4.46
+      ],
+      "break_depth_ft": 3.39,
+      "break_distance_ft": 129.0,
+      "break_distance_ft_range": [
+       76.0,
+       223.0
+      ],
+      "set_wave_break_distance_ft": 167.0,
+      "iribarren": 0.36,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 173.0,
+      "kj_at_beach": 46.9
+     }
+    },
+    "south_swell_strong": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 3.13,
+      "breaker_height_ft_range": [
+       2.23,
+       4.35
+      ],
+      "break_depth_ft": 3.27,
+      "break_distance_ft": 132.0,
+      "break_distance_ft_range": [
+       77.0,
+       243.0
+      ],
+      "set_wave_break_distance_ft": 168.0,
+      "iribarren": 0.41,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 217.0,
+      "kj_at_beach": 58.7
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 3.33,
+      "breaker_height_ft_range": [
+       2.37,
+       4.6
+      ],
+      "break_depth_ft": 3.49,
+      "break_distance_ft": 141.0,
+      "break_distance_ft_range": [
+       89.0,
+       239.0
+      ],
+      "set_wave_break_distance_ft": 179.0,
+      "iribarren": 0.39,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 243.0,
+      "kj_at_beach": 65.6
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 3.58,
+      "breaker_height_ft_range": [
+       2.54,
+       4.92
+      ],
+      "break_depth_ft": 3.71,
+      "break_distance_ft": 142.0,
+      "break_distance_ft_range": [
+       85.0,
+       247.0
+      ],
+      "set_wave_break_distance_ft": 183.0,
+      "iribarren": 0.4,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 292.0,
+      "kj_at_beach": 78.8
+     }
+    }
+   }
+  },
+  {
+   "id": "P6",
+   "key": "carrillo_east",
+   "name": "Carrillo east end (the owner's pin)",
+   "beach": "carrillo",
+   "lat": 9.867202,
+   "lon": -85.483922,
+   "on_osm_way": 416255292,
+   "how_chosen": "Owner's pin, snapped perpendicular onto the coastline.",
+   "moved_from_nominal_m": 6.3,
+   "alongshore_from_west_end_m": 2176,
+   "shore_normal_deg": 250.4,
+   "shore_normal_pm_deg": 5.2,
+   "shore_normal_source": "[C] line fit to the OSM coastline (pins/pins.py)",
+   "window_deg": [
+    [
+     199,
+     243
+    ],
+    [
+     249,
+     249
+    ]
+   ],
+   "window_clear_of_reef_deg": [
+    [
+     205,
+     230
+    ]
+   ],
+   "window_source": "[C] 1-degree straight-line ray sweep from 50 m off the pin, open = no land within 20 km; reef/rock lines digitised by eye from one image [E]",
+   "slope": 0.0265,
+   "slope_one_in": 38,
+   "slope_table_frame": 0.034,
+   "slope_table_frame_16_84": [
+    0.0328,
+    0.0352
+   ],
+   "slope_levels_covered_table_ft": [
+    -1.3,
+    7.3
+   ],
+   "slope_source": "[C] Sentinel-2 waterline positions against Puntarenas tide, transect P6 (sat/profiles_summary.csv), 110 scenes 2019-2026; true slope = table-frame slope x 0.78 tide scale; realistic uncertainty about +-25%",
+   "slope_bend": null,
+   "local_height_factor": {
+    "lo": 0.58,
+    "mid": 0.7,
+    "hi": 0.92,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P6, 73 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m_above_local_tide_zero": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "kj_at_beach_fixed_scale": {
+    "kj_beach_q1": 18.7,
+    "kj_beach_median": 31.9,
+    "kj_beach_q3": 55.9,
+    "kj_beach_p90": 86.1
+   },
+   "kj_scale_period": "2025-04-13..2026-12-31",
+   "examples": {
+    "december": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 2.08,
+      "breaker_height_ft_range": [
+       1.61,
+       2.94
+      ],
+      "break_depth_ft": 2.15,
+      "break_distance_ft": 81.0,
+      "break_distance_ft_range": [
+       54.0,
+       150.0
+      ],
+      "set_wave_break_distance_ft": 103.0,
+      "iribarren": 0.48,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 37.0,
+      "kj_at_beach": 18.3
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 2.41,
+      "breaker_height_ft_range": [
+       1.81,
+       3.32
+      ],
+      "break_depth_ft": 2.49,
+      "break_distance_ft": 94.0,
+      "break_distance_ft_range": [
+       62.0,
+       156.0
+      ],
+      "set_wave_break_distance_ft": 120.0,
+      "iribarren": 0.45,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 54.0,
+      "kj_at_beach": 26.7
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 2.52,
+      "breaker_height_ft_range": [
+       1.92,
+       3.48
+      ],
+      "break_depth_ft": 2.55,
+      "break_distance_ft": 86.0,
+      "break_distance_ft_range": [
+       49.0,
+       162.0
+      ],
+      "set_wave_break_distance_ft": 113.0,
+      "iribarren": 0.49,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 116.0,
+      "kj_direction_weighted": 60.0,
+      "kj_at_beach": 29.3
+     }
+    },
+    "south_swell": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 2.49,
+      "breaker_height_ft_range": [
+       1.92,
+       3.52
+      ],
+      "break_depth_ft": 2.57,
+      "break_distance_ft": 97.0,
+      "break_distance_ft_range": [
+       63.0,
+       185.0
+      ],
+      "set_wave_break_distance_ft": 123.0,
+      "iribarren": 0.45,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 59.0,
+      "kj_at_beach": 28.8
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 2.82,
+      "breaker_height_ft_range": [
+       2.14,
+       3.91
+      ],
+      "break_depth_ft": 2.92,
+      "break_distance_ft": 110.0,
+      "break_distance_ft_range": [
+       73.0,
+       185.0
+      ],
+      "set_wave_break_distance_ft": 140.0,
+      "iribarren": 0.43,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 81.0,
+      "kj_at_beach": 39.8
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 3.04,
+      "breaker_height_ft_range": [
+       2.3,
+       4.24
+      ],
+      "break_depth_ft": 3.09,
+      "break_distance_ft": 107.0,
+      "break_distance_ft_range": [
+       65.0,
+       195.0
+      ],
+      "set_wave_break_distance_ft": 139.0,
+      "iribarren": 0.44,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 237.0,
+      "kj_direction_weighted": 97.0,
+      "kj_at_beach": 47.5
+     }
+    },
+    "south_swell_strong": {
+     "low": {
+      "tide_ft": 0.93,
+      "breaker_height_ft": 2.98,
+      "breaker_height_ft_range": [
+       2.29,
+       4.2
+      ],
+      "break_depth_ft": 3.08,
+      "break_distance_ft": 116.0,
+      "break_distance_ft_range": [
+       72.0,
+       224.0
+      ],
+      "set_wave_break_distance_ft": 148.0,
+      "iribarren": 0.42,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 115.0,
+      "kj_at_beach": 56.3
+     },
+     "mid": {
+      "tide_ft": 4.6,
+      "breaker_height_ft": 3.2,
+      "breaker_height_ft_range": [
+       2.44,
+       4.47
+      ],
+      "break_depth_ft": 3.32,
+      "break_distance_ft": 125.0,
+      "break_distance_ft_range": [
+       83.0,
+       211.0
+      ],
+      "set_wave_break_distance_ft": 159.0,
+      "iribarren": 0.4,
+      "breaker_type": "spilling",
+      "plain_words": "rolls in",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 129.0,
+      "kj_at_beach": 63.3
+     },
+     "high": {
+      "tide_ft": 8.28,
+      "breaker_height_ft": 3.36,
+      "breaker_height_ft_range": [
+       2.56,
+       4.66
+      ],
+      "break_depth_ft": 3.43,
+      "break_distance_ft": 119.0,
+      "break_distance_ft_range": [
+       74.0,
+       216.0
+      ],
+      "set_wave_break_distance_ft": 156.0,
+      "iribarren": 0.43,
+      "breaker_type": "plunging",
+      "plain_words": "pitches",
+      "kj_at_model_cell": 405.0,
+      "kj_direction_weighted": 149.0,
+      "kj_at_beach": 72.8
+     }
+    }
+   }
+  }
+ ]
+}

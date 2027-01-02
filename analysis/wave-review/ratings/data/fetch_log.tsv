@@ -1,0 +1,6 @@
+2027-01-02T02:34:46+00:00	200	563564	sf_latest_3h.html	https://www.surf-forecast.com/breaks/Playa-Samara/forecasts/latest
+2027-01-02T02:34:49+00:00	200	540239	sf_latest_six_day.html	https://www.surf-forecast.com/breaks/Playa-Samara/forecasts/latest/six_day
+2027-01-02T02:34:52+00:00	200	165363	sf_Camaronal_guide.html	https://www.surf-forecast.com/breaks/Camaronal
+2027-01-02T02:34:56+00:00	200	3	cdx_0.json	https://web.archive.org/cdx/search/cdx?url=surf-forecast.com/breaks/Playa-Samara/forecasts/latest*&from=20261201&to=20270102&output=json
+2027-01-02T02:35:07+00:00	200	3	cdx_1.json	https://web.archive.org/cdx/search/cdx?url=surf-forecast.com/breaks/Playa-Samara*&from=20261201&to=20270102&output=json
+2027-01-02T02:35:48+00:00	200	1716	cdx_sanity_lastN.json	https://web.archive.org/cdx/search/cdx?url=surf-forecast.com/breaks/Playa-Samara*&output=json&limit=-8

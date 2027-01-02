@@ -1,0 +1,30 @@
+OSM beach polygon 54645026 extremes (measured, OSM):
+  west end 9.87547, -85.53394   east end 9.86759, -85.50706
+  nearest coastline pt to W end: 9.87495, -85.53328 (offset 92 m)
+  nearest coastline pt to E end: 9.86781, -85.50826 (offset 134 m)
+  length along OSM coastline W->E end: 3716 m (computed)
+  straight chord W->E end: 3074 m, bearing 106 deg (computed)
+
+Shore-normal (seaward) bearings, 500 m PCA window (computed):
+  west end window (first 500 m from W end)                   centre 9.87570, -85.53161  normal 129.1 deg  (window 480 m, rms 27 m)
+  central (nearest to OSM Sámara village node)               centre 9.87920, -85.52720  normal 159.3 deg  (window 490 m, rms 7 m)
+  central (nearest to designer beach point 9.8826,-85.5257)  centre 9.87979, -85.52509  normal 169.8 deg  (window 490 m, rms 7 m)
+  east end window (last 500 m to E end)                      centre 9.87003, -85.50894  normal 241.6 deg  (window 480 m, rms 16 m)
+
+Normal every 250 m along the beach (W->E) (computed):
+  s=  250 m  9.87565, -85.53167  normal 130.8 deg
+  s=  500 m  9.87718, -85.53031  normal 132.8 deg
+  s=  750 m  9.87852, -85.52861  normal 149.5 deg
+  s= 1000 m  9.87944, -85.52651  normal 163.0 deg
+  s= 1250 m  9.87989, -85.52428  normal 174.5 deg
+  s= 1500 m  9.87990, -85.52209  normal 186.0 deg
+  s= 1750 m  9.87941, -85.51986  normal 199.5 deg
+  s= 2000 m  9.87840, -85.51786  normal 214.3 deg
+  s= 2250 m  9.87691, -85.51617  normal 230.1 deg
+  s= 2500 m  9.87526, -85.51496  normal 237.7 deg
+  s= 2750 m  9.87393, -85.51351  normal 209.1 deg
+  s= 3000 m  9.87285, -85.51177  normal 219.0 deg
+  s= 3250 m  9.87137, -85.51000  normal 222.2 deg
+
+Whole-beach chord normal: 196.0 deg (computed; perpendicular to W-E chord, seaward)
+CENTRAL_BEACH_PT 9.879261 -85.527225

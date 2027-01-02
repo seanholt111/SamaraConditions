@@ -1,0 +1,8 @@
+date,app_wave_word,app_median_kj,app_off_min_0621,app_off_max_0621,app_shore_min_0621,app_shore_max_0621,shore_above_calm_all_day,hours_shore_above_calm,sf6_ratings,sf6_max_rating,sf6_energy_kj,sf3h_ratings
+2027-01-01,normal,96.5,91.8,99.1,10.08,56.53,False,12,PM:2g Night:1g,2,85 153,2 1 2
+2027-01-02,normal,77.0,67.8,94.2,8.56,51.15,False,11,AM:1g PM:1w Night:1g,1,187 171 61,1 1 1 1 2 1 2 1
+2027-01-03,normal,99.6,96.0,109.1,12.2,53.79,False,11,AM:1g PM:0w Night:1g,1,84 73 66,1 1 1 1 1 0 1 1
+2027-01-04,normal,116.5,108.0,116.5,11.59,64.34,False,11,AM:1g PM:0w Night:1g,1,72 67 62,1 1 1
+2027-01-05,big,129.8,124.2,131.0,12.31,74.03,False,10,AM:1g PM:0w Night:1g,1,62 47 100,
+2027-01-06,normal,83.8,73.2,119.8,9.73,51.77,False,9,AM:2g PM:1w Night:2g,2,100 97 124,
+2027-01-07,calm,39.9,37.0,53.8,3.69,20.91,False,1,AM:2g PM:0w Night:2g,2,196 171 206,

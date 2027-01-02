@@ -1,0 +1,31 @@
+Headlands (measured OSM coastline vertices; names: OSM has none for the W point; E point is the south tip
+  of the headland carrying OSM node natural=peak "Punta Indio" 9.86385,-85.50668)
+  West headland (southernmost coastline vertex, lon -85.545..-85.533): 9.87282,-85.54183
+  East headland (southernmost coastline vertex, lon -85.512..-85.500, Punta Indio tip): 9.85972,-85.50725
+  Bay mouth chord W->E: 4059 m, bearing 111 deg; mouth-normal (seaward) 201 deg (computed)
+  Max indentation of shoreline behind mouth chord: 1590 m (computed)
+
+Isla Chora (OSM way 19778929, source SINAC 2019; measured/computed):
+  extent lat 9.86012-9.86325 lon -85.51585--85.51302; centroid 9.86169,-85.51462; area 5.7 ha; E-W 311 m, N-S 346 m
+  gap Isla Chora <-> mainland (Punta Indio side): 267 m (9.86292,-85.51302 to 9.86371,-85.51071)
+  from central beach pt: 2384 m at 145 deg
+
+Mid-bay OSM loop 469791216 (treated as reef patch): extent lat 9.86832-9.87125 lon -85.53009--85.52608, area 6.9 ha, E-W 439 m
+
+Reef patches: W-E span, distance to central beach pt and to nearest shoreline (estimated positions):
+  R1 W (est)               lon -85.5336..-85.5324 lat 9.8686..9.8732  E-W  132 m | centre 1068 m @ 216 deg from central beach | 120 m to shore
+  R2 mid (OSM loop)        lon -85.5301..-85.5261 lat 9.8683..9.8712  E-W  439 m | centre 1048 m @ 188 deg from central beach | 442 m to shore
+  R3 E (est)               lon -85.5178..-85.5137 lat 9.8668..9.8717  E-W  450 m | centre 1712 m @ 132 deg from central beach | 378 m to shore
+  R4 Chora-NW rocks (est)  lon -85.5162..-85.5154 lat 9.8627..9.8648  E-W   88 m | centre 2124 m @ 144 deg from central beach | 526 m to shore
+  Isla Chora               lon -85.5159..-85.5130 lat 9.8601..9.8632  E-W  311 m | centre 2384 m @ 145 deg from central beach | 267 m to shore
+
+Gaps (edge-to-edge minimum distances; estimated, +-50 m):
+  West headland shore      <-> R1 W (est)                 120 m  (9.87422,-85.53398 / 9.87320,-85.53360)
+  R1 W (est)               <-> R2 mid (OSM loop)          295 m  (9.86900,-85.53270 / 9.86963,-85.53009)
+  R2 mid (OSM loop)        <-> R3 E (est)                 952 m  (9.86914,-85.52608 / 9.87170,-85.51780)
+  R3 E (est)               <-> East shore                 378 m  (9.86680,-85.51370 / 9.86501,-85.51076)
+  R3 E (est)               <-> R4 Chora-NW rocks (est)    288 m  (9.86700,-85.51480 / 9.86480,-85.51620)
+  R3 E (est)               <-> Isla Chora                 393 m  (9.86680,-85.51370 / 9.86325,-85.51386)
+  Isla Chora               <-> East shore                 267 m  (9.86292,-85.51302 / 9.86371,-85.51071)
+
+Overall reef line (W-most to E-most patch): 2294 m long, bearing 108 deg; summed patch E-W widths ~1020 m

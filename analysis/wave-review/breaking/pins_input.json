@@ -1,0 +1,586 @@
+{
+ "note": "built by breaking/make_pins_input.py; geometry [C] from OSM (pins/), beach slope [C] from Sentinel-2 waterlines (sat/), local factor and reef level per breaking/assumptions.json",
+ "pins": [
+  {
+   "id": "P1",
+   "key": "samara_north",
+   "name": "S\u00e1mara north end",
+   "beach": "samara",
+   "lat": 9.876198,
+   "lon": -85.531248,
+   "osm_way": 431125168,
+   "alongshore_from_west_end_m": 350.0,
+   "shore_normal_deg": 123,
+   "shore_normal_pm_deg": 8,
+   "shore_normal_osm": {
+    "150_m": 115.8,
+    "300_m": 113.8,
+    "500_m": 121.9
+   },
+   "shore_normal_image_deg": 130,
+   "sectors_land": [
+    [
+     136,
+     209
+    ]
+   ],
+   "sectors_clear": [
+    [
+     136,
+     145
+    ],
+    [
+     174,
+     193
+    ]
+   ],
+   "k_local": {
+    "lo": 0.26,
+    "mid": 0.4,
+    "hi": 0.66,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P1, 71 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "source": "Sentinel-2 waterline positions against Puntarenas tide, transect P1 (sat/profiles_summary.csv)",
+    "sat_transect": "P1",
+    "n_scenes": 116,
+    "tanb_table_frame": 0.0184,
+    "tanb_16": 0.0179,
+    "tanb_84": 0.0189,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.3,
+    "rms_x_m": 11.8,
+    "x_at_z0_m": 2.7,
+    "segments_table": [
+     [
+      2.3,
+      1.59,
+      0.011
+     ],
+     [
+      1.59,
+      -0.39,
+      0.0219
+     ]
+    ],
+    "segments_note": "two slopes, bend at 1.59 m on the tide table (delta-BIC 19.9)",
+    "sub_factor": {
+     "lo": 0.8,
+     "mid": 1.5,
+     "hi": 2.5
+    }
+   },
+   "image_estimates": {
+    "vegetation_line_m": -210,
+    "dry_wet_boundary_m": -150,
+    "waterline_m": -55,
+    "uncertainty_m": 20,
+    "image_shore_normal_deg": 130,
+    "image_shore_normal_unc_deg": 7,
+    "whitewater_lines_m": [
+     [
+      -60,
+      -40
+     ]
+    ],
+    "front_normal": "Only a thin shore-break/swash line at about -60 to -40 m. Seaward of it, uniform dark water with no breaking and no visible bottom features along the normal out to 1.5 km; the nearest breaking on or near the normal is the R3 patch group about 1.6-1.7 km ESE (just past 1.5 km).",
+    "front_pm30": "-30 deg (86 deg): dark inner-bay water, no breaking to 1.5 km. +30 deg (146 deg): no breaking until the east tail of the mid-bay reef loop (OSM way 469791216) at about 0.9 km. Outside the +-30 deg cone: whitewater on rocks 100-250 m SW along the shore (west-end rocks) and the R1 reef patches 0.4-0.6 km SSW.",
+    "first_reef_or_rock_in_cone_m": 900,
+    "first_reef_note": "+30 deg edge only (the mid-bay loop); none along the normal within 1.5 km",
+    "hazards_image": "West-end rock outcrops with whitewater ~100-250 m SW along the shore; Rio Lagarto estuary tidal flat/channels begin ~110 m NE of the pin along the shore and run to ~360 m NE (this is where the river actually crosses the beach; the OSM river end is drawn at +313 m). Large open brown field behind the beach (by eye only; not identified as the Campo Ferial in any data).",
+    "boats": "none seen",
+    "vegetation_line_ft": -689,
+    "dry_wet_boundary_ft": -492,
+    "waterline_ft": -180,
+    "uncertainty_ft": 66,
+    "first_reef_or_rock_in_cone_ft": 2953,
+    "beach_width_vegetation_to_waterline_m": 155,
+    "dry_sand_width_m": 60,
+    "wet_sand_width_m": 95,
+    "osm_line_seaward_of_waterline_m": 55,
+    "tag": "[E] by eye from one undated Esri World Imagery mosaic (z17 1.18 m/px; z16 ~2.5 m/px); tide/swell at capture unknown"
+   }
+  },
+  {
+   "id": "P2",
+   "key": "samara_town",
+   "name": "S\u00e1mara town center",
+   "beach": "samara",
+   "lat": 9.879045,
+   "lon": -85.527758,
+   "osm_way": 431125167,
+   "alongshore_from_west_end_m": 856.7,
+   "shore_normal_deg": 156.7,
+   "shore_normal_pm_deg": 1.1,
+   "shore_normal_osm": {
+    "150_m": 157.8,
+    "300_m": 156.7,
+    "500_m": 155.7
+   },
+   "shore_normal_image_deg": 159,
+   "sectors_land": [
+    [
+     136,
+     137
+    ],
+    [
+     147,
+     225
+    ]
+   ],
+   "sectors_clear": [
+    [
+     136,
+     137
+    ],
+    [
+     147,
+     171
+    ],
+    [
+     197,
+     206
+    ],
+    [
+     213,
+     214
+    ]
+   ],
+   "k_local": {
+    "lo": 0.22,
+    "mid": 0.34,
+    "hi": 0.5,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P2, 79 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "source": "Sentinel-2 waterline positions against Puntarenas tide, transect P2 (sat/profiles_summary.csv)",
+    "sat_transect": "P2",
+    "n_scenes": 117,
+    "tanb_table_frame": 0.0197,
+    "tanb_16": 0.0192,
+    "tanb_84": 0.0202,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.3,
+    "rms_x_m": 11.0,
+    "x_at_z0_m": -8.6,
+    "sub_factor": {
+     "lo": 0.8,
+     "mid": 1.5,
+     "hi": 2.5
+    }
+   },
+   "image_estimates": {
+    "vegetation_line_m": -185,
+    "dry_wet_boundary_m": -125,
+    "waterline_m": -95,
+    "uncertainty_m": 15,
+    "image_shore_normal_deg": 159,
+    "image_shore_normal_unc_deg": 5,
+    "whitewater_lines_m": [
+     [
+      -110,
+      -80
+     ]
+    ],
+    "front_normal": "Shore break/swash at about -110 to -80 m (i.e. the OSM line is ~90 m out in the water). Seaward: uniform dark water, no breaking, along the normal to 1.5 km. The normal runs down the central channel just east of the mid-bay reef loop.",
+    "front_pm30": "+30 deg (187 deg) crosses the west part of the mid-bay loop (whitewater in image) at about 0.9-1.05 km; +15 deg crosses it at ~1.05 km; -30 deg (127 deg) reaches the R3 breaking patches at ~1.4-1.5 km. No rock or breaker line inside 0.85 km in the cone.",
+    "first_reef_or_rock_in_cone_m": 900,
+    "first_reef_note": "+30 deg edge (mid-bay loop); none on the normal within 1.5 km",
+    "hazards_image": "Rio Lagarto estuary flat begins ~140 m west along the shore; no rocks within 500 m; busy town beach.",
+    "boats": "none seen in the z17 crop",
+    "vegetation_line_ft": -607,
+    "dry_wet_boundary_ft": -410,
+    "waterline_ft": -312,
+    "uncertainty_ft": 49,
+    "first_reef_or_rock_in_cone_ft": 2953,
+    "beach_width_vegetation_to_waterline_m": 90,
+    "dry_sand_width_m": 60,
+    "wet_sand_width_m": 30,
+    "osm_line_seaward_of_waterline_m": 95,
+    "tag": "[E] by eye from one undated Esri World Imagery mosaic (z17 1.18 m/px; z16 ~2.5 m/px); tide/swell at capture unknown"
+   }
+  },
+  {
+   "id": "P3",
+   "key": "samara_south",
+   "name": "S\u00e1mara south end",
+   "beach": "samara",
+   "lat": 9.871714,
+   "lon": -85.510179,
+   "osm_way": 431125167,
+   "alongshore_from_west_end_m": 3213.5,
+   "shore_normal_deg": 218.3,
+   "shore_normal_pm_deg": 1.0,
+   "shore_normal_osm": {
+    "150_m": 219.2,
+    "300_m": 218.3,
+    "500_m": 219.3
+   },
+   "shore_normal_image_deg": 221,
+   "sectors_land": [
+    [
+     183,
+     196
+    ],
+    [
+     212,
+     272
+    ]
+   ],
+   "sectors_clear": [
+    [
+     183,
+     196
+    ],
+    [
+     225,
+     236
+    ]
+   ],
+   "k_local": {
+    "lo": 0.15,
+    "mid": 0.3,
+    "hi": 0.34,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P3, 80 scenes (breaking/calibrate.py); upper bound only (surf zone rarely reaches the 20 m detection limit)"
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "source": "Sentinel-2 waterline positions against Puntarenas tide, transect P3 (sat/profiles_summary.csv)",
+    "sat_transect": "P3",
+    "n_scenes": 128,
+    "tanb_table_frame": 0.0373,
+    "tanb_16": 0.0362,
+    "tanb_84": 0.0383,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.3,
+    "rms_x_m": 6.3,
+    "x_at_z0_m": -3.7,
+    "sub_factor": {
+     "lo": 0.8,
+     "mid": 1.5,
+     "hi": 2.5
+    }
+   },
+   "image_estimates": {
+    "vegetation_line_m": -150,
+    "dry_wet_boundary_m": -105,
+    "waterline_m": -20,
+    "uncertainty_m": 15,
+    "image_shore_normal_deg": 221,
+    "image_shore_normal_unc_deg": 5,
+    "whitewater_lines_m": [
+     [
+      -25,
+      -15
+     ]
+    ],
+    "front_normal": "Thin swash line at the waterline only. Seaward: light turquoise water over what looks like sand bottom, with pale and dark mottled patches (one darker patch ~40-60 m out just left of the normal: seagrass, rock or shadow, cannot tell) to ~0.5 km; a faint whitewater streak at ~0.6-0.65 km (estimated patch R3/R4 area); whitewater on the rocks NE of Isla Chora at ~1.1-1.3 km.",
+    "front_pm30": "+30 deg (248 deg) passes the R3 breaking patches at ~0.5-0.6 km. -30 deg (188 deg): shallow turquoise water toward Punta Indio, rocks along that shore beyond ~0.8 km.",
+    "first_reef_or_rock_in_cone_m": 500,
+    "first_reef_note": "R3 patches on the +30 deg side ~0.5 km; on the normal ~0.63 km (estimated patch -6 in reef_est.py)",
+    "hazards_image": "Several small boats moored 60-250 m offshore to the WSW/SW; no rocks or stream mouths within 500 m along the shore (Rio Mala Noche ~610 m NW; rocky shore starts ~700 m SE).",
+    "boats": "about 6-10 small boats/moorings 60-250 m out",
+    "vegetation_line_ft": -492,
+    "dry_wet_boundary_ft": -344,
+    "waterline_ft": -66,
+    "uncertainty_ft": 49,
+    "first_reef_or_rock_in_cone_ft": 1640,
+    "beach_width_vegetation_to_waterline_m": 130,
+    "dry_sand_width_m": 45,
+    "wet_sand_width_m": 85,
+    "osm_line_seaward_of_waterline_m": 20,
+    "tag": "[E] by eye from one undated Esri World Imagery mosaic (z17 1.18 m/px; z16 ~2.5 m/px); tide/swell at capture unknown"
+   }
+  },
+  {
+   "id": "P4",
+   "key": "carrillo_west",
+   "name": "Carrillo west end",
+   "beach": "carrillo",
+   "lat": 9.867149,
+   "lon": -85.499279,
+   "osm_way": 431125167,
+   "alongshore_from_west_end_m": 200.0,
+   "shore_normal_deg": 124.8,
+   "shore_normal_pm_deg": 0.5,
+   "shore_normal_osm": {
+    "150_m": 124.3,
+    "300_m": 124.8,
+    "500_m": 124.8
+   },
+   "shore_normal_image_deg": 123,
+   "sectors_land": [
+    [
+     125,
+     178
+    ]
+   ],
+   "sectors_clear": [
+    [
+     125,
+     157
+    ],
+    [
+     175,
+     178
+    ]
+   ],
+   "k_local": {
+    "lo": 0.74,
+    "mid": 0.84,
+    "hi": 1.06,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P4, 66 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "source": "Sentinel-2 waterline positions against Puntarenas tide, transect P4 (sat/profiles_summary.csv)",
+    "sat_transect": "P4",
+    "n_scenes": 98,
+    "tanb_table_frame": 0.0351,
+    "tanb_16": 0.0337,
+    "tanb_84": 0.0368,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.3,
+    "rms_x_m": 7.8,
+    "x_at_z0_m": 8.3,
+    "sub_factor": {
+     "lo": 0.6,
+     "mid": 1.0,
+     "hi": 1.5
+    }
+   },
+   "image_estimates": {
+    "vegetation_line_m": -115,
+    "dry_wet_boundary_m": -35,
+    "waterline_m": -15,
+    "uncertainty_m": 15,
+    "image_shore_normal_deg": 123,
+    "image_shore_normal_unc_deg": 5,
+    "whitewater_lines_m": [
+     [
+      -20,
+      0
+     ]
+    ],
+    "front_normal": "Swash/shore break at -20 to 0 m (OSM line at its seaward edge). Seaward: turquoise water over light (sandy-looking) bottom to ~100 m, then deeper blue-green; no breaker line along the normal to 1.5 km. Mid-bay curly foam streaks at ~0.6-0.8 km are drifting foam, not a fixed break.",
+    "front_pm30": "+13 deg (138 deg): one small isolated whitewater patch (~20 m) at ~255 m (9.8654,-85.4977): possible rock/shoal or a single broken wave. +30 deg (155 deg): the west-entrance whitewater band (carrillo_reef.py -101) at ~0.5-0.7 km; brownish mottled (rock/sand?) nearshore zone 100-150 m S near the rock platform. -30 deg (95 deg): open bay, no breaking.",
+    "first_reef_or_rock_in_cone_m": 255,
+    "first_reef_note": "isolated small whitewater patch at +13 deg; continuous band at +30 deg from ~0.5 km",
+    "hazards_image": "West rock platform ~280 m S along the shore (sand continues to chain s~9300); Quebrada Sangrado mouth 200 m N.",
+    "boats": "none seen",
+    "vegetation_line_ft": -377,
+    "dry_wet_boundary_ft": -115,
+    "waterline_ft": -49,
+    "uncertainty_ft": 49,
+    "first_reef_or_rock_in_cone_ft": 837,
+    "beach_width_vegetation_to_waterline_m": 100,
+    "dry_sand_width_m": 80,
+    "wet_sand_width_m": 20,
+    "osm_line_seaward_of_waterline_m": 15,
+    "tag": "[E] by eye from one undated Esri World Imagery mosaic (z17 1.18 m/px; z16 ~2.5 m/px); tide/swell at capture unknown"
+   }
+  },
+  {
+   "id": "P5",
+   "key": "carrillo_middle",
+   "name": "Carrillo middle",
+   "beach": "carrillo",
+   "lat": 9.87095,
+   "lon": -85.490952,
+   "osm_way": 416255292,
+   "alongshore_from_west_end_m": 1256.8,
+   "shore_normal_deg": 185.9,
+   "shore_normal_pm_deg": 1.5,
+   "shore_normal_osm": {
+    "150_m": 186.2,
+    "300_m": 185.9,
+    "500_m": 184.4
+   },
+   "shore_normal_image_deg": 184,
+   "sectors_land": [
+    [
+     161,
+     223
+    ]
+   ],
+   "sectors_clear": [
+    [
+     161,
+     198
+    ]
+   ],
+   "k_local": {
+    "lo": 0.34,
+    "mid": 0.52,
+    "hi": 0.72,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P5, 68 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "source": "Sentinel-2 waterline positions against Puntarenas tide, transect P5 (sat/profiles_summary.csv)",
+    "sat_transect": "P5",
+    "n_scenes": 99,
+    "tanb_table_frame": 0.0318,
+    "tanb_16": 0.0307,
+    "tanb_84": 0.0332,
+    "z_min_table_m": -0.37,
+    "z_max_table_m": 2.3,
+    "rms_x_m": 10.3,
+    "x_at_z0_m": 14.1,
+    "sub_factor": {
+     "lo": 0.6,
+     "mid": 1.0,
+     "hi": 1.5
+    }
+   },
+   "image_estimates": {
+    "vegetation_line_m": -85,
+    "dry_wet_boundary_m": -45,
+    "waterline_m": -25,
+    "uncertainty_m": 10,
+    "image_shore_normal_deg": 184,
+    "image_shore_normal_unc_deg": 4,
+    "whitewater_lines_m": [
+     [
+      -25,
+      20
+     ],
+     [
+      35,
+      45
+     ]
+    ],
+    "front_normal": "Widest surf band of the six pins: continuous whitewater from -25 to about +20 m (OSM line in the middle of it), a faint second line at ~+40 m. Beach cusps at the dry/wet boundary. Seaward: turquoise, no bottom features or breaking along the normal to 1.5 km except drifting foam streaks at ~1.0-1.3 km.",
+    "front_pm30": "A darker mottled patch ~170 m SE (~130 deg, outside the cone): rock, seagrass or deeper water, unknown. +30 deg (216 deg) reaches the west-entrance whitewater band at ~1.1-1.4 km; -30 deg (156 deg) reaches the SE point rocks at ~1.5 km.",
+    "first_reef_or_rock_in_cone_m": 1130,
+    "first_reef_note": "+30 deg edge (west entrance band); nothing on the normal within 1.5 km",
+    "hazards_image": "Unnamed drain mouth ~100 m E; Quebrada Dormilona mouth ~460 m W; no rocks within 500 m along the shore.",
+    "boats": "none seen",
+    "vegetation_line_ft": -279,
+    "dry_wet_boundary_ft": -148,
+    "waterline_ft": -82,
+    "uncertainty_ft": 33,
+    "first_reef_or_rock_in_cone_ft": 3707,
+    "beach_width_vegetation_to_waterline_m": 60,
+    "dry_sand_width_m": 40,
+    "wet_sand_width_m": 20,
+    "osm_line_seaward_of_waterline_m": 25,
+    "tag": "[E] by eye from one undated Esri World Imagery mosaic (z17 1.18 m/px; z16 ~2.5 m/px); tide/swell at capture unknown"
+   }
+  },
+  {
+   "id": "P6",
+   "key": "carrillo_east",
+   "name": "Carrillo east end (the owner's pin)",
+   "beach": "carrillo",
+   "lat": 9.867202,
+   "lon": -85.483922,
+   "osm_way": 416255292,
+   "alongshore_from_west_end_m": 2176.4,
+   "shore_normal_deg": 250.4,
+   "shore_normal_pm_deg": 5.2,
+   "shore_normal_osm": {
+    "150_m": 250.4,
+    "300_m": 255.0,
+    "500_m": 255.6
+   },
+   "shore_normal_image_deg": 255,
+   "sectors_land": [
+    [
+     199,
+     243
+    ],
+    [
+     249,
+     249
+    ]
+   ],
+   "sectors_clear": [
+    [
+     205,
+     230
+    ]
+   ],
+   "k_local": {
+    "lo": 0.58,
+    "mid": 0.7,
+    "hi": 0.92,
+    "source": "fitted to Sentinel-2 whitewater extent on transect P6, 73 scenes (breaking/calibrate.py)"
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "profile": {
+    "source": "Sentinel-2 waterline positions against Puntarenas tide, transect P6 (sat/profiles_summary.csv)",
+    "sat_transect": "P6",
+    "n_scenes": 110,
+    "tanb_table_frame": 0.034,
+    "tanb_16": 0.0328,
+    "tanb_84": 0.0352,
+    "z_min_table_m": -0.39,
+    "z_max_table_m": 2.22,
+    "rms_x_m": 8.6,
+    "x_at_z0_m": 1.1,
+    "sub_factor": {
+     "lo": 0.6,
+     "mid": 1.0,
+     "hi": 1.5
+    }
+   },
+   "image_estimates": {
+    "vegetation_line_m": -105,
+    "dry_wet_boundary_m": -60,
+    "waterline_m": -35,
+    "uncertainty_m": 15,
+    "image_shore_normal_deg": 255,
+    "image_shore_normal_unc_deg": 10,
+    "whitewater_lines_m": [
+     [
+      -35,
+      35
+     ]
+    ],
+    "front_normal": "Surf/swash band from the waterline (-35 m) to about +35 m (OSM line inside it). Seaward: green-turquoise water with no breaker line or visible rock along the normal until the west-entrance whitewater band at ~1.5 km. I could not confirm the \"pale patch 100-150 m SW\" of CARRILLO-RESEARCH.md as a distinct feature.",
+    "front_pm30": "-30 deg (220 deg): open bay entrance, no breaking to 1.5 km. +30 deg (280 deg): open bay to the west beach (~1.4 km), no breaking.",
+    "first_reef_or_rock_in_cone_m": 1500,
+    "first_reef_note": "west entrance band on the normal at ~1.5 km",
+    "hazards_image": "Quebrada Bermudez lagoon/outlet crossing the sand 80-100 m S; dark rocks ~170-200 m S at the OSM coastline spike; rocky SE point beyond ~300 m S.",
+    "boats": "none seen",
+    "vegetation_line_ft": -344,
+    "dry_wet_boundary_ft": -197,
+    "waterline_ft": -115,
+    "uncertainty_ft": 49,
+    "first_reef_or_rock_in_cone_ft": 4921,
+    "beach_width_vegetation_to_waterline_m": 70,
+    "dry_sand_width_m": 45,
+    "wet_sand_width_m": 25,
+    "osm_line_seaward_of_waterline_m": 35,
+    "tag": "[E] by eye from one undated Esri World Imagery mosaic (z17 1.18 m/px; z16 ~2.5 m/px); tide/swell at capture unknown"
+   }
+  }
+ ]
+}

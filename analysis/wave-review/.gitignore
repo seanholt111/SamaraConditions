@@ -1,0 +1,29 @@
+# Review-only folder. Raw downloads and large regenerable tables stay out of git;
+# each sub-folder's scripts rebuild them.
+__pycache__/
+history/snapshot_days.csv
+history/copied_hours.csv
+history/hours_identical_runs.csv
+history/hours_dup_within_snapshot.csv
+ratings/data/*
+!ratings/data/fetch_log.tsv
+# Open-Meteo archive: raw JSON and per-model hourly CSVs are rebuilt by om/fetch_om.py (cached, polite).
+om/data/*
+!om/data/manifest.csv
+!om/data/probe_cells.txt
+# Geography: downloaded tiles, bathymetry and OSM extracts are rebuilt by the geo scripts.
+geo/data/
+geo/out/redalyc_44943930003.txt
+geo/out/bp_00
+geo/out/bp_01
+# Job 2 (breaking + bathymetry): raw downloads stay out of git; the scripts re-fetch them.
+pins/data/
+survey/data/
+sat/data/
+depth/data/
+depth/out/icesat2_photons.pkl
+depth/out/csb_points.csv
+depth/out/icesat2_windows.csv
+depth/out/plots/*
+!depth/out/plots/_accepted.png
+sat/quicklooks/

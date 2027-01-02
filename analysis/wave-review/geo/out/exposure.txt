@@ -1,0 +1,53 @@
+MAXD = 20 km; bearings = direction swell comes FROM (computed)
+
+beach_central(town)  (9.87884, -85.52706)  water=True  nearest coastline 50 m at 9.87926,-85.52724
+   S1 land  open: 137-138, 149-227  (total 81 deg)
+            key bearings (first land hit m, or OPEN): 188:OPEN 200:OPEN 215:OPEN 225:OPEN 240:507 255:237 270:132 280:94 290:74 300:63
+   S1osm    open: 137-138, 149-174, 200-227  (total 56 deg)
+   S2 reef  open: 137-138, 149-174, 200-208, 215-215  (total 38 deg)
+
+beach_apex(9.8799,-85.5232)  (9.87945, -85.52320)  water=True  nearest coastline 62 m at 9.88001,-85.52316
+   S1 land  open: 145-148, 159-240  (total 86 deg)
+            key bearings (first land hit m, or OPEN): 188:OPEN 200:OPEN 215:OPEN 225:OPEN 240:OPEN 255:770 270:391 280:228 290:161 300:128
+   S1osm    open: 145-148, 159-195, 219-240  (total 63 deg)
+   S2 reef  open: 159-195, 219-220, 227-228, 239-240  (total 43 deg)
+
+beach_east_end  (9.86981, -85.50934)  water=True  nearest coastline 67 m at 9.87009,-85.50880
+   S1 land  open: 197-206, 222-275  (total 64 deg)
+            key bearings (first land hit m, or OPEN): 188:461 200:OPEN 215:937 225:OPEN 240:OPEN 255:OPEN 270:OPEN 280:2764 290:2448 300:2157
+   S1osm    open: 197-206, 222-265, 275-275  (total 55 deg)
+   S2 reef  open: 197-206, 234-235, 243-257  (total 27 deg)
+
+beach_west_end  (9.87541, -85.53126)  water=True  nearest coastline 25 m at 9.87543,-85.53148
+   S1 land  open: 134-203  (total 70 deg)
+            key bearings (first land hit m, or OPEN): 188:OPEN 200:OPEN 215:46 225:37 240:29 255:26 270:25 280:25 290:26 300:28
+   S1osm    open: 134-140, 169-203  (total 42 deg)
+   S2 reef  open: 134-140, 169-191  (total 30 deg)
+
+outside_reef(9.8650,-85.5225)  (9.86500, -85.52250)  water=True  nearest coastline 574 m at 9.86842,-85.52644
+   S1 land  open: 124-283  (total 160 deg)
+            key bearings (first land hit m, or OPEN): 188:OPEN 200:OPEN 215:OPEN 225:OPEN 240:OPEN 255:OPEN 270:OPEN 280:OPEN 290:2758 300:2109
+   S1osm    open: 124-283  (total 160 deg)
+   S2 reef  open: 124-283  (total 160 deg)
+
+cell_old 9.875,-85.54166  (9.87500, -85.54166)  water=False  nearest coastline 159 m at 9.87392,-85.54069
+   ON LAND per OSM coastline -> no straight-line swell window defined at this exact point
+
+cell_MFWAM/GFS016 9.8333,-85.5  (9.83334, -85.50000)  water=True  nearest coastline 2726 m at 9.85776,-85.50338
+   S1 land  open: 97-291  (total 195 deg)
+            key bearings (first land hit m, or OPEN): 188:OPEN 200:OPEN 215:OPEN 225:OPEN 240:OPEN 255:OPEN 270:OPEN 280:OPEN 290:OPEN 300:10740
+   S1osm    open: 97-291  (total 195 deg)
+   S2 reef  open: 97-291  (total 195 deg)
+
+cell_0.25deg 9.75,-85.5  (9.75000, -85.50000)  water=True  nearest coastline 11563 m at 9.84971,-85.46821
+   S1 land  open: 67-67, 69-321  (total 254 deg)
+            key bearings (first land hit m, or OPEN): 188:OPEN 200:OPEN 215:OPEN 225:OPEN 240:OPEN 255:OPEN 270:OPEN 280:OPEN 290:OPEN 300:OPEN
+   S1osm    open: 67-67, 69-321  (total 254 deg)
+   S2 reef  open: 67-67, 69-321  (total 254 deg)
+
+cell_ECMWF-WAM probe 9.876977,-85.59439  (9.87698, -85.59439)  water=True  nearest coastline 904 m at 9.88351,-85.58943
+   S1 land  open: 103-287, 289-289  (total 186 deg)
+            key bearings (first land hit m, or OPEN): 188:OPEN 200:OPEN 215:OPEN 225:OPEN 240:OPEN 255:OPEN 270:OPEN 280:OPEN 290:8419 300:3446
+   S1osm    open: 103-287, 289-289  (total 186 deg)
+   S2 reef  open: 103-287, 289-289  (total 186 deg)
+

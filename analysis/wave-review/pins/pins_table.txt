@@ -1,0 +1,104 @@
+P1  Samara north-west end (Cangrejal / field end)
+  pin 9.876198, -85.531248  OSM way 431125168  moved 0.0 m from nominal 9.876198, -85.531248
+  along-shore: 350 m from W end, 3364 m to E end (chain s=2687)
+  normal 150/300/500 m: 115.8 / 113.8 / 121.9  -> use 115.8 +- 6.1
+  window land_only     136-209                                  total  74 deg; main centre 172.5 (56.7 vs normal); mean open 172.5 (56.7)
+  window osm_as_mapped 136-145, 174-209                         total  46 deg; main centre 191.5 (75.7 vs normal); mean open 181.0 (65.2)
+  window with_reef     136-145, 174-193                         total  30 deg; main centre 183.5 (67.7 vs normal); mean open 169.4 (53.6)
+  first land (m), 5-deg: 90:1695 95:1754 100:2122 105:2499 110:2636 115:2718 120:2556 125:2876 130:2318 135:2372 140:open 145:open 150:open 155:open 160:open 165:open 170:open 175:open 180:open 185:open 190:open 195:open 200:open 205:open 210:148 215:127 220:111 225:100 230:92 235:85 240:80 245:76 250:70 255:65 260:60 265:57 270:55 275:53 280:52 285:51 290:50 295:50 300:50
+  first land/reef (m):   90:1695 95:1754 100:2122 105:2499 110:1541 115:1676 120:2556 125:2876 130:2174 135:2372 140:open 145:open 150:771 155:636 160:609 165:559 170:614 175:open 180:open 185:open 190:open 195:795 200:539 205:516 210:148 215:127 220:111 225:100 230:92 235:85 240:80 245:76 250:70 255:65 260:60 265:57 270:55 275:53 280:52 285:51 290:50 295:50 300:50
+  est. reef line along normal-30/-15/0/+15/+30 (m from ray start): {'normal-30': None, 'normal-15': None, 'normal+0': None, 'normal+15': None, 'normal+30': 911}
+  [E] image: vegetation -210 m, dry/wet -150 m, waterline -55 m rel. OSM line (+-20); beach width veg->water 155 m; image normal 130+-7
+  [E] front: Only a thin shore-break/swash line at about -60 to -40 m. Seaward of it, uniform dark water with no breaking and no visible bottom features along the normal out to 1.5 km; the nearest breaking on or near the normal is the R3 patch group about 1.6-1.7 km ESE (just past 1.5 km).
+  [E] +-30: -30 deg (86 deg): dark inner-bay water, no breaking to 1.5 km. +30 deg (146 deg): no breaking until the east tail of the mid-bay reef loop (OSM way 469791216) at about 0.9 km. Outside the +-30 deg cone: whitewater on rocks 100-250 m SW along the shore (west-end rocks) and the R1 reef patches 0.4-0.6 km SSW.
+  [E] hazards: West-end rock outcrops with whitewater ~100-250 m SW along the shore; Rio Lagarto estuary tidal flat/channels begin ~110 m NE of the pin along the shore and run to ~360 m NE (this is where the river actually crosses the beach; the OSM river end is drawn at +313 m). Large open brown field behind the beach (by eye only; not identified as the Campo Ferial in any data).
+  near: stream/river mouth (OSM waterway end on coastline) Río Lagarto along-shore +313 m
+  near: OSM named node Cangrejal 424 m at 300 deg
+
+P2  Samara town centre (Calle Principal beach access)
+  pin 9.879045, -85.527758  OSM way 431125167  moved 0.0 m from nominal 9.879045, -85.527758
+  along-shore: 857 m from W end, 2857 m to E end (chain s=3194)
+  normal 150/300/500 m: 157.8 / 156.7 / 155.7  -> use 156.7 +- 1.1
+  window land_only     136-137, 147-225                         total  81 deg; main centre 186.0 (29.3 vs normal); mean open 184.8 (28.1)
+  window osm_as_mapped 136-137, 147-171, 197-225                total  56 deg; main centre 211.0 (54.3 vs normal); mean open 185.2 (28.5)
+  window with_reef     136-137, 147-171, 197-206, 213-214       total  39 deg; main centre 159.0 (2.3 vs normal); mean open 171.2 (14.5)
+  first land (m), 5-deg: 90:1041 95:1183 100:1341 105:1408 110:1776 115:2285 120:2440 125:2561 130:2423 135:2825 140:2275 145:2292 150:open 155:open 160:open 165:open 170:open 175:open 180:open 185:open 190:open 195:open 200:open 205:open 210:open 215:open 220:open 225:open 230:559 235:502 240:430 245:340 250:247 255:196 260:162 265:139 270:122 275:109 280:94 285:83 290:74 295:68 300:63
+  first land/reef (m):   90:1041 95:1183 100:1341 105:1408 110:1776 115:2285 120:2440 125:2561 130:1487 135:2825 140:2275 145:2292 150:open 155:open 160:open 165:open 170:open 175:996 180:959 185:893 190:877 195:855 200:open 205:open 210:1155 215:960 220:837 225:870 230:559 235:502 240:430 245:340 250:247 255:196 260:162 265:139 270:122 275:109 280:94 285:83 290:74 295:68 300:63
+  est. reef line along normal-30/-15/0/+15/+30 (m from ray start): {'normal-30': 1357, 'normal-15': None, 'normal+0': None, 'normal+15': 1053, 'normal+30': 869}
+  [E] image: vegetation -185 m, dry/wet -125 m, waterline -95 m rel. OSM line (+-15); beach width veg->water 90 m; image normal 159+-5
+  [E] front: Shore break/swash at about -110 to -80 m (i.e. the OSM line is ~90 m out in the water). Seaward: uniform dark water, no breaking, along the normal to 1.5 km. The normal runs down the central channel just east of the mid-bay reef loop.
+  [E] +-30: +30 deg (187 deg) crosses the west part of the mid-bay loop (whitewater in image) at about 0.9-1.05 km; +15 deg crosses it at ~1.05 km; -30 deg (127 deg) reaches the R3 breaking patches at ~1.4-1.5 km. No rock or breaker line inside 0.85 km in the cone.
+  [E] hazards: Rio Lagarto estuary flat begins ~140 m west along the shore; no rocks within 500 m; busy town beach.
+  near: stream/river mouth (OSM waterway end on coastline) Río Lagarto along-shore -193 m
+  near: OSM named node Sámara 500 m at 345 deg
+  near: OSM named node Los Cocos Samara 458 m at 51 deg
+
+P3  Samara south-east end (Matapalo / Isla Chora side)
+  pin 9.871714, -85.510179  OSM way 431125167  moved 0.0 m from nominal 9.871714, -85.510179
+  along-shore: 3214 m from W end, 500 m to E end (chain s=5550)
+  normal 150/300/500 m: 219.2 / 218.3 / 219.3  -> use 218.3 +- 1.0
+  window land_only     183-196, 212-272                         total  75 deg; main centre 242.0 (23.7 vs normal); mean open 232.6 (14.3)
+  window osm_as_mapped 183-196, 212-259, 270-272                total  65 deg; main centre 235.5 (17.2 vs normal); mean open 227.5 (9.2)
+  window with_reef     183-196, 225-236                         total  26 deg; main centre 189.5 (-28.8 vs normal); mean open 208.4 (-9.9)
+  first land (m), 5-deg: 90:72 95:79 100:89 105:103 110:123 115:154 120:181 125:211 130:254 135:323 140:367 145:423 150:475 155:529 160:613 165:722 170:699 175:629 180:697 185:open 190:open 195:open 200:971 205:1075 210:1100 215:open 220:open 225:open 230:open 235:open 240:open 245:open 250:open 255:open 260:open 265:open 270:open 275:3318 280:2343 285:2321 290:2200 295:2049 300:1869
+  first land/reef (m):   90:72 95:79 100:89 105:103 110:123 115:154 120:181 125:211 130:254 135:323 140:367 145:423 150:475 155:529 160:613 165:722 170:699 175:629 180:697 185:open 190:open 195:open 200:971 205:1075 210:1092 215:1023 220:644 225:open 230:open 235:open 240:484 245:500 250:521 255:742 260:757 265:771 270:792 275:3318 280:2343 285:2321 290:2200 295:2049 300:1869
+  est. reef line along normal-30/-15/0/+15/+30 (m from ray start): {'normal-30': None, 'normal-15': None, 'normal+0': 634, 'normal+15': None, 'normal+30': 514}
+  [E] image: vegetation -150 m, dry/wet -105 m, waterline -20 m rel. OSM line (+-15); beach width veg->water 130 m; image normal 221+-5
+  [E] front: Thin swash line at the waterline only. Seaward: light turquoise water over what looks like sand bottom, with pale and dark mottled patches (one darker patch ~40-60 m out just left of the normal: seagrass, rock or shadow, cannot tell) to ~0.5 km; a faint whitewater streak at ~0.6-0.65 km (estimated patch R3/R4 area); whitewater on the rocks NE of Isla Chora at ~1.1-1.3 km.
+  [E] +-30: +30 deg (248 deg) passes the R3 breaking patches at ~0.5-0.6 km. -30 deg (188 deg): shallow turquoise water toward Punta Indio, rocks along that shore beyond ~0.8 km.
+  [E] hazards: Several small boats moored 60-250 m offshore to the WSW/SW; no rocks or stream mouths within 500 m along the shore (Rio Mala Noche ~610 m NW; rocky shore starts ~700 m SE).
+  near: OSM named node Matapalo II 316 m at 354 deg
+
+P4  Carrillo west end (near the west point)
+  pin 9.867149, -85.499279  OSM way 431125167  moved 0.0 m from nominal 9.867149, -85.499279
+  along-shore: 200 m from W end, 2314 m to E end (chain s=9579)
+  normal 150/300/500 m: 124.3 / 124.8 / 124.8  -> use 124.8 +- 0.5
+  window land_only     125-178                                  total  54 deg; main centre 151.5 (26.7 vs normal); mean open 151.5 (26.7)
+  window osm_as_mapped 125-178                                  total  54 deg; main centre 151.5 (26.7 vs normal); mean open 151.5 (26.7)
+  window with_reef     125-157, 175-178                         total  37 deg; main centre 141.0 (16.2 vs normal); mean open 144.7 (19.9)
+  first land (m), 5-deg: 90:1654 95:1637 100:1756 105:1769 110:1566 115:1591 120:1625 125:open 130:open 135:open 140:open 145:open 150:open 155:open 160:open 165:open 170:open 175:open 180:488 185:329 190:319 195:306 200:295 205:292 210:297 215:296 220:257 225:195 230:149 235:120 240:101 245:88 250:78 255:71 260:65 265:61 270:58 275:55 280:53 285:52 290:51 295:50 300:50
+  first land/reef (m):   90:1654 95:1637 100:1756 105:1769 110:1566 115:1591 120:1625 125:open 130:open 135:open 140:open 145:open 150:open 155:open 160:465 165:349 170:293 175:open 180:488 185:329 190:319 195:306 200:295 205:292 210:297 215:296 220:257 225:195 230:149 235:120 240:101 245:88 250:78 255:71 260:65 265:61 270:58 275:55 280:53 285:52 290:51 295:50 300:50
+  est. reef line along normal-30/-15/0/+15/+30 (m from ray start): {'normal-30': None, 'normal-15': None, 'normal+0': None, 'normal+15': None, 'normal+30': None}
+  [E] image: vegetation -115 m, dry/wet -35 m, waterline -15 m rel. OSM line (+-15); beach width veg->water 100 m; image normal 123+-5
+  [E] front: Swash/shore break at -20 to 0 m (OSM line at its seaward edge). Seaward: turquoise water over light (sandy-looking) bottom to ~100 m, then deeper blue-green; no breaker line along the normal to 1.5 km. Mid-bay curly foam streaks at ~0.6-0.8 km are drifting foam, not a fixed break.
+  [E] +-30: +13 deg (138 deg): one small isolated whitewater patch (~20 m) at ~255 m (9.8654,-85.4977): possible rock/shoal or a single broken wave. +30 deg (155 deg): the west-entrance whitewater band (carrillo_reef.py -101) at ~0.5-0.7 km; brownish mottled (rock/sand?) nearshore zone 100-150 m S near the rock platform. -30 deg (95 deg): open bay, no breaking.
+  [E] hazards: West rock platform ~280 m S along the shore (sand continues to chain s~9300); Quebrada Sangrado mouth 200 m N.
+  near: stream/river mouth (OSM waterway end on coastline) Quebrada Sangrado along-shore +200 m
+  near: OSM named node Camping Playa Carrillo 267 m at 340 deg
+  near: OSM named node Pico Verde Real 176 m at 322 deg
+
+P5  Carrillo middle
+  pin 9.870950, -85.490952  OSM way 416255292  moved 0.0 m from nominal 9.870950, -85.490952
+  along-shore: 1257 m from W end, 1257 m to E end (chain s=10636)
+  normal 150/300/500 m: 186.2 / 185.9 / 184.4  -> use 185.9 +- 1.5
+  window land_only     161-223                                  total  63 deg; main centre 192.0 (6.1 vs normal); mean open 192.0 (6.1)
+  window osm_as_mapped 161-223                                  total  63 deg; main centre 192.0 (6.1 vs normal); mean open 192.0 (6.1)
+  window with_reef     161-198                                  total  38 deg; main centre 179.5 (-6.4 vs normal); mean open 179.5 (-6.4)
+  first land (m), 5-deg: 90:255 95:345 100:478 105:668 110:766 115:855 120:901 125:935 130:941 135:1208 140:1158 145:1127 150:1125 155:1305 160:1307 165:open 170:open 175:open 180:open 185:open 190:open 195:open 200:open 205:open 210:open 215:open 220:open 225:1234 230:1167 235:1181 240:1192 245:1049 250:918 255:798 260:658 265:533 270:440 275:292 280:220 285:178 290:150 295:130 300:116
+  first land/reef (m):   90:255 95:345 100:478 105:668 110:766 115:855 120:901 125:935 130:941 135:1208 140:1158 145:1127 150:1125 155:1305 160:1307 165:open 170:open 175:open 180:open 185:open 190:open 195:open 200:1416 205:1325 210:1219 215:1138 220:1097 225:1073 230:1067 235:1181 240:1192 245:1049 250:918 255:798 260:658 265:533 270:440 275:292 280:220 285:178 290:150 295:130 300:116
+  est. reef line along normal-30/-15/0/+15/+30 (m from ray start): {'normal-30': None, 'normal-15': None, 'normal+0': None, 'normal+15': 1398, 'normal+30': 1127}
+  [E] image: vegetation -85 m, dry/wet -45 m, waterline -25 m rel. OSM line (+-10); beach width veg->water 60 m; image normal 184+-4
+  [E] front: Widest surf band of the six pins: continuous whitewater from -25 to about +20 m (OSM line in the middle of it), a faint second line at ~+40 m. Beach cusps at the dry/wet boundary. Seaward: turquoise, no bottom features or breaking along the normal to 1.5 km except drifting foam streaks at ~1.0-1.3 km.
+  [E] +-30: A darker mottled patch ~170 m SE (~130 deg, outside the cone): rock, seagrass or deeper water, unknown. +30 deg (216 deg) reaches the west-entrance whitewater band at ~1.1-1.4 km; -30 deg (156 deg) reaches the SE point rocks at ~1.5 km.
+  [E] hazards: Unnamed drain mouth ~100 m E; Quebrada Dormilona mouth ~460 m W; no rocks within 500 m along the shore.
+  near: stream/river mouth (OSM waterway end on coastline) (unnamed drain) along-shore +103 m
+  near: stream/river mouth (OSM waterway end on coastline) Quebrada Dormilona along-shore -456 m
+  near: OSM named node Boca Dormilona 153 m at 17 deg
+
+P6  Carrillo east end (owner's pin)
+  pin 9.867202, -85.483922  OSM way 416255292  moved 6.3 m from nominal 9.867185, -85.483977
+  along-shore: 2176 m from W end, 337 m to E end (chain s=11556)
+  normal 150/300/500 m: 250.4 / 255.0 / 255.6  -> use 250.4 +- 5.2
+  window land_only     199-243, 249-249                         total  46 deg; main centre 221.0 (-29.4 vs normal); mean open 221.6 (-28.8)
+  window osm_as_mapped 199-243, 249-249                         total  46 deg; main centre 221.0 (-29.4 vs normal); mean open 221.6 (-28.8)
+  window with_reef     205-230                                  total  26 deg; main centre 217.5 (-32.9 vs normal); mean open 217.5 (-32.9)
+  first land (m), 5-deg: 90:52 95:54 100:56 105:59 110:63 115:68 120:74 125:75 130:77 135:80 140:83 145:88 150:94 155:101 160:111 165:153 170:171 175:189 180:212 185:249 190:554 195:598 200:open 205:open 210:open 215:open 220:open 225:open 230:open 235:open 240:open 245:2238 250:2402 255:1679 260:1719 265:1739 270:1644 275:1541 280:1428 285:1301 290:1157 295:1007 300:867
+  first land/reef (m):   90:52 95:54 100:56 105:59 110:63 115:68 120:74 125:75 130:77 135:80 140:83 145:88 150:94 155:101 160:111 165:153 170:171 175:189 180:212 185:249 190:554 195:598 200:492 205:open 210:open 215:open 220:open 225:open 230:open 235:1532 240:1516 245:1493 250:1493 255:1525 260:1593 265:1739 270:1644 275:1541 280:1428 285:1301 290:1157 295:1007 300:867
+  est. reef line along normal-30/-15/0/+15/+30 (m from ray start): {'normal-30': None, 'normal-15': None, 'normal+0': 1495, 'normal+15': None, 'normal+30': None}
+  [E] image: vegetation -105 m, dry/wet -60 m, waterline -35 m rel. OSM line (+-15); beach width veg->water 70 m; image normal 255+-10
+  [E] front: Surf/swash band from the waterline (-35 m) to about +35 m (OSM line inside it). Seaward: green-turquoise water with no breaker line or visible rock along the normal until the west-entrance whitewater band at ~1.5 km. I could not confirm the "pale patch 100-150 m SW" of CARRILLO-RESEARCH.md as a distinct feature.
+  [E] +-30: -30 deg (220 deg): open bay entrance, no breaking to 1.5 km. +30 deg (280 deg): open bay to the west beach (~1.4 km), no breaking.
+  [E] hazards: Quebrada Bermudez lagoon/outlet crossing the sand 80-100 m S; dark rocks ~170-200 m S at the OSM coastline spike; rocky SE point beyond ~300 m S.
+  near: stream/river mouth (OSM waterway end on coastline) Quebrada Bermúdez along-shore +92 m
+  near: OSM named node Mirador de Carrillo 236 m at 142 deg
+  near: OSM named node Mirador de Carrillo 307 m at 152 deg

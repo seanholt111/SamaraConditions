@@ -1,0 +1,122 @@
+{
+ "note": "Per-pin choices that are not measured. k_local = height factor for losses the window/refraction steps cannot see (reef friction, bay spreading); reef_crest_m = level of the reef/rock tops in real metres above the local equivalent of the tide table's zero.",
+ "pins": {
+  "samara_north": {
+   "name": "Sámara north end",
+   "sat_transect": "P1",
+   "shore_normal_deg": 123,
+   "shore_normal_pm_deg": 8,
+   "k_local": {
+    "lo": 1.0,
+    "mid": 1.0,
+    "hi": 1.0
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "sub_factor": {
+    "lo": 0.8,
+    "mid": 1.5,
+    "hi": 2.5
+   }
+  },
+  "samara_town": {
+   "name": "Sámara town center",
+   "sat_transect": "P2",
+   "k_local": {
+    "lo": 1.0,
+    "mid": 1.0,
+    "hi": 1.0
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "sub_factor": {
+    "lo": 0.8,
+    "mid": 1.5,
+    "hi": 2.5
+   }
+  },
+  "samara_south": {
+   "name": "Sámara south end",
+   "sat_transect": "P3",
+   "k_local": {
+    "lo": 1.0,
+    "mid": 1.0,
+    "hi": 1.0
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "sub_factor": {
+    "lo": 0.8,
+    "mid": 1.5,
+    "hi": 2.5
+   }
+  },
+  "carrillo_west": {
+   "name": "Carrillo west end",
+   "sat_transect": "P4",
+   "k_local": {
+    "lo": 1.0,
+    "mid": 1.0,
+    "hi": 1.0
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "sub_factor": {
+    "lo": 0.6,
+    "mid": 1.0,
+    "hi": 1.5
+   }
+  },
+  "carrillo_middle": {
+   "name": "Carrillo middle",
+   "sat_transect": "P5",
+   "k_local": {
+    "lo": 1.0,
+    "mid": 1.0,
+    "hi": 1.0
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "sub_factor": {
+    "lo": 0.6,
+    "mid": 1.0,
+    "hi": 1.5
+   }
+  },
+  "carrillo_east": {
+   "name": "Carrillo east end (the owner's pin)",
+   "sat_transect": "P6",
+   "k_local": {
+    "lo": 1.0,
+    "mid": 1.0,
+    "hi": 1.0
+   },
+   "reef_crest_m": {
+    "lo": -0.6,
+    "mid": 0.0,
+    "hi": 0.5
+   },
+   "sub_factor": {
+    "lo": 0.6,
+    "mid": 1.0,
+    "hi": 1.5
+   }
+  }
+ },
+ "sub_factor_note": "Slope below the lowest satellite waterline as a multiple of the measured slope. Samara: ICESat-2 (2024-04-26, lon -85.517) and the satellite colour-ratio depths both show the bottom dropping faster below low tide than the intertidal slope, so 1.5 (0.8-2.5) [E]. Carrillo: ICESat-2 depths of 5-7 m at 166-485 m off the beach imply about the intertidal slope on average, so 1.0 (0.6-1.5) [E]."
+}

@@ -1,0 +1,105 @@
+{
+ "october": {
+  "week_quartiles_swell7_oct11_formula": {
+   "q1": 285.0,
+   "median": 358.1,
+   "q3": 513.9,
+   "n": 112
+  },
+  "week_quartiles_swell7_oct11_stored_energy_kj": {
+   "q1": 285.0,
+   "median": 358.0,
+   "q3": 514.0
+  },
+  "slots_all": {
+   "app_kj_vs_sf_rating": {
+    "n": 53,
+    "pearson": 0.304,
+    "spearman": 0.286
+   },
+   "app_kj_vs_sf_kj": {
+    "n": 53,
+    "pearson": 0.841,
+    "spearman": 0.885
+   },
+   "wkfile_app_kj_vs_sf_rating": {
+    "n": 53,
+    "pearson": 0.457,
+    "spearman": 0.441
+   },
+   "sf_kj_vs_sf_rating": {
+    "n": 53,
+    "pearson": 0.417,
+    "spearman": 0.39
+   }
+  },
+  "slots_0621": {
+   "app_kj_vs_sf_rating": {
+    "n": 41,
+    "pearson": 0.338,
+    "spearman": 0.299
+   },
+   "app_kj_vs_sf_kj": {
+    "n": 41,
+    "pearson": 0.83,
+    "spearman": 0.895
+   },
+   "sf_kj_vs_sf_rating": {
+    "n": 41,
+    "pearson": 0.409,
+    "spearman": 0.39
+   }
+  },
+  "days": {
+   "app_median_closest_vs_sf_mean_rating": {
+    "n": 7,
+    "pearson": 0.634,
+    "spearman": 0.36
+   },
+   "app_median_wk_vs_sfweek_peak": {
+    "n": 7,
+    "pearson": 0.886,
+    "spearman": 0.866
+   }
+  },
+  "ratio_app_over_sf": {
+   "median": 0.605,
+   "min": 0.296,
+   "max": 0.948,
+   "n": 53
+  },
+  "max_abs_diff_formula_vs_stored_kj": 0.5
+ },
+ "january": {
+  "week": {
+   "start": "2027-01-01",
+   "end": "2027-01-07",
+   "energy_q1_kj": 77.0,
+   "energy_median_kj": 97.0,
+   "energy_q3_kj": 116.5,
+   "energy_n": 112,
+   "calm_threshold_kj": 20.2,
+   "hs_median_m": 0.7,
+   "period_median_s": 10.1,
+   "kt_at_3ft": 0.343
+  },
+  "six_day_app_off_vs_sf_rating": {
+   "n": 20,
+   "pearson": -0.289,
+   "spearman": -0.347
+  },
+  "six_day_app_off_vs_sf_kj": {
+   "n": 20,
+   "pearson": -0.841,
+   "spearman": -0.776
+  },
+  "six_day_app_shore_vs_sf_rating": {
+   "n": 20,
+   "pearson": -0.704,
+   "spearman": -0.643
+  },
+  "ratio_app_off_over_sf_median": 1.15,
+  "sf_headline_energy_equals_max_component": true,
+  "conditions_generated_at": "2027-01-01T20:05:04-06:00"
+ }
+}
