@@ -131,31 +131,22 @@ final class HistoryNotesUITests: SamaraUITestCase {
         text.typeText("Shore break at the rocks, test note")
         waitFor(app, "note-send").tap()
 
-        // No endpoint is configured in this build: either the sheet says it saved on the phone,
-        // or the sheet closes and the note shows on the hindcast day.
-        var outcome = ""
-        let deadline = Date().addingTimeInterval(Fx.timeout)
-        while outcome.isEmpty && Date() < deadline {
-            if !sheet.exists {
-                outcome = "closed"
-            } else {
-                let status = app.node("note-status")
-                if status.exists && status.labelAndValue.contains("Saved on this phone") {
-                    outcome = "saved"
-                } else {
-                    settle(0.25)
-                }
-            }
-        }
-        XCTAssertFalse(outcome.isEmpty, "after Send, neither 'Saved on this phone' nor a closed sheet")
-        if outcome == "saved" {
-            let cancel = app.node("note-cancel")
-            if cancel.exists { cancel.tap() }
-            _ = waitGone(sheet, timeout: 5)
-        }
-        if !sheet.exists {
-            XCTAssertTrue(app.node("hindcast-note").waitForExistence(timeout: Fx.timeout), "sent note shows on Jan 1")
-        }
+        // No endpoint is configured in this build, so the sheet says it saved on the phone and
+        // stays open (it never closes on a timer) until Done. The status check is one atomic
+        // query, so it cannot race the element going away.
+        let saved = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ AND label CONTAINS %@", "note-status", "Saved on this phone"
+        )).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: Fx.timeout), "after Send, 'Saved on this phone' in note-status")
+        XCTAssertTrue(sheet.exists, "the composer stays open after Send until Done")
+        let done = waitFor(app, "note-cancel")
+        XCTAssertEqual(done.label, "Done", "after saving, the Cancel slot reads Done")
+        done.tap()
+        XCTAssertTrue(waitGone(sheet), "Done closes the composer")
+
+        // Still on the hindcast day the note was written from, with the note under the plots.
+        XCTAssertTrue(waitLabel(pill, beginsWith: "Hindcast · Fri 1 Jan"), "still on Jan 1 after the note, pill '\(pill.label)'")
+        XCTAssertTrue(app.node("hindcast-note").waitForExistence(timeout: Fx.timeout), "sent note shows on Jan 1")
     }
 
     @MainActor

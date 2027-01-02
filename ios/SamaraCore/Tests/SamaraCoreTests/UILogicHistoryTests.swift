@@ -155,4 +155,31 @@ final class UILogicHistoryTests: XCTestCase {
                        "Field note, logged, Carrillo east end at 4 PM: Close break")
         XCTAssertEqual(UILogicHistory.notePrefix, "Note (logged):")
     }
+
+    func testShownDayKeepsSelectionWhileTheDayStillExists() {
+        let before = ["2027-01-02", "2027-01-03", "2026-12-31", "2027-01-01"]
+        // After a reload or a saved note the same days come back: Jan 1 stays selected.
+        XCTAssertEqual(UILogicHistory.shownDayID(selected: "2027-01-01", available: before,
+                                                 today: "2027-01-02", fallback: "2027-01-02"), "2027-01-01")
+        // A new set that still has the day, in another order: still kept.
+        let reordered = ["2027-01-03", "2027-01-04", "2027-01-01", "2027-01-02"]
+        XCTAssertEqual(UILogicHistory.shownDayID(selected: "2027-01-01", available: reordered,
+                                                 today: "2027-01-02", fallback: "2027-01-03"), "2027-01-01")
+        // A forecast day is kept the same way.
+        XCTAssertEqual(UILogicHistory.shownDayID(selected: "2027-01-03", available: reordered,
+                                                 today: "2027-01-02", fallback: "2027-01-03"), "2027-01-03")
+    }
+
+    func testShownDayFallsBackOnlyWhenTheDayIsGoneOrNothingIsSelected() {
+        let days = ["2027-01-02", "2027-01-03"]
+        XCTAssertEqual(UILogicHistory.shownDayID(selected: nil, available: days,
+                                                 today: "2027-01-02", fallback: "2027-01-02"), "2027-01-02")
+        XCTAssertEqual(UILogicHistory.shownDayID(selected: "2026-12-04", available: days,
+                                                 today: "2027-01-02", fallback: "2027-01-02"), "2027-01-02")
+        // Today missing from the file: the first forecast day.
+        XCTAssertEqual(UILogicHistory.shownDayID(selected: "2026-12-04", available: ["2027-01-03"],
+                                                 today: "2027-01-02", fallback: "2027-01-03"), "2027-01-03")
+        XCTAssertNil(UILogicHistory.shownDayID(selected: "2027-01-01", available: [],
+                                               today: "2027-01-02", fallback: nil))
+    }
 }

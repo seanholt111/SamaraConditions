@@ -265,6 +265,21 @@ public enum UILogicHistory {
         return "\(kind.spokenCaption), \(daySpoken), \(pinName), \(value)"
     }
 
+    // MARK: Day selection across reloads
+
+    /// The day id the Day screen shows. `selected` is the chosen day (nil = today). A chosen day
+    /// is kept for as long as it is still in `available` (forecast and hindcast day ids), so a
+    /// refresh, a reload or a saved field note never moves a hindcast or forecast day back to
+    /// today. Only when nothing is chosen, or the chosen day is no longer available, does it fall
+    /// back to `today`, and then to `fallback` (the first forecast day) when today is missing too.
+    /// Returns nil when none of those is available.
+    public static func shownDayID(selected: String?, available: [String], today: String, fallback: String?) -> String? {
+        if let selected, available.contains(selected) { return selected }
+        if available.contains(today) { return today }
+        if let fallback, available.contains(fallback) { return fallback }
+        return nil
+    }
+
     // MARK: Hindcast footer
 
     public static let notePrefix = "Note (logged):"

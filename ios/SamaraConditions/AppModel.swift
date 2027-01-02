@@ -163,8 +163,13 @@ final class AppModel: ObservableObject {
     /// The day the Day screen shows.
     var currentDay: DayVM? {
         guard let snapshot else { return nil }
-        if let selectedDayID, let day = snapshot.day(id: selectedDayID) { return day }
-        return snapshot.day(id: todayID) ?? snapshot.days.first
+        // Rule: UILogicHistory.shownDayID. The chosen day is kept across reloads while it exists.
+        let available: [String] = snapshot.days.map { $0.id } + snapshot.history.map { $0.id }
+        let shown: String? = UILogicHistory.shownDayID(
+            selected: selectedDayID, available: available, today: todayID, fallback: snapshot.days.first?.id
+        )
+        guard let shown else { return nil }
+        return snapshot.day(id: shown)
     }
 
     func kind(of day: DayVM) -> DayKind {

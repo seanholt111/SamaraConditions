@@ -5,9 +5,11 @@ import SwiftUI
 /// Free text, a beach picker defaulting to the context's pin, an hour stepper defaulting to the
 /// context's hour, a quiet summary of the attached model values, Cancel and Send.
 ///
-/// After Send the note is saved on the phone (and posted if a drop box is set up), one status line
-/// appears (`note-status`), then the sheet closes on its own: after 1 s, or 2 s in UI-test mode
-/// so a test can read the line.
+/// After Send the note is saved on the phone (and posted if a drop box is set up) and one status
+/// line appears (`note-status`). The sheet then stays open until the person taps `Done` (the
+/// Cancel slot, `note-cancel`) or swipes it away. It never closes on a timer: a timed close raced
+/// a tap on Cancel, and that tap fell through to the Day screen below (the `Today` segment or the
+/// `Sat 2` chip) and silently moved a hindcast day back to today.
 struct FieldNoteSheet: View {
     let context: AppModel.NoteContext
 
@@ -26,11 +28,6 @@ struct FieldNoteSheet: View {
         self.context = context
         _pinID = State(initialValue: context.pinID)
         _hour = State(initialValue: min(max(context.hour, 0), 23))
-    }
-
-    private var uiTesting: Bool {
-        let args: [String] = ProcessInfo.processInfo.arguments
-        return args.contains("-use-fixture") || args.contains("-ui-state") || args.contains("-fixture")
     }
 
     private var attachment: FieldNoteAttachment {
@@ -56,6 +53,11 @@ struct FieldNoteSheet: View {
         return "Note about \(pinName), \(day), \(UILogicUnits.spokenHour(hour))"
     }
 
+    /// `Cancel` before the note is saved, `Done` after (same button, `note-cancel`).
+    private var closeTitle: String {
+        statusLine == nil ? "Cancel" : "Done"
+    }
+
     private var canSend: Bool {
         UILogicFieldNote.canSend(text) && !isSending && statusLine == nil
     }
@@ -78,7 +80,7 @@ struct FieldNoteSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(closeTitle) { dismiss() }
                         .disabled(isSending)
                         .accessibilityIdentifier("note-cancel")
                 }
@@ -212,13 +214,10 @@ struct FieldNoteSheet: View {
         let noteContext = AppModel.NoteContext(dayID: context.dayID, hour: hour, pinID: pinID)
         let body: String = text
         let snapshot: BeachSnapshot? = model.snapshot
-        let hold: UInt64 = uiTesting ? 2_000_000_000 : 1_000_000_000
         Task { @MainActor in
             let note: FieldNote = await store.save(text: body, context: noteContext, snapshot: snapshot)
             statusLine = store.status(of: note).line
             isSending = false
-            try? await Task.sleep(nanoseconds: hold)
-            dismiss()
         }
     }
 }
