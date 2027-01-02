@@ -19,8 +19,9 @@ final class DayUITests: SamaraUITestCase {
         XCTAssertTrue(waitSelected(app.node("day-chip-\(Fx.today)")), "today's chip should be selected")
 
         let chip = waitFor(app, "time-chip")
-        XCTAssertTrue(matches(chip.label, "^[0-9]{1,2}:00[ap]$"), "time chip '\(chip.label)' must look like 4:00p")
-        XCTAssertEqual(chip.label, "10:00a", "unscrubbed Today shows the now hour")
+        let chipClock = chipText(chip)
+        XCTAssertTrue(matches(chipClock, "^[0-9]{1,2}:00[ap]$"), "time chip '\(chipClock)' must look like 4:00p")
+        XCTAssertEqual(chipClock, "10:00a", "unscrubbed Today shows the now hour")
         XCTAssertTrue(app.node("imn-slot").exists, "idle IMN slot is reserved")
         assertNoBannedStrings(app)
     }
@@ -111,7 +112,7 @@ final class DayUITests: SamaraUITestCase {
             waitUntil(NSPredicate(format: "label != %@", before), chip, timeout: 5),
             "time chip stayed '\(before)' after dragging across the energy plot"
         )
-        XCTAssertTrue(matches(chip.label, "^[0-9]{1,2}:00[ap]$"), "time chip '\(chip.label)'")
+        XCTAssertTrue(matches(chipText(chip), "^[0-9]{1,2}:00[ap]$"), "time chip '\(chipText(chip))'")
     }
 
     // MARK: Criterion 3 — Forecast (Mon 4)

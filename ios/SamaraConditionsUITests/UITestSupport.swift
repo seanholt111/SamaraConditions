@@ -155,6 +155,27 @@ class SamaraUITestCase: XCTestCase {
         XCTAssertTrue(waitLabel(pill, equals: text), "sync pill reads '\(pill.label)', expected '\(text)'", file: file, line: line)
     }
 
+    /// Visible text of a time chip ("4:00p"). The chip text is the label; older builds put the
+    /// spoken hour in the label and the chip text in the value, so accept either.
+    @MainActor
+    func chipText(_ chip: XCUIElement) -> String {
+        let clock = "^[0-9]{1,2}:[0-9]{2}"
+        if matches(chip.label, clock) { return chip.label }
+        return chip.stringValue
+    }
+
+    /// Waits until the chip's text (label or value) equals `text`.
+    @MainActor
+    func waitChip(_ chip: XCUIElement, equals text: String, timeout: TimeInterval = Fx.timeout) -> Bool {
+        waitUntil(NSPredicate(format: "label == %@ OR value == %@", text, text), chip, timeout: timeout)
+    }
+
+    /// Waits until the chip's text (label or value) begins with `text`.
+    @MainActor
+    func waitChip(_ chip: XCUIElement, beginsWith text: String, timeout: TimeInterval = Fx.timeout) -> Bool {
+        waitUntil(NSPredicate(format: "label BEGINSWITH %@ OR value BEGINSWITH %@", text, text), chip, timeout: timeout)
+    }
+
     @MainActor
     func assertTimeChip(
         _ app: XCUIApplication,
@@ -163,7 +184,7 @@ class SamaraUITestCase: XCTestCase {
         line: UInt = #line
     ) {
         let chip = waitFor(app, "time-chip", file: file, line: line)
-        XCTAssertTrue(waitLabel(chip, equals: text), "time chip reads '\(chip.label)', expected '\(text)'", file: file, line: line)
+        XCTAssertTrue(waitChip(chip, equals: text), "time chip reads '\(chipText(chip))', expected '\(text)'", file: file, line: line)
     }
 
     /// Small pause so animations settle (screenshots, post-drag persistence checks).

@@ -349,6 +349,8 @@ final class AppModel: ObservableObject {
         let fixtureName = value("-fixture")
         guard args.contains("-use-fixture") || state != nil || fixtureName != nil else { return }
         uiTesting = true
+        // Deterministic: ignore a pin saved by manual use of this simulator.
+        selectedPinID = AppModel.defaultPinID
         if let raw = value("-pin"), let pin = Int(raw), (1...6).contains(pin) { selectedPinID = pin }
         if let raw = value("-week-tab"), let tab = WeekTab.allCases.first(where: { $0.slug == raw }) { weekTab = tab }
         var fixture = FixtureBeachProvider()

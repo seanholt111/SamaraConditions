@@ -5,19 +5,35 @@ import XCTest
 final class StatesUITests: SamaraUITestCase {
     // MARK: Example data badges
 
+    // Each Day plot row is ONE accessibility element (children ignored), so the badge inside a
+    // plot header is not its own element: the row label ends "Example data." instead. The map's
+    // badge and the Week Heat / Rain header badges are visible `example-badge` elements; the
+    // Week Waves legend combines its children, so its label carries "Example data".
+
     @MainActor
     func testFreshShowsExampleBadges() {
         let app = launchDay(["-ui-state", "fresh"])
-        waitFor(app, "example-badge")
-        let count = app.nodes("example-badge").count
-        XCTAssertGreaterThanOrEqual(count, 4, "unvalidated fixture: expected ≥ 4 Example data badges on Day, found \(count)")
-        XCTAssertTrue(app.node("example-badge").label.contains("Example data"), "badge reads Example data")
+        for id in Fx.plots {
+            let plot = waitFor(app, id)
+            XCTAssertTrue(plot.label.contains("Example data"), "unvalidated fixture: \(id) label '\(plot.label)' must say Example data")
+        }
+        let badge = waitFor(app, "example-badge")
+        XCTAssertGreaterThanOrEqual(app.nodes("example-badge").count, 1, "the map shows an Example data badge")
+        XCTAssertTrue(badge.label.contains("Example data"), "badge reads Example data")
     }
 
     @MainActor
     func testFreshWeekAndHistoryShowExampleBadges() {
         let app = launchWeek(["-ui-state", "fresh"])
-        XCTAssertTrue(waitFor(app, "example-badge").exists, "Week shows Example data")
+        XCTAssertTrue(waitFor(app, "example-badge").exists, "Week Waves (map) shows Example data")
+        let legend = waitFor(app, "week-legend")
+        XCTAssertTrue(legend.label.contains("Example data"), "Waves legend '\(legend.label)' must say Example data")
+        waitFor(app, "week-tab-heat").tap()
+        waitFor(app, "week-row-0")
+        XCTAssertTrue(waitFor(app, "example-badge").exists, "Week Heat shows Example data")
+        waitFor(app, "week-tab-rain-uv").tap()
+        waitFor(app, "week-row-0")
+        XCTAssertTrue(waitFor(app, "example-badge").exists, "Week Rain · UV shows Example data")
         waitFor(app, "week-history-button").tap()
         waitFor(app, "history-sheet")
         XCTAssertTrue(waitFor(app, "example-badge").exists, "History shows Example data")
@@ -28,11 +44,23 @@ final class StatesUITests: SamaraUITestCase {
         let app = launchDay(["-ui-state", "validated"])
         waitFor(app, "plot-break")
         settle()
+        for id in Fx.plots {
+            let plot = waitFor(app, id)
+            XCTAssertFalse(plot.label.contains("Example data"), "validated data: \(id) label '\(plot.label)' must not say Example data")
+        }
         XCTAssertEqual(app.nodes("example-badge").count, 0, "validated data: no Example data badge on Day")
         waitFor(app, "section-week").tap()
         waitFor(app, "week-row-0")
         settle()
-        XCTAssertEqual(app.nodes("example-badge").count, 0, "validated data: no Example data badge on Week")
+        XCTAssertEqual(app.nodes("example-badge").count, 0, "validated data: no Example data badge on Week Waves")
+        let legend = waitFor(app, "week-legend")
+        XCTAssertFalse(legend.label.contains("Example data"), "validated data: Waves legend '\(legend.label)'")
+        for tab in ["heat", "rain-uv"] {
+            waitFor(app, "week-tab-\(tab)").tap()
+            waitFor(app, "week-row-0")
+            settle()
+            XCTAssertEqual(app.nodes("example-badge").count, 0, "validated data: no Example data badge on Week \(tab)")
+        }
     }
 
     // MARK: States

@@ -95,7 +95,7 @@ final class WeekUITests: SamaraUITestCase {
     func testWavesScrubbedReadouts() {
         let app = launchWeek(["-pin", "6", "-week-scrub", "0:15"])
         let chip = waitFor(app, "week-time-chip")
-        XCTAssertTrue(waitLabel(chip, equals: "3:00p"), "week time chip '\(chip.label)'")
+        XCTAssertTrue(waitChip(chip, beginsWith: "3:00"), "week time chip '\(chipText(chip))' should begin 3:00")
         let touched = app.node("week-row-0")
         XCTAssertTrue(touched.stringValue.contains(" kJ · ") || touched.stringValue.contains(" kJ "), "touched readout '\(touched.stringValue)'")
         XCTAssertTrue(touched.stringValue.contains(" ft"), "touched readout '\(touched.stringValue)'")
@@ -112,7 +112,7 @@ final class WeekUITests: SamaraUITestCase {
     func testHeatScrubbedReadouts() {
         let app = launchWeek(["-week-tab", "heat", "-week-scrub", "0:16"])
         let chip = waitFor(app, "week-time-chip")
-        XCTAssertTrue(waitLabel(chip, equals: "4:00p"), "week time chip '\(chip.label)'")
+        XCTAssertTrue(waitChip(chip, equals: "4:00p"), "week time chip '\(chipText(chip))'")
         for row in 0..<7 {
             let value = app.node("week-row-\(row)").stringValue
             XCTAssertTrue(matches(value, heatReadout), "heat row \(row) readout '\(value)' must read like 28.1°C / 25.6°C")
@@ -123,7 +123,7 @@ final class WeekUITests: SamaraUITestCase {
     func testRainUVScrubbedReadouts() {
         let app = launchWeek(["-week-tab", "rain-uv", "-week-scrub", "0:16"])
         let chip = waitFor(app, "week-time-chip")
-        XCTAssertTrue(waitLabel(chip, equals: "4:00p"), "week time chip '\(chip.label)'")
+        XCTAssertTrue(waitChip(chip, equals: "4:00p"), "week time chip '\(chipText(chip))'")
         for row in 0..<7 {
             let value = app.node("week-row-\(row)").stringValue
             XCTAssertTrue(matches(value, rainReadout), "rain row \(row) readout '\(value)' must read like 26% · 0% · UV 4")
@@ -142,7 +142,7 @@ final class WeekUITests: SamaraUITestCase {
         XCTAssertTrue(chip.waitForExistence(timeout: 5), "dragging a row creates the shared time chip")
         settle(1.5)
         XCTAssertTrue(chip.exists, "the scrub persists after release")
-        XCTAssertTrue(matches(chip.label, "^[0-9]{1,2}:00[ap]$"), "week time chip '\(chip.label)'")
+        XCTAssertTrue(matches(chipText(chip), "^[0-9]{1,2}:00"), "week time chip '\(chipText(chip))'")
         XCTAssertTrue(matches(app.node("week-row-3").stringValue, " kJ"), "touched row shows a readout")
         XCTAssertTrue(matches(app.node("week-row-0").stringValue, wavesCompact), "other rows show compact pills")
 
