@@ -1,9 +1,153 @@
+import SamaraCore
 import SwiftUI
 
-/// `i` sheet (spec section 1, Sources row): where every layer comes from and how sure it is.
-/// Presented by RootView with `.sheet(isPresented: $model.showSources)`.
+/// `i` sheet, "About & Guides" (info spec v1, section 2). Presented by RootView with
+/// `.sheet(isPresented: $model.showSources)`.
+///
+/// Two hero cards push the Waves and Heat (WBGT) explainers; the compact reference card holds
+/// the datum, wind-arrow, reef and source notes, and its last row opens every source and the
+/// licence credits (Open-Meteo CC BY 4.0, NOAA, Argonne WBGT, OpenStreetMap).
 struct SourcesSheet: View {
+    @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var systemTypeSize
+
+    var body: some View {
+        NavigationStack {
+            SourcesHomeView()
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { dismiss() }
+                            .frame(minWidth: 44, minHeight: 44)
+                            .accessibilityIdentifier("sources-done")
+                    }
+                }
+        }
+        .tint(Palette.kjLine)
+        .dynamicTypeSize(model.dynamicTypeOverride ?? systemTypeSize)
+        .preferredColorScheme(.dark)
+    }
+}
+
+/// Root page of the sheet.
+private struct SourcesHomeView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: 14) {
+                NavigationLink {
+                    WavesExplainerView()
+                } label: {
+                    InfoHeroCard(card: UILogicInfoExplainers.wavesCard, accent: Palette.kjLine)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier(UILogicInfoExplainers.wavesCard.id)
+
+                NavigationLink {
+                    HeatExplainerView()
+                } label: {
+                    InfoHeroCard(card: UILogicInfoExplainers.heatCard, accent: Palette.nowGold)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier(UILogicInfoExplainers.heatCard.id)
+
+                referenceCard
+
+                InfoParagraph(text: UILogicInfoExplainers.sheetFooter, size: InfoType.footnote, color: Palette.infoMuted)
+                    .accessibilityIdentifier("info-footer")
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 4)
+            .padding(.bottom, 28)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("sources-sheet")
+        }
+        .background(Palette.night.ignoresSafeArea())
+        .navigationTitle(UILogicInfoExplainers.sheetTitle)
+        .navigationBarTitleDisplayMode(.large)
+        .toolbarBackground(Palette.night, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+    }
+
+    private var referenceCard: some View {
+        InfoCard {
+            Text(UILogicInfoExplainers.referenceTitle.uppercased())
+                .font(InfoType.font(InfoType.kicker, .bold, typeSize))
+                .tracking(1.0)
+                .foregroundStyle(Palette.nowGold)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(UILogicInfoExplainers.referenceTitle)
+                .accessibilityAddTraits(.isHeader)
+            InfoRowList(rows: UILogicInfoExplainers.referenceRows(dropBoxConfigured: FieldNoteConfig.endpoint != nil))
+            Rectangle()
+                .fill(Palette.infoBorder)
+                .frame(height: 1)
+                .accessibilityHidden(true)
+            NavigationLink {
+                SourcesCreditsView()
+            } label: {
+                HStack(alignment: .center, spacing: 8) {
+                    Text(UILogicInfoExplainers.creditsLinkTitle)
+                        .font(InfoType.font(InfoType.small, .semibold, typeSize))
+                        .foregroundStyle(Palette.cream)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.right")
+                        .font(InfoType.font(InfoType.small, .semibold, typeSize))
+                        .foregroundStyle(Palette.kjLine)
+                        .accessibilityHidden(true)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("info-credits-link")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("info-reference-card")
+    }
+}
+
+/// A hero card: title with ›, one-line summary. The whole card is the tap target.
+private struct InfoHeroCard: View {
+    let card: UILogicInfoExplainers.HeroCard
+    let accent: Color
+    @Environment(\.dynamicTypeSize) var typeSize
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(card.title)
+                    .font(InfoType.font(InfoType.cardTitle, .bold, typeSize))
+                    .foregroundStyle(Palette.cream)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 6)
+                Image(systemName: "chevron.right")
+                    .font(InfoType.font(InfoType.body, .bold, typeSize))
+                    .foregroundStyle(accent)
+                    .accessibilityHidden(true)
+            }
+            Text(card.summary)
+                .font(InfoType.font(InfoType.small, .regular, typeSize))
+                .foregroundStyle(Palette.infoBody)
+                .lineSpacing(InfoType.small * InfoType.scale(typeSize) * 0.2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Palette.infoCard))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(accent.opacity(0.45), lineWidth: 1))
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(card.title)
+        .accessibilityValue(UILogicInfoExplainers.spoken(card.summary))
+    }
+}
+
+/// Every source and the licence credits (the Build 5 sources text, kept whole).
+struct SourcesCreditsView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private struct Block: Identifiable {
         let id: String
@@ -18,9 +162,7 @@ struct SourcesSheet: View {
         Block(id: "waves", title: "Waves", body: """
         Wave energy at each beach (kJ), break distance (ft, measured from the waterline) and breaker type (spilling, plunging or shore dump) come from a per-beach wave model fed by the Open-Meteo marine forecast. Energy uses the textbook formula, ρ g² Hs² T² / (32π), in kilojoules. The whisker on the break bar at the selected hour is the model's 10–90% range for break distance.
         """),
-        Block(id: "uncertainty", title: "How sure the wave numbers are", body: """
-        The reef shapes, beach slopes and shelter factors in the model are estimates. Read the numbers as a guide, not as a measurement. Field notes are how they get checked. Values marked Example data are placeholders that have not been checked against observations yet; the badge goes away on its own once a layer is checked.
-        """),
+        Block(id: "uncertainty", title: "How sure the wave numbers are", body: UILogicInfoExplainers.exampleBadgeNote),
         Block(id: "map", title: "Map", body: """
         Relief shading is drawn from public elevation data. The dashed reef est. lines were traced by eye from satellite imagery. They are estimates, not charts: never use them for navigation. The color along the shoreline is wave energy on a fixed scale. A red triangle marks shore dump at that beach.
         """),
@@ -51,40 +193,35 @@ struct SourcesSheet: View {
     ]
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    ForEach(SourcesSheet.blocks) { (block: Block) in
-                        blockView(block)
-                    }
-                }
-                .padding(20)
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("sources-sheet")
-            }
-            .background(Palette.night)
-            .navigationTitle("Sources")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                        .accessibilityIdentifier("sources-done")
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: 16) {
+                ForEach(SourcesCreditsView.blocks) { (block: Block) in
+                    blockView(block)
                 }
             }
+            .padding(20)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("sources-credits")
         }
-        .preferredColorScheme(.dark)
+        .background(Palette.night.ignoresSafeArea())
+        .navigationTitle("Sources & credits")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Palette.night, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 
     private func blockView(_ block: Block) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(block.title)
-                .font(.system(size: 17, weight: .semibold))
+                .font(InfoType.font(17, .semibold, typeSize))
                 .foregroundStyle(Palette.text)
                 .accessibilityAddTraits(.isHeader)
             Text(block.body)
-                .font(.system(size: 15))
+                .font(InfoType.font(15, .regular, typeSize))
                 .foregroundStyle(Palette.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("sources-block-" + block.id)
     }
 }

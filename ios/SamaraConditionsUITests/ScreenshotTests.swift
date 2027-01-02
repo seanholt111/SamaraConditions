@@ -38,6 +38,11 @@ import XCTest
 // | 7/8 Week Waves AX3 scrubbed          | test27WeekWavesScrubAX3       | 27-week-waves-scrub(-ax3) | -dynamic-type ax3 -screen week -pin 6 -week-scrub 0:15 |
 // | 9 History AX3                        | test28HistoryAX3              | 28-history(-ax3)          | -dynamic-type ax3 -screen history                  |
 // | 2 Day scrub 8:00p, off-scale kJ cap | test29DayScrub8pClampCap      | 29-day-scrub-8p-cap       | -pin 6 -scrub-hour 20 (▲ 31 kJ cap, true readout)  |
+// | Info · i sheet (About & Guides)      | test30InfoSheet               | 30-info-sheet             | -screen sources                                    |
+// | Info · Waves explainer (top)         | test31InfoWaves               | 31-info-waves             | -screen sources, tap Waves card                    |
+// | Info · Waves explainer, part 7       | test32InfoWavesChecked        | 32-info-waves-checked     | -screen sources, tap Waves card, swipe to part 7   |
+// | Info · Heat (WBGT) explainer (top)   | test33InfoHeat                | 33-info-heat              | -screen sources, tap Heat card                     |
+// | Info · i sheet AX3                   | test34InfoSheetAX3            | 34-info-sheet(-ax3)       | -dynamic-type ax3 -screen sources                  |
 //
 // Criterion 4 (SE) and criterion 8 (units) are covered by running tests 01–29 on the SE simulator
 // (names end "-se" / "-se-ax3"); their hard checks live in DayUITests / StatesUITests.
@@ -206,5 +211,55 @@ final class ScreenshotTests: SamaraUITestCase {
     @MainActor
     func test29DayScrub8pClampCap() {
         capture("29-day-scrub-8p-cap", ["-pin", "6", "-scrub-hour", "20"], anchor: "plot-energy")
+    }
+
+    // MARK: Info (i sheet explainers)
+
+    /// Open the i sheet, tap a hero card, wait for the explainer, optionally swipe until
+    /// `scrollTo` is on screen, then attach the screenshot (attached even if a step failed).
+    @MainActor
+    private func captureExplainer(_ name: String, card: String, anchor: String, scrollTo: String? = nil) {
+        let app = launch(["-screen", "sources"])
+        let cardElement = app.node(card)
+        var found = false
+        if cardElement.waitForExistence(timeout: Fx.timeout) {
+            cardElement.tap()
+            found = app.node(anchor).waitForExistence(timeout: Fx.timeout)
+        }
+        if found, let scrollTo {
+            let target = app.node(scrollTo)
+            var swipes = 0
+            while !(target.exists && target.isHittable) && swipes < 12 {
+                app.swipeUp()
+                swipes += 1
+            }
+        }
+        shot(app, name)
+        XCTAssertTrue(found, "\(name): '\(card)' → '\(anchor)' never appeared (screenshot still attached)")
+    }
+
+    @MainActor
+    func test30InfoSheet() {
+        capture("30-info-sheet", ["-screen", "sources"], anchor: "info-reference-card")
+    }
+
+    @MainActor
+    func test31InfoWaves() {
+        captureExplainer("31-info-waves", card: "info-waves-card", anchor: "explainer-waves")
+    }
+
+    @MainActor
+    func test32InfoWavesChecked() {
+        captureExplainer("32-info-waves-checked", card: "info-waves-card", anchor: "explainer-waves", scrollTo: "explainer-waves-7-jan1")
+    }
+
+    @MainActor
+    func test33InfoHeat() {
+        captureExplainer("33-info-heat", card: "info-heat-card", anchor: "explainer-heat")
+    }
+
+    @MainActor
+    func test34InfoSheetAX3() {
+        capture("34-info-sheet", ax3 + ["-screen", "sources"], anchor: "info-waves-card")
     }
 }
