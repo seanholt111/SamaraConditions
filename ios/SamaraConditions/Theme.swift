@@ -1,3 +1,4 @@
+import SamaraCore
 import SwiftUI
 
 /// Build 5 design tokens (spec section 9, Rev 1).
@@ -24,6 +25,10 @@ enum Palette {
     static let breakerPlunge = Color(hex: 0xE59A38)
     /// Shore dump ONLY.
     static let breakerDump = Color(hex: 0xE5484D)
+    /// Surging: neutral slate bar with a 45° hatch. Not a warning hue.
+    static let breakerSurge = Color(hex: 0x8A94A6)
+    /// Flat (no breaking waves): no bar, a thin 2 pt tick on the 0 ft line.
+    static let breakerFlat = Color(hex: 0x5A6270)
     static let uv = Color(hex: 0xD96BFF)
     static let tide = Color(hex: 0x85C7F2)
     static let reefEst = Color(hex: 0xD9A86C)
@@ -45,18 +50,17 @@ enum Palette {
         case .spilling: return breakerSpill
         case .plunging: return breakerPlunge
         case .shoreDump: return breakerDump
+        case .surging: return breakerSurge
+        case .flat: return breakerFlat
         case nil: return muted.opacity(0.4)
         }
     }
 
-    /// Sequential kJ color. Stops from the design spec section 6: <6.0, 6.0–9.4, 9.5–12.9, ≥13.0.
-    /// These are drawing stops for a continuous color scale, not ratings.
+    /// Sequential kJ color. The stops are design tokens (UILogicKjScale.glowStops, spec Rev 2):
+    /// a color scale for drawing, not ratings.
     static func kjSequential(_ kj: Double?) -> Color {
         guard let kj else { return muted }
-        if kj < 6.0 { return kjSeq[0] }
-        if kj < 9.5 { return kjSeq[1] }
-        if kj < 13.0 { return kjSeq[2] }
-        return kjSeq[3]
+        return kjSeq[min(max(UILogicKjScale.glowIndex(kj), 0), kjSeq.count - 1)]
     }
 }
 

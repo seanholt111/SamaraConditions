@@ -20,31 +20,55 @@ import FoundationNetworking
 
 enum BreakerKind: String, Equatable, CaseIterable {
     case spilling, plunging, shoreDump
+    /// Spec Rev 2: neutral slate hatched bar, label "surging". No warning hue.
+    case surging
+    /// Spec Rev 2: no breaking waves. No bar, a thin tick on the 0 ft line; readout "flat".
+    case flat
 
-    /// Short legend word. Descriptive physics names only; no judgment words.
+    /// Short readout / legend word. Descriptive physics names only; no judgment words.
     var word: String {
         switch self {
         case .spilling: return "spill"
         case .plunging: return "plunge"
         case .shoreDump: return "dump"
+        case .surging: return "surging"
+        case .flat: return "flat"
         }
     }
+
+    /// Readout form: "▲ dump" for shore dump, otherwise the plain word.
+    var readoutWord: String { self == .shoreDump ? "▲ dump" : word }
 
     var spoken: String {
         switch self {
         case .spilling: return "spilling"
         case .plunging: return "plunging"
         case .shoreDump: return "shore dump"
+        case .surging: return "surging"
+        case .flat: return "flat, no breaking waves"
         }
     }
 
     /// Ordering used when several hours are merged into one 3-hour bar: the bar takes the
-    /// type of the hour that breaks closest and hardest (dump over plunge over spill).
+    /// highest-ranked type seen in the block, so a shore-dump hour is never averaged away.
     var rank: Int {
         switch self {
-        case .spilling: return 0
-        case .plunging: return 1
-        case .shoreDump: return 2
+        case .flat: return 0
+        case .spilling: return 1
+        case .surging: return 2
+        case .plunging: return 3
+        case .shoreDump: return 4
+        }
+    }
+
+    /// Contract string, as posted in field-note snapshots.
+    var contract: String {
+        switch self {
+        case .spilling: return "spilling"
+        case .plunging: return "plunging"
+        case .shoreDump: return "shore_dump"
+        case .surging: return "surging"
+        case .flat: return "flat"
         }
     }
 
@@ -53,6 +77,8 @@ enum BreakerKind: String, Equatable, CaseIterable {
         case "spilling": self = .spilling
         case "plunging": self = .plunging
         case "shore_dump", "shoreDump": self = .shoreDump
+        case "surging": self = .surging
+        case "flat": self = .flat
         default: return nil
         }
     }
@@ -129,6 +155,7 @@ struct HourSpanVM: Equatable {
 
 struct PinDayVM: Equatable {
     var pinID: Int
+    /// Daylight (06:00–18:00) peak and minimum.
     var peakKj: Double?
     var minKj: Double?
     var dumpHours: Int
@@ -458,11 +485,14 @@ enum BeachSnapshotBuilder {
                           breakP90: $0.breakFtP90, breaker: BreakerKind(contract: $0.breakerType))
             }
             while hours.count < 24 { hours.append(.empty) }
-            let energy = hours.compactMap(\.kj)
+            // Spec Rev 2: every "peak" is the DAYLIGHT peak (06:00–18:00), so a night-time
+            // value never sets the day's number. Derived from the hourly rows when present;
+            // the file's own peak/min are only a fallback.
+            let daylight = UILogicKjScale.daylightRange(hours.map(\.kj))
             pins[pin.id] = PinDayVM(
                 pinID: pin.id,
-                peakKj: pin.peakKj ?? energy.max(),
-                minKj: pin.minKj ?? energy.min(),
+                peakKj: daylight?.max ?? pin.peakKj,
+                minKj: daylight?.min ?? pin.minKj,
                 dumpHours: pin.dumpHours ?? hours.filter { $0.breaker == .shoreDump }.count,
                 hours: Array(hours)
             )
