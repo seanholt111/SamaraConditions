@@ -175,7 +175,7 @@ struct FieldNoteSheet: View {
                 Text("Attached")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Palette.muted)
-                if model.isExample(.energy, pin: pinID) {
+                if model.isExample(.energy, pin: pinID, day: model.snapshot?.day(id: context.dayID)) {
                     ExampleBadge(compact: true)
                 }
             }

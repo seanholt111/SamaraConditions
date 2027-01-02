@@ -1,14 +1,15 @@
 // BeachConditionsAdapter.swift
 //
-// Thin view-model / adapter layer between the data contract and every view (Job B, loop 5.01b).
+// Thin view-model / adapter layer between the data contract and every view.
 //
 // Views read ONLY the value types in this file (`BeachSnapshot`, `DayVM`, `PinVM`, …). They never
-// see JSON or contract types. Merging with Job A (loop 5.01c) is:
-//   1. delete ConditionsV2Shim.swift,
-//   2. re-point `BeachSnapshotBuilder.build` at Job A's SamaraCore contract types,
-//   3. set `PublishedBeachProvider.conditionsURL` / `historyURL` to the files Job A publishes,
-//   4. drop the bundled fixtures from the production fallback once the real history is verified.
-// No view changes.
+// see JSON or contract types. `BeachSnapshotBuilder` is the only code that reads the contract:
+//   * `BeachesFile` (SamaraCore/Beaches.swift, docs/DATA-CONTRACT-build5.md): the forecast file
+//     docs/beaches.json and the history file docs/history/beaches-history.json;
+//   * `UILogicOfficialNotices`: IMN alerts and the IMN feed flag from the old docs/conditions.json
+//     (the new files carry no alerts).
+// `PublishedBeachProvider` fetches and caches all three; `FixtureBeachProvider` reads the bundled
+// example fixtures (same contract shape) for UI tests and previews.
 
 import Foundation
 import SamaraCore
@@ -80,6 +81,17 @@ enum BreakerKind: String, Equatable, CaseIterable {
         case "surging": self = .surging
         case "flat": self = .flat
         default: return nil
+        }
+    }
+
+    /// `breaker_type` as decoded by SamaraCore.
+    init(_ type: WaveBreakerType) {
+        switch type {
+        case .spilling: self = .spilling
+        case .plunging: self = .plunging
+        case .shoreDump: self = .shoreDump
+        case .surging: self = .surging
+        case .flat: self = .flat
         }
     }
 }
@@ -193,6 +205,11 @@ struct DayVM: Identifiable, Equatable {
     var coolWindows: [HourSpanVM]
     /// True when the hourly arrays came from the hindcast history file.
     var isHistory: Bool
+    /// The file's `complete` flag: all 24 hours have wave inputs and weather. False shows
+    /// `Example data` on every layer drawn for this day.
+    var isComplete: Bool
+    /// `sources` flags of the file this day came from (forecast or history file).
+    var sources: UILogicExampleData.SourceFlags
 
     func bayHour(_ index: Int) -> BayHourVM {
         bay.indices.contains(index) ? bay[index] : .empty
@@ -262,32 +279,10 @@ struct FeedsVM: Equatable {
     var imnOK: Bool
 }
 
-/// A drawn layer that may be fed by unvalidated data. Each one shows the `Example data`
-/// badge on its own while `BeachSnapshot.isExample` says so.
-enum DataLayer: CaseIterable {
-    case cloudsRainUV, wbgt, energy, breakTide, map, wind, history
-
-    /// Contract validation keys this layer depends on (normalised: lowercase, no underscores).
-    var fieldKeys: [String] {
-        switch self {
-        case .cloudsRainUV: return ["cloudrain", "uvindex"]
-        case .wbgt: return ["wbgt"]
-        case .energy: return ["kj"]
-        case .breakTide: return ["breakft", "breakertype", "tide"]
-        case .map: return ["kj", "breakertype"]
-        case .wind: return ["wind"]
-        case .history: return ["history", "kj"]
-        }
-    }
-
-    /// Layers whose values are modeled per pin, so the pin's own flag also counts.
-    var isPerPin: Bool {
-        switch self {
-        case .energy, .breakTide, .map, .history: return true
-        case .cloudsRainUV, .wbgt, .wind: return false
-        }
-    }
-}
+/// A drawn layer that shows the `Example data` badge on its own while `BeachSnapshot.isExample`
+/// says so: `.cloudsRainUV, .wbgt, .energy, .breakTide, .map, .wind, .history`. The rule itself
+/// (fixture / `sources` flags / incomplete day) is `UILogicExampleData` in SamaraCore.
+typealias DataLayer = UILogicExampleData.Layer
 
 /// Everything the screens draw, as plain values.
 struct BeachSnapshot: Equatable {
@@ -297,13 +292,16 @@ struct BeachSnapshot: Equatable {
     var days: [DayVM]
     /// Hindcast days from Dec 5 2026, oldest first.
     var history: [DayVM]
+    /// IMN notices from docs/conditions.json (empty when it could not be fetched or read).
     var alerts: [AlertVM]
     var feeds: FeedsVM
-    /// Normalised field keys the data marks "validated".
-    var validatedFields: Set<String>
-    var validatedPins: Set<Int>
-    /// False while History is read from the bundled fixture.
-    var historyValidated: Bool
+    /// True when the snapshot was read from the bundled example fixture (UI tests, previews):
+    /// every layer shows `Example data`.
+    var isFixture: Bool
+    /// `sources` flags of the forecast file.
+    var sources: UILogicExampleData.SourceFlags
+    /// `sources` flags of the history file; nil when no history file was fetched or cached.
+    var historySources: UILogicExampleData.SourceFlags?
 
     func pin(_ id: Int) -> PinVM? { pins.first { $0.id == id } }
 
@@ -330,15 +328,30 @@ struct BeachSnapshot: Equatable {
         return list
     }
 
-    /// `Example data` rule (spec section 11): true when any field this layer draws, or the pin
-    /// it is drawn for, is not marked validated. Missing flags count as unvalidated.
-    /// Pass `pin: nil` for a layer that draws every pin (the map).
-    func isExample(_ layer: DataLayer, pin: Int? = nil) -> Bool {
-        if layer == .history && !historyValidated { return true }
-        if layer.fieldKeys.contains(where: { !validatedFields.contains($0) }) { return true }
-        guard layer.isPerPin else { return false }
-        if let pin { return !validatedPins.contains(pin) }
-        return pins.contains { !validatedPins.contains($0.id) }
+    /// `Example data` rule (see `UILogicExampleData`). Real published data is not example data;
+    /// the badge shows only where the file itself marks data as not solid:
+    ///   * snapshot from the bundled fixture → every layer;
+    ///   * `day` given → that day's `complete == false`, or a feed of that day's own file
+    ///     (forecast or history) flagged not ok / grid changed for this layer;
+    ///   * no day, `.history` (History header) → the history file's `sources` flags only
+    ///     (incomplete past days are marked on their own calendar cells);
+    ///   * no day, any other layer (Week rows, Week map) → the forecast file's `sources` flags, or
+    ///     any forecast-file day with `complete == false`.
+    /// `pin` is accepted for call-site stability; the contract has no per-pin flag.
+    func isExample(_ layer: DataLayer, pin: Int? = nil, day: DayVM? = nil) -> Bool {
+        if let day {
+            return UILogicExampleData.isExample(
+                layer, fromFixture: isFixture, sources: day.sources, incompleteDay: !day.isComplete
+            )
+        }
+        if layer == .history {
+            return UILogicExampleData.isExample(
+                layer, fromFixture: isFixture, sources: historySources, incompleteDay: false
+            )
+        }
+        return UILogicExampleData.isExample(
+            layer, fromFixture: isFixture, sources: sources, incompleteDay: days.contains { !$0.isComplete }
+        )
     }
 
     // MARK: Week aggregates (map in Week mode)
@@ -414,102 +427,147 @@ enum DayLabels {
 protocol BeachConditionsProviding {
     /// Offline cache (or bundled fixture), read synchronously on boot.
     func cached() -> BeachSnapshot?
-    /// Fetch the published files. Throws when the conditions file cannot be fetched or read.
+    /// Fetch the published files. Throws only when the forecast file (docs/beaches.json) cannot
+    /// be fetched or read; history and alerts are best-effort.
     func refresh() async throws -> BeachSnapshot
 }
 
-// MARK: - Contract → view-model mapping (the only code that touches V2… types)
+// MARK: - Contract → view-model mapping (the only code that reads `BeachesFile`)
 
 enum BeachSnapshotBuilder {
     /// Sun WBGT under this is drawn as a "cool window". Same 27.9 °C line the shipped app's
     /// beach window already uses (see the Sources sheet); not a new threshold.
     static let coolWindowSunWBGT = 27.9
 
-    static func build(conditions: V2ConditionsFile, history: V2HistoryFile?, historyValidated: Bool) -> BeachSnapshot {
-        let fileTides = conditions.tides
-        let days = conditions.days
-            .map { day(from: $0, fileTides: fileTides, isHistory: false) }
-            .sorted { $0.id < $1.id }
-        let past = (history?.history ?? [])
-            .map { day(from: $0, fileTides: fileTides, isHistory: true) }
-            .sorted { $0.id < $1.id }
-        var fields = Set<String>()
-        for (key, value) in conditions.validation?.fields ?? [:] where value == "validated" {
-            fields.insert(normalise(key))
+    /// Sunrise / sunset used only when the file has null for every day (the model's daylight
+    /// hours, `model.daylight_hours` = [6, 18]).
+    static let fallbackSunrise = 6.0
+    static let fallbackSunset = 18.0
+
+    /// - Parameters:
+    ///   - forecast: docs/beaches.json (`kind` forecast).
+    ///   - history: docs/history/beaches-history.json (`kind` history), nil when not available.
+    ///   - notices: alerts and the IMN flag from docs/conditions.json.
+    ///   - isFixture: true for the bundled example fixtures.
+    static func build(
+        forecast: BeachesFile,
+        history: BeachesFile?,
+        notices: UILogicOfficialNotices.Notices,
+        isFixture: Bool
+    ) -> BeachSnapshot {
+        let pins: [PinVM] = forecast.pins.enumerated().map { index, pin in
+            PinVM(id: pin.number ?? index + 1, name: pin.name, shortName: pin.shortName, lat: pin.lat, lon: pin.lon)
         }
-        if let history, historyValidated {
-            for (key, value) in history.validation?.fields ?? [:] where value == "validated" {
-                fields.insert(normalise(key))
-            }
-        }
-        var pins = Set<Int>()
-        for (key, value) in conditions.validation?.pins ?? [:] where value == "validated" {
-            if let id = Int(key) { pins.insert(id) }
-        }
+        .sorted { $0.id < $1.id }
+        let forecastFlags = UILogicExampleData.SourceFlags(forecast.sources)
+        let historyFlags = history.map { UILogicExampleData.SourceFlags($0.sources) }
+        let days = daysVM(forecast, sources: forecastFlags, isHistory: false)
+        let past = history.map { daysVM($0, sources: historyFlags ?? .allSolid, isHistory: true) } ?? []
         return BeachSnapshot(
-            generatedAt: conditions.generatedAt,
-            pins: conditions.pins
-                .map { PinVM(id: $0.id, name: $0.name, shortName: $0.shortName, lat: $0.lat, lon: $0.lon) }
-                .sorted { $0.id < $1.id },
+            generatedAt: forecast.generatedAt,
+            pins: pins,
             days: days,
             history: past,
-            alerts: (conditions.alerts ?? []).map { AlertVM(title: $0.title, summary: $0.summary, url: $0.url) },
+            alerts: notices.alerts.map { AlertVM(title: $0.title, summary: $0.summary, url: $0.url) },
             feeds: FeedsVM(
-                forecastOK: conditions.feeds.forecast.ok,
-                marineOK: conditions.feeds.marine.ok,
-                tidesOK: conditions.feeds.tides.ok,
-                imnOK: conditions.feeds.imn.ok
+                forecastOK: forecast.sources.weather.ok,
+                marineOK: forecast.sources.marine.ok,
+                tidesOK: forecast.sources.tides.ok,
+                imnOK: notices.imnOK
             ),
-            validatedFields: fields,
-            validatedPins: pins,
-            historyValidated: historyValidated && fields.contains("history")
+            isFixture: isFixture,
+            sources: forecastFlags,
+            historySources: historyFlags
         )
     }
 
-    /// "uv_index" and "uvIndex" both become "uvindex" (JSONDecoder may camel-case dictionary keys).
-    static func normalise(_ key: String) -> String {
-        key.replacingOccurrences(of: "_", with: "").lowercased()
+    /// Pin key ("carrillo_east") → pin number (6).
+    static func pinNumbers(_ file: BeachesFile) -> [String: Int] {
+        var numbers: [String: Int] = [:]
+        for (index, pin) in file.pins.enumerated() {
+            numbers[pin.key] = pin.number ?? index + 1
+        }
+        return numbers
     }
 
-    static func day(from raw: V2Day, fileTides: [V2TidePoint], isHistory: Bool) -> DayVM {
-        let start = DayLabels.date(id: raw.date) ?? CostaRica.startOfDay(raw.sunrise)
-        var bay = Array(repeating: BayHourVM.empty, count: 24)
-        for hour in raw.hourly {
-            guard DayLabels.id(hour.time) == raw.date else { continue }
-            let index = Int(DayLabels.hour(of: hour.time))
-            guard bay.indices.contains(index) else { continue }
-            bay[index] = BayHourVM(
-                tideFt: hour.tideFt, windKmh: hour.windKmh, windGustKmh: hour.windGustKmh,
-                windFromDeg: hour.windFromDeg, uv: hour.uvIndex, cloudPct: hour.cloudPct,
-                rainProbPct: hour.rainProbPct, rainMm: hour.rainMm,
-                wbgtSunC: hour.wbgtSunC, wbgtShadeC: hour.wbgtShadeC
+    /// Every day of one file, oldest first.
+    static func daysVM(_ file: BeachesFile, sources: UILogicExampleData.SourceFlags, isHistory: Bool) -> [DayVM] {
+        let numbers = pinNumbers(file)
+        // A null sunrise / sunset borrows the nearest listed one (they move by minutes a day).
+        let sunrises = file.days.compactMap { $0.sunrise.map(DayLabels.hour(of:)) }
+        let sunsets = file.days.compactMap { $0.sunset.map(DayLabels.hour(of:)) }
+        return file.days
+            .map { raw in
+                day(
+                    from: raw, pinNumbers: numbers, sources: sources, isHistory: isHistory,
+                    fallbackSunrise: sunrises.first ?? fallbackSunrise,
+                    fallbackSunset: sunsets.first ?? fallbackSunset
+                )
+            }
+            .sorted { $0.id < $1.id }
+    }
+
+    static func day(
+        from raw: BeachesFile.Day,
+        pinNumbers: [String: Int],
+        sources: UILogicExampleData.SourceFlags,
+        isHistory: Bool,
+        fallbackSunrise: Double = BeachSnapshotBuilder.fallbackSunrise,
+        fallbackSunset: Double = BeachSnapshotBuilder.fallbackSunset
+    ) -> DayVM {
+        let start = DayLabels.date(id: raw.date)
+            ?? raw.times.first.map(CostaRica.startOfDay)
+            ?? Date(timeIntervalSince1970: 0)
+        // Contract: every hourly array has 24 entries, index = clock hour 0–23 CR.
+        let bayArrays = raw.bay
+        let bay: [BayHourVM] = (0..<24).map { index in
+            BayHourVM(
+                tideFt: bayArrays.tideFt.value(at: index),
+                windKmh: bayArrays.windKmh.value(at: index),
+                windGustKmh: bayArrays.windGustKmh.value(at: index),
+                windFromDeg: bayArrays.windFromDeg.value(at: index),
+                uv: bayArrays.uvIndex.value(at: index),
+                cloudPct: bayArrays.cloudPct.value(at: index),
+                rainProbPct: bayArrays.rainProbPct.value(at: index),
+                rainMm: bayArrays.rainMm.value(at: index),
+                wbgtSunC: bayArrays.wbgtSunC.value(at: index),
+                wbgtShadeC: bayArrays.wbgtShadeC.value(at: index)
             )
         }
         var pins: [Int: PinDayVM] = [:]
-        for pin in raw.pins {
-            var hours = pin.hourly.prefix(24).map {
-                PinHourVM(kj: $0.kj, breakP10: $0.breakFtP10, breakP50: $0.breakFtP50,
-                          breakP90: $0.breakFtP90, breaker: BreakerKind(contract: $0.breakerType))
+        for (key, pinDay) in raw.pins {
+            guard let number = pinNumbers[key] else { continue }
+            let hours: [PinHourVM] = (0..<24).map { index in
+                let hour = pinDay.hour(index)
+                return PinHourVM(
+                    kj: hour.kj,
+                    breakP10: hour.breakFtP10,
+                    breakP50: hour.breakFt,
+                    breakP90: hour.breakFtP90,
+                    breaker: hour.breakerType.map { BreakerKind($0) }
+                )
             }
-            while hours.count < 24 { hours.append(.empty) }
             // Spec Rev 2: every "peak" is the DAYLIGHT peak (06:00–18:00), so a night-time
-            // value never sets the day's number. Derived from the hourly rows when present;
-            // the file's own peak/min are only a fallback.
+            // value never sets the day's number. The file's `summary.peak_kj` is the 24-hour
+            // peak, so it is not used; its daylight `max_kj` / `min_kj` are only a fallback.
             let daylight = UILogicKjScale.daylightRange(hours.map(\.kj))
-            pins[pin.id] = PinDayVM(
-                pinID: pin.id,
-                peakKj: daylight?.max ?? pin.peakKj,
-                minKj: daylight?.min ?? pin.minKj,
-                dumpHours: pin.dumpHours ?? hours.filter { $0.breaker == .shoreDump }.count,
-                hours: Array(hours)
+            pins[number] = PinDayVM(
+                pinID: number,
+                peakKj: daylight?.max ?? pinDay.summary.maxKj,
+                minKj: daylight?.min ?? pinDay.summary.minKj,
+                dumpHours: pinDay.summary.dumpHours,
+                hours: hours
             )
         }
-        let sunrise = DayLabels.hour(of: raw.sunrise)
-        let sunset = DayLabels.hour(of: raw.sunset)
-        let marks = (raw.tides ?? fileTides)
+        let sunrise = raw.sunrise.map(DayLabels.hour(of:)) ?? fallbackSunrise
+        let sunset = raw.sunset.map(DayLabels.hour(of:)) ?? fallbackSunset
+        // H/L pills: the Puntarenas table height (`table_ft`, ft MLLW), the same scale as the
+        // hourly `bay.tide_ft` curve. The file also lists the last extreme before and the first
+        // after the date; only the date's own are drawn.
+        let marks = raw.tideExtrema
             .filter { DayLabels.id($0.time) == raw.date }
             .sorted { $0.time < $1.time }
-            .map { TideMarkVM(isHigh: $0.type == "H", hour: DayLabels.hour(of: $0.time), ft: $0.ft) }
+            .map { TideMarkVM(isHigh: $0.isHigh, hour: DayLabels.hour(of: $0.time), ft: $0.tableFt) }
         return DayVM(
             id: raw.date,
             start: start,
@@ -519,7 +577,9 @@ enum BeachSnapshotBuilder {
             pins: pins,
             tides: marks,
             coolWindows: coolWindows(bay: bay, sunrise: sunrise, sunset: sunset),
-            isHistory: isHistory
+            isHistory: isHistory,
+            isComplete: raw.complete,
+            sources: sources
         )
     }
 
@@ -553,32 +613,49 @@ enum BeachSnapshotBuilder {
     private static func round5(_ hour: Double) -> Double {
         (hour * 12).rounded() / 12
     }
+
+    // MARK: Decoding (nil, never a crash, for anything that is not the expected file)
+
+    /// A `kind: forecast` file, or nil.
+    static func forecastFile(_ data: Data?) -> BeachesFile? {
+        guard let data, let file = try? BeachesFile.decode(data), file.kind == .forecast else { return nil }
+        return file
+    }
+
+    /// A `kind: history` file, or nil.
+    static func historyFile(_ data: Data?) -> BeachesFile? {
+        guard let data, let file = try? BeachesFile.decode(data), file.kind == .history else { return nil }
+        return file
+    }
 }
 
 // MARK: - Providers
 
-/// Bundled fixtures. Used for UI tests / screenshots (`-use-fixture`). Every value in the
-/// fixtures is flagged unvalidated, so every layer shows `Example data`.
+/// Bundled example fixtures (the real contract shape, generated by
+/// mac/tools/make_build5_fixtures.py). Used for UI tests / screenshots (`-use-fixture`) and
+/// previews. The snapshot is marked `isFixture`, so every layer shows `Example data`.
+/// No alerts are bundled; the `-ui-state imn` launch argument injects one.
 struct FixtureBeachProvider: BeachConditionsProviding {
-    static let conditionsResource = "beaches-v2.fixture"
+    static let forecastResource = "beaches-v2.fixture"
     static let historyResource = "beaches-history.fixture"
 
-    var conditionsResource = FixtureBeachProvider.conditionsResource
+    var forecastResource = FixtureBeachProvider.forecastResource
     var historyResource = FixtureBeachProvider.historyResource
     var bundle: Bundle = .main
 
-    static func bundledHistory(_ name: String = historyResource, bundle: Bundle = .main) -> V2HistoryFile? {
-        guard let url = bundle.url(forResource: name, withExtension: "json"),
-              let data = try? Data(contentsOf: url) else { return nil }
-        return try? V2JSON.history(data)
+    private func load(_ name: String) -> Data? {
+        guard let url = bundle.url(forResource: name, withExtension: "json") else { return nil }
+        return try? Data(contentsOf: url)
     }
 
     func cached() -> BeachSnapshot? {
-        guard let url = bundle.url(forResource: conditionsResource, withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let file = try? V2JSON.conditions(data) else { return nil }
-        let history = FixtureBeachProvider.bundledHistory(historyResource, bundle: bundle)
-        return BeachSnapshotBuilder.build(conditions: file, history: history, historyValidated: false)
+        guard let forecast = BeachSnapshotBuilder.forecastFile(load(forecastResource)) else { return nil }
+        return BeachSnapshotBuilder.build(
+            forecast: forecast,
+            history: BeachSnapshotBuilder.historyFile(load(historyResource)),
+            notices: UILogicOfficialNotices.Notices(alerts: [], imnOK: true),
+            isFixture: true
+        )
     }
 
     func refresh() async throws -> BeachSnapshot {
@@ -587,50 +664,68 @@ struct FixtureBeachProvider: BeachConditionsProviding {
     }
 }
 
-/// Phone-side fetch of the published files, with an offline cache. Does no modeling.
+/// Phone-side fetch of the published files, with an offline cache of all three. Does no modeling.
+/// GitHub Pages serves the repo's docs/ folder at the site root.
+///
+/// * Forecast (docs/beaches.json) is required: `refresh` throws when it cannot be fetched or read,
+///   and the app keeps its cached snapshot (or shows the empty state).
+/// * History (docs/history/beaches-history.json) is optional: fresh, else cached, else none. With
+///   none, History lists only today's forecast day. No bundled fixture is ever used here.
+/// * Alerts (docs/conditions.json) are optional: fresh, else the cached alerts with the IMN feed
+///   marked not ok, else no alerts and IMN not ok. Never blanks the screen.
+/// A cached file that no longer decodes (written by an older build) is ignored.
 struct PublishedBeachProvider: BeachConditionsProviding {
-    /// MERGE (5.01c): confirm these against the file names Job A's pipeline publishes.
-    static let conditionsURL = URL(string: "https://seanholt111.github.io/SamaraConditions/beaches.json")!
+    static let forecastURL = URL(string: "https://seanholt111.github.io/SamaraConditions/beaches.json")!
     static let historyURL = URL(string: "https://seanholt111.github.io/SamaraConditions/history/beaches-history.json")!
+    static let noticesURL = UILogicOfficialNotices.publishedURL
 
     var cacheDirectory: URL
     var session: URLSession = .shared
 
-    private var conditionsCache: URL { cacheDirectory.appendingPathComponent("beaches.json") }
+    private var forecastCache: URL { cacheDirectory.appendingPathComponent("beaches.json") }
     private var historyCache: URL { cacheDirectory.appendingPathComponent("beaches-history.json") }
 
     func cached() -> BeachSnapshot? {
-        guard let data = try? Data(contentsOf: conditionsCache),
-              let file = try? V2JSON.conditions(data) else { return nil }
-        return snapshot(file, historyData: try? Data(contentsOf: historyCache))
-    }
-
-    func refresh() async throws -> BeachSnapshot {
-        let data = try await fetch(PublishedBeachProvider.conditionsURL)
-        let file = try V2JSON.conditions(data)
-        try FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
-        try data.write(to: conditionsCache, options: .atomic)
-        // History is optional: a failed history fetch never blanks the screen.
-        var historyData = try? Data(contentsOf: historyCache)
-        if let fresh = try? await fetch(PublishedBeachProvider.historyURL), (try? V2JSON.history(fresh)) != nil {
-            try? fresh.write(to: historyCache, options: .atomic)
-            historyData = fresh
-        }
-        return snapshot(file, historyData: historyData)
-    }
-
-    /// Published history when present; otherwise the bundled history fixture, which stays
-    /// flagged `Example data` until Job A's backfill is merged and verified.
-    private func snapshot(_ file: V2ConditionsFile, historyData: Data?) -> BeachSnapshot {
-        if let historyData, let history = try? V2JSON.history(historyData) {
-            return BeachSnapshotBuilder.build(conditions: file, history: history, historyValidated: true)
-        }
+        guard let forecast = BeachSnapshotBuilder.forecastFile(try? Data(contentsOf: forecastCache)) else { return nil }
+        let notices = ConditionsCache.load(from: cacheDirectory).flatMap(UILogicOfficialNotices.decode) ?? .unavailable
         return BeachSnapshotBuilder.build(
-            conditions: file, history: FixtureBeachProvider.bundledHistory(), historyValidated: false
+            forecast: forecast,
+            history: BeachSnapshotBuilder.historyFile(try? Data(contentsOf: historyCache)),
+            notices: notices,
+            isFixture: false
         )
     }
 
-    private func fetch(_ url: URL) async throws -> Data {
+    func refresh() async throws -> BeachSnapshot {
+        let session = self.session
+        async let historyData: Data? = try? await PublishedBeachProvider.fetch(PublishedBeachProvider.historyURL, session: session)
+        async let noticesData: Data? = try? await PublishedBeachProvider.fetch(PublishedBeachProvider.noticesURL, session: session)
+        let data = try await PublishedBeachProvider.fetch(PublishedBeachProvider.forecastURL, session: session)
+        guard let forecast = BeachSnapshotBuilder.forecastFile(data) else {
+            throw URLError(.cannotDecodeContentData)
+        }
+        try? FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
+        try? data.write(to: forecastCache, options: .atomic)
+
+        var history = BeachSnapshotBuilder.historyFile(try? Data(contentsOf: historyCache))
+        let freshHistory = await historyData
+        if let fresh = BeachSnapshotBuilder.historyFile(freshHistory), let freshHistory {
+            try? freshHistory.write(to: historyCache, options: .atomic)
+            history = fresh
+        }
+
+        var notices = UILogicOfficialNotices.Notices.unavailable
+        let freshNotices = await noticesData
+        if let freshNotices, let fresh = UILogicOfficialNotices.decode(freshNotices) {
+            try? ConditionsCache.save(freshNotices, to: cacheDirectory)
+            notices = fresh
+        } else if let old = ConditionsCache.load(from: cacheDirectory).flatMap(UILogicOfficialNotices.decode) {
+            notices = UILogicOfficialNotices.Notices(alerts: old.alerts, imnOK: false)
+        }
+        return BeachSnapshotBuilder.build(forecast: forecast, history: history, notices: notices, isFixture: false)
+    }
+
+    private static func fetch(_ url: URL, session: URLSession) async throws -> Data {
         var request = URLRequest(url: url, timeoutInterval: 20)
         request.cachePolicy = .reloadIgnoringLocalCacheData
         let (data, response) = try await session.data(for: request)

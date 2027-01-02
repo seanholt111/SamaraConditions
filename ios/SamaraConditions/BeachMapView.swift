@@ -15,6 +15,13 @@ enum BeachMapMode {
     case week([DayVM])
     case plain
 
+    /// The day whose `Example data` flags the map badge follows; nil (Week / plain) = the
+    /// forecast file as a whole.
+    var badgeDay: DayVM? {
+        if case .day(let day, _) = self { return day }
+        return nil
+    }
+
     var isWeek: Bool {
         switch self {
         case .week: return true
@@ -41,7 +48,7 @@ struct BeachMapView: View {
             MapContent(
                 layout: makeLayout(width: proxy.size.width, height: proxy.size.height),
                 selectedID: model.selectedPinID,
-                showBadge: model.isExample(.map) || model.isExample(.wind),
+                showBadge: model.isExample(.map, day: mode.badgeDay) || model.isExample(.wind, day: mode.badgeDay),
                 compactBadge: metrics.isCompact,
                 onSelect: { id in model.selectedPinID = id }
             )
@@ -395,7 +402,8 @@ private struct MapPinMarks: View {
                 MapChip(text: pin.state.chipText, fontSize: layout.fonts.chip,
                         isSelected: isSelected, isDumping: pin.state.glyph == .solid)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(pin.state.chipText)
+                    .accessibilityLabel(pin.state.kj.map { UILogicUnits.spokenKj($0) } ?? "wave energy not available")
+                    .accessibilityValue(pin.state.chipText)
                     .accessibilityIdentifier("map-chip-\(pin.id)")
                     .position(cg(pin.chip))
                     .allowsHitTesting(false)

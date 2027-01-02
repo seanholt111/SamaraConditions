@@ -56,16 +56,19 @@ struct HistoryMonthGrid: View {
             let peak: Double? = data.peak(index)
             let hasNote: Bool = noteIDs.contains(day.id)
             let isToday: Bool = day.id == todayID
+            let isExample: Bool = data.exampleIDs.contains(day.id)
+            let label: String = UILogicHistory.cellLabel(
+                daySpoken: day.spoken, peak: peak, pinName: pinName, hasNote: hasNote, isToday: isToday
+            )
             HistoryDayCell(
                 day: day,
                 peak: peak,
                 scaleTop: data.scaleTop,
                 hasNote: hasNote,
                 isToday: isToday,
-                label: UILogicHistory.cellLabel(
-                    daySpoken: day.spoken, peak: peak, pinName: pinName, hasNote: hasNote, isToday: isToday
-                ),
-                action: { self.open(day.id) }
+                label: isExample ? label + ". Example data" : label,
+                action: { self.open(day.id) },
+                isExample: isExample
             )
         } else {
             Color.clear
@@ -87,6 +90,8 @@ struct HistoryDayCell: View {
     let isToday: Bool
     let label: String
     let action: () -> Void
+    /// `Example data` for this day (fixture, flagged feed, or `complete == false`): dashed outline.
+    var isExample: Bool = false
 
     @Environment(\.layoutMetrics) private var metrics
 
@@ -131,7 +136,10 @@ struct HistoryDayCell: View {
 
     private var outline: some View {
         RoundedRectangle(cornerRadius: 6)
-            .stroke(isToday ? Palette.cream : Palette.border, lineWidth: isToday ? 1.5 : 1)
+            .stroke(
+                isToday ? Palette.cream : Palette.border,
+                style: StrokeStyle(lineWidth: isToday ? 1.5 : 1, dash: isExample ? [3, 2] : [])
+            )
     }
 
     @ViewBuilder

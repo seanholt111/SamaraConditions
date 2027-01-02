@@ -10,9 +10,12 @@ struct HistoryContent {
     let months: [UILogicHistory.MonthBlock]
     let jumps: [UILogicHistory.Jump]
     let sparkRange: Range<Int>
+    /// Days whose cell is marked `Example data` (see `BeachSnapshot.isExample(_:pin:day:)`).
+    let exampleIDs: Set<String>
 
-    init(days: [DayVM], pinID: Int, todayID: String) {
+    init(days: [DayVM], pinID: Int, todayID: String, exampleIDs: Set<String> = []) {
         self.days = days
+        self.exampleIDs = exampleIDs
         let peaks: [Double?] = days.map { $0.pin(pinID).peakKj }
         self.peaks = peaks
         self.scaleTop = UILogicHistory.scaleTop
@@ -62,11 +65,10 @@ struct WeatherHistoryContentView: View {
     @Environment(\.layoutMetrics) private var metrics
 
     private var content: HistoryContent {
-        HistoryContent(
-            days: model.snapshot?.historyDays(now: model.now) ?? [],
-            pinID: model.selectedPinID,
-            todayID: model.todayID
-        )
+        let days: [DayVM] = model.snapshot?.historyDays(now: model.now) ?? []
+        let pinID: Int = model.selectedPinID
+        let example: Set<String> = Set(days.filter { model.isExample(.history, pin: pinID, day: $0) }.map { $0.id })
+        return HistoryContent(days: days, pinID: pinID, todayID: model.todayID, exampleIDs: example)
     }
 
     var body: some View {

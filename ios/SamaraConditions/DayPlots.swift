@@ -277,7 +277,7 @@ struct DayPlotsStack: View {
         let now: BayHourVM = day.bayHour(hour)
         let cloudAxis = UILogicDayPlot.cloudAxis()
         let uvAxis = UILogicDayPlot.uvAxis(dataMax: day.bay.compactMap(\.uv).max())
-        let example: Bool = model.isExample(.cloudsRainUV)
+        let example: Bool = model.isExample(.cloudsRainUV, day: day)
         let peak = day.peakUV
         let summary = UILogicDayPlot.cloudsSummary(
             cloudPct: now.cloudPct, rainPct: now.rainProbPct, uv: now.uv, hour: hour,
@@ -327,7 +327,7 @@ struct DayPlotsStack: View {
         let shadeValues: [Double] = day.bay.compactMap { $0.wbgtShadeC }
         let all: [Double] = sunValues + shadeValues
         let axis = UILogicDayPlot.wbgtAxis(dataMin: all.min(), dataMax: all.max())
-        let example: Bool = model.isExample(.wbgt)
+        let example: Bool = model.isExample(.wbgt, day: day)
         let spans: [UILogicDayPlot.HourSpan] = day.coolWindows.map { UILogicDayPlot.HourSpan(start: $0.start, end: $0.end) }
         let summary = UILogicDayPlot.heatSummary(sunC: now.wbgtSunC, shadeC: now.wbgtShadeC, hour: hour, coolWindows: spans)
         let axisSummary = UILogicDayPlot.heatAxisSummary(bottomTick: axis.bottomTick, topTick: axis.topTick)
@@ -373,7 +373,7 @@ struct DayPlotsStack: View {
         let blank: [Double?] = Array(repeating: nil, count: 24)
         let axis = UILogicDayPlot.kjAxis()
         let cap: UILogicDayPlot.KjCap? = down ? nil : UILogicDayPlot.kjCap(hourly: hourly)
-        let example: Bool = model.isExample(.energy, pin: pin.id)
+        let example: Bool = model.isExample(.energy, pin: pin.id, day: day)
         let summary: String
         if down {
             summary = "Wave energy at \(pin.name). \(UILogicDayPlot.waveFeedUnavailable)."
@@ -529,7 +529,7 @@ struct DayPlotsStack: View {
         let breakMax: Double? = down ? nil : pinDay.hours.compactMap(\.breakP50).max()
         let breakAxis = UILogicDayPlot.breakAxis(dataMax: breakMax)
         let tideAxis = UILogicDayPlot.tideAxis(dataMin: tideValues.min(), dataMax: tideValues.max())
-        let example: Bool = model.isExample(.breakTide, pin: pin.id)
+        let example: Bool = model.isExample(.breakTide, pin: pin.id, day: day)
         let word: String? = entry.breaker?.word
         let whisker: DayPlotWhisker? = whiskerFor(entry: entry, hour: hour, geo: geo, axis: breakAxis, height: height)
         let pills: [PillLayout] = pillLayouts(hour: hour, geo: geo, tideAxis: tideAxis, height: height, whisker: whisker)

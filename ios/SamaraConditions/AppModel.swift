@@ -214,8 +214,10 @@ final class AppModel: ObservableObject {
         return "\(first.chipLong)–\(last.chipLong)"
     }
 
-    func isExample(_ layer: DataLayer, pin: Int? = nil) -> Bool {
-        snapshot?.isExample(layer, pin: pin) ?? false
+    /// `Example data` badge for a layer (rule: `BeachSnapshot.isExample`). Pass the day a Day
+    /// plot draws; nil = the Week rows / History header.
+    func isExample(_ layer: DataLayer, pin: Int? = nil, day: DayVM? = nil) -> Bool {
+        snapshot?.isExample(layer, pin: pin, day: day) ?? false
     }
 
     /// Partial-feed rule: gray out Energy and Break with "Wave feed unavailable".
@@ -278,8 +280,8 @@ final class AppModel: ObservableObject {
     // MARK: Tide fallback (partial feed)
 
     /// If the tide feed failed, fill tide heights and H/L marks from the bundled NOAA Puntarenas
-    /// table so the tide curve still draws. MERGE (5.01c): if Job A's `tide_ft` is scaled to the
-    /// local coast, apply the same scale here.
+    /// table so the tide curve still draws. The contract's `bay.tide_ft` and `table_ft` are the
+    /// same Puntarenas table (ft MLLW, unscaled), so the fallback uses no scale either.
     private func withTideFallback(_ snapshot: BeachSnapshot) -> BeachSnapshot {
         guard !snapshot.feeds.tidesOK else { return snapshot }
         let extrema = loadBundledTides()
@@ -312,7 +314,7 @@ final class AppModel: ObservableObject {
     // MARK: Launch arguments (UI tests and screenshots)
     //
     //   -use-fixture                 bundled fixtures, no network
-    //   -fixture <resource>          another bundled conditions fixture (implies -use-fixture)
+    //   -fixture <resource>          another bundled forecast fixture (implies -use-fixture)
     //   -now <ISO-8601>              fix the clock, e.g. 2027-01-02T10:15:00-06:00
     //   -screen today|week|history|note|sources
     //   -week-tab waves|heat|rain-uv
@@ -354,7 +356,7 @@ final class AppModel: ObservableObject {
         if let raw = value("-pin"), let pin = Int(raw), (1...6).contains(pin) { selectedPinID = pin }
         if let raw = value("-week-tab"), let tab = WeekTab.allCases.first(where: { $0.slug == raw }) { weekTab = tab }
         var fixture = FixtureBeachProvider()
-        if let fixtureName { fixture.conditionsResource = fixtureName }
+        if let fixtureName { fixture.forecastResource = fixtureName }
         provider = fixture
         guard var loaded = fixture.cached() else {
             phase = .empty
@@ -391,10 +393,9 @@ final class AppModel: ObservableObject {
                 return day
             }
         case "validated":
-            // Proves the badge rule: once the data says validated, every badge goes away.
-            loaded.validatedFields = Set(DataLayer.allCases.flatMap(\.fieldKeys))
-            loaded.validatedPins = Set(loaded.pins.map(\.id))
-            loaded.historyValidated = true
+            // Proves the badge rule: the fixture values treated as real published data (all
+            // `sources` ok, every day complete) show no Example data badge anywhere.
+            loaded.isFixture = false
         default:
             break
         }

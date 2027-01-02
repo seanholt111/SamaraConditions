@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
 """Deterministic generator for the Build 5 bundled fixtures (Job B, iPhone UI).
 
-Writes
-    ios/SamaraConditions/Resources/beaches-v2.fixture.json       (V2ConditionsFile)
-    ios/SamaraConditions/Resources/beaches-history.fixture.json  (V2HistoryFile)
+Writes, in the real Build 5 contract shape (`BeachesFile`, docs/DATA-CONTRACT-build5.md;
+both files validate against pipeline/schema/beaches.schema.json):
+    ios/SamaraConditions/Resources/beaches-v2.fixture.json       (kind "forecast", 7 days
+                                                                  from 2027-01-02, with `week`)
+    ios/SamaraConditions/Resources/beaches-history.fixture.json  (kind "history", 29 days
+                                                                  2026-12-05 .. 2027-01-02)
 
-EXAMPLE DATA ONLY. Apart from the tide extrema and two hindcast day-time windows
-(below), every number here is an illustrative value made up to tell the same story as
-the Build 5 design boards (home-v6/send-pick.jpg, build5-assets/send-week-build5.jpg)
-so that UI screenshots resemble them. They are NOT model output, NOT a forecast and NOT
-a measurement, and no threshold in this script is a science threshold. Every field and
-every pin is flagged "unvalidated" in both files, so every layer shows "Example data".
+EXAMPLE DATA ONLY. Apart from the tide extrema, the static pin data and two hindcast
+day-time windows (below), every number here is an illustrative value made up to tell the
+same story as the Build 5 design boards (home-v6/send-pick.jpg,
+build5-assets/send-week-build5.jpg) so that UI screenshots resemble them. They are NOT
+model output, NOT a forecast and NOT a measurement, and no threshold in this script is a
+science threshold. The contract has no validation block; the app shows "Example data" on
+every layer because the snapshot comes from the bundled fixture (FixtureBeachProvider).
+The `sources[].provider` strings say "fixture: example data" as well.
+
+Static pin data (ids, keys, names, coordinates, shore normals, windows, local factors,
+reference kJ) and the model constants are copied from the published docs/beaches.json of
+2027-01-02. The short names are the design-board ones ("Car E"), kept for the screenshots.
 
 Real inputs used as-is
   * Tide highs/lows: the bundled NOAA CO-OPS 9684403 (Puntarenas) prediction table,
@@ -26,6 +35,10 @@ Real inputs used as-is
     to join the CSV edge values.
   * Sunrise / sunset: NOAA solar-position equations for 9.88 N, -85.53 E, UTC-6.
 
+Made-up model-input columns (swell_*, swell2_*, windsea_*, kj_offshore, temp_c, rh_pct,
+breaker_ft, iribarren, ref_kj) are filled only so the files are complete; the app does not
+draw them. tide_ft / table_ft are the Puntarenas table; tide_real_ft / real_ft = 0.78 x table.
+
 kJ values are on the textbook (32*pi) scale, i.e. half the numbers printed on the
 Round 6 boards (board 7.8 kJ -> 3.9 kJ), matching the Rev 2 spec copy ("3.9 kJ",
 kjScaleMax 8). Set KJ_BOARD_SCALE = 2.0 to reproduce the board numbers instead.
@@ -39,7 +52,11 @@ Deliberate edge cases (spec Rev 2 / 2b), to exercise the UI:
   * pin 6, 2026-12-19: a daylight peak of about 12.5 kJ, so the History cap shows;
   * pin 1, 2026-12-09 01:00-02:00: "flat" (kj 0.2, break 0 ft);
   * pin 4, 2027-01-05 12:00-14:00: "surging" around the 13:31 high tide.
-peak_kj / min_kj are daylight-only (hours 06..18 inclusive), per the Rev 2 peak rule.
+As in the contract, summary.peak_kj is the 24-hour peak (so pin 6 on Jan 2 reads 31 kJ
+there) and min_kj / max_kj are daylight-only (hours 06..18 inclusive); the app derives its
+DAYLIGHT peak from the hourly kj, so the 20:00 value never sets the day's number.
+Pin 6 on 2027-01-02 shore-dumps 15:00-18:00 (4 hours, so the 4 PM scrub shows a dump)
+around the 16:28 low tide, and not at 10:00.
 
 Python 3 standard library only; fixed seed; same output every run.
 
@@ -60,16 +77,20 @@ TZ = timezone(timedelta(hours=-6))
 LAT, LON = 9.88, -85.53
 GENERATED_AT = "2027-01-02T10:15:00-06:00"
 FORECAST_DAYS = [date(2027, 1, 2) + timedelta(days=i) for i in range(7)]
+# Past days Dec 5 .. Jan 1 drive the seeded story (do not change: the random draws depend
+# on it). The history FILE also carries the run date, Jan 2, as the real one does.
 HISTORY_DAYS = [date(2026, 12, 5) + timedelta(days=i) for i in range(28)]
-FIELD_KEYS = ["kj", "break_ft", "breaker_type", "tide", "wind", "uv_index",
-              "cloud_rain", "wbgt", "history"]
+HISTORY_FILE_DAYS = HISTORY_DAYS + [FORECAST_DAYS[0]]
+TIDE_REAL_SCALE = 0.78  # contract model.tide_scale.mid
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RES = os.path.join(REPO, "ios", "SamaraConditions", "Resources")
 TIDE_TABLE = os.path.join(RES, "tides-puntarenas-2026-2027.json")
 DEFAULT_HINDCAST = "/workspace/cr-conditions-app/hindcast"
 
-# Six pins (ids P1..P6 in wave-review/pins.json -> 1..6). Names and coordinates from that file.
+# Six pins. "id" is the pin number 1..6 used inside this script; the file gets "P1".."P6".
+# Names, coordinates and the static fields below are copied from docs/beaches.json
+# (2027-01-02); short names are the design-board ones.
 PINS = [
     {"id": 1, "name": "Sámara north end", "short_name": "NW", "lat": 9.876198, "lon": -85.531248},
     {"id": 2, "name": "Sámara town center", "short_name": "Town", "lat": 9.879045, "lon": -85.527758},
@@ -78,6 +99,42 @@ PINS = [
     {"id": 5, "name": "Carrillo middle", "short_name": "Car M", "lat": 9.87095, "lon": -85.490952},
     {"id": 6, "name": "Carrillo east end", "short_name": "Car E", "lat": 9.867202, "lon": -85.483922},
 ]
+PIN_STATIC = {
+    1: dict(key="samara_north", beach="samara", shore_normal_deg=123,
+            open_window_deg=[[136, 209]], clear_window_deg=[[136, 145], [174, 193]],
+            local_factor={"lo": 0.26, "mid": 0.4, "hi": 0.66},
+            reference_kj={"q1": 3.3, "median": 5.05, "q3": 7.9, "p90": 11.25}),
+    2: dict(key="samara_town", beach="samara", shore_normal_deg=156.7,
+            open_window_deg=[[136, 137], [147, 225]],
+            clear_window_deg=[[136, 137], [147, 171], [197, 206], [213, 214]],
+            local_factor={"lo": 0.22, "mid": 0.34, "hi": 0.5},
+            reference_kj={"q1": 3.2, "median": 4.5, "q3": 6.4, "p90": 8.9}),
+    3: dict(key="samara_south", beach="samara", shore_normal_deg=218.3,
+            open_window_deg=[[183, 196], [212, 272]], clear_window_deg=[[183, 196], [225, 236]],
+            local_factor={"lo": 0.15, "mid": 0.3, "hi": 0.34},
+            reference_kj={"q1": 2.65, "median": 4.05, "q3": 5.6, "p90": 7.8}),
+    4: dict(key="carrillo_west", beach="carrillo", shore_normal_deg=124.8,
+            open_window_deg=[[125, 178]], clear_window_deg=[[125, 157], [175, 178]],
+            local_factor={"lo": 0.74, "mid": 0.84, "hi": 1.06},
+            reference_kj={"q1": 2.9, "median": 5.1, "q3": 8.35, "p90": 11.85}),
+    5: dict(key="carrillo_middle", beach="carrillo", shore_normal_deg=185.9,
+            open_window_deg=[[161, 223]], clear_window_deg=[[161, 198]],
+            local_factor={"lo": 0.34, "mid": 0.52, "hi": 0.72},
+            reference_kj={"q1": 7.8, "median": 11.65, "q3": 18.95, "p90": 26.55}),
+    6: dict(key="carrillo_east", beach="carrillo", shore_normal_deg=250.4,
+            open_window_deg=[[199, 243], [249, 249]], clear_window_deg=[[205, 230]],
+            local_factor={"lo": 0.58, "mid": 0.7, "hi": 0.92},
+            reference_kj={"q1": 9.35, "median": 15.95, "q3": 27.95, "p90": 43.05}),
+}
+MODEL = {
+    "name": "per-beach-breaking", "version": "5.0.0",
+    "energy_formula": "rho*g^2*Hs^2*T^2/(32*pi)/1000", "energy_constant": 0.9812101433973811,
+    "tide_scale": {"lo": 0.72, "mid": 0.78, "hi": 0.84},
+    "reef_gamma": {"lo": 0.4, "mid": 0.55, "hi": 0.7},
+    "reference_tide_table_m": 1.4, "daily_reference_hours": [6, 21], "daylight_hours": [6, 18],
+    "iribarren_spilling_below": 0.4, "iribarren_plunging_to": 2.0, "shore_dump_within_ft": 50,
+    "uncertainty_draws": 400, "range_percentiles": [10, 90], "breaker_types_assume_calm_air": True,
+}
 
 # Illustrative per-pin shape. kJ at an extreme = scale * swell(t) * (1 + k * tide_ft);
 # break p50 at an extreme = b0 + b1 * tide_ft. (Made up to resemble the boards.)
@@ -408,12 +465,18 @@ class Fixture:
         speed = w["w_base"] + w["w_amp"] * math.exp(-((h - 10) / 4.0) ** 2 / 2)
         gust = speed * (1.71 + 0.03 * math.sin(2 * math.pi * h / 11))
         wdir = w["w_dir"] + 7 * math.cos(2 * math.pi * (h - 9) / 24)
+        # Made-up model-input columns (not drawn by the app); no random draws here, so the
+        # seeded story above is unchanged.
+        temp = shade + 3.2
+        rh = 80 - 20 * bell
+        swell = cosine_track(self.swell, t)
         return dict(tide=tide, wind=speed, gust=gust, dir=wdir, uv=uv, cloud=cloud,
-                    rain_p=rain_p, rain_mm=rain_mm, sun=sun, shade=shade)
+                    rain_p=rain_p, rain_mm=rain_mm, sun=sun, shade=shade,
+                    temp=temp, rh=rh, swell=swell)
 
-    # --- one V2Day ---------------------------------------------------------
-    def day(self, d, with_tides):
-        """One V2Day. History days (with_tides) carry their own tides and whole-foot breaks."""
+    # --- one contract Day (BeachesFile.Day) --------------------------------
+    def day(self, d, whole_feet):
+        """One Day object of the Build 5 contract. Past days get whole-foot breaks."""
         sunrise, sunset = sun_times(d)
         sr = sunrise.hour + sunrise.minute / 60
         ss = sunset.hour + sunset.minute / 60
@@ -423,38 +486,103 @@ class Fixture:
             if day_id == d.isoformat():
                 self._splice(pins[pid], bay, rows)
         self._edge_cases(pins, d.isoformat())
-        out_bay = []
-        for h, b in enumerate(bay):
-            out_bay.append({
-                "time": iso(local(d, h)),
-                "tide_ft": round(b["tide"], 2),
-                "wind_kmh": round(b["wind"], 1),
-                "wind_gust_kmh": round(b["gust"], 1),
-                "wind_from_deg": int(round(b["dir"])) % 360,
-                "uv_index": round(b["uv"], 1),
-                "cloud_pct": int(round(b["cloud"])),
-                "rain_prob_pct": int(round(b["rain_p"])),
-                "rain_mm": round(b["rain_mm"], 1),
-                "wbgt_sun_c": round(b["sun"], 1),
-                "wbgt_shade_c": round(b["shade"], 1),
-            })
-        out_pins = []
+
+        def col(fn):
+            return [fn(b) for b in bay]
+
+        tide = col(lambda b: round(b["tide"], 1))
+        out_bay = {
+            "tide_ft": tide,
+            "tide_real_ft": col(lambda b: round(b["tide"] * TIDE_REAL_SCALE, 1)),
+            "uv_index": col(lambda b: round(b["uv"], 1)),
+            "wind_kmh": col(lambda b: round(b["wind"], 1)),
+            "wind_gust_kmh": col(lambda b: round(b["gust"], 1)),
+            "wind_from_deg": col(lambda b: int(round(b["dir"])) % 360),
+            "cloud_pct": col(lambda b: int(round(b["cloud"]))),
+            "rain_prob_pct": col(lambda b: int(round(b["rain_p"]))),
+            "rain_mm": col(lambda b: round(b["rain_mm"], 1)),
+            "temp_c": col(lambda b: round(b["temp"], 1)),
+            "rh_pct": col(lambda b: int(round(b["rh"]))),
+            "wbgt_sun_c": col(lambda b: round(b["sun"], 1)),
+            "wbgt_shade_c": col(lambda b: round(b["shade"], 1)),
+            "swell_m": col(lambda b: round(0.4 + 0.9 * b["swell"], 2)),
+            "swell_period_s": col(lambda b: round(11.0 + 4.0 * b["swell"], 2)),
+            "swell_from_deg": col(lambda b: 205),
+            "swell2_m": col(lambda b: 0.35),
+            "swell2_period_s": col(lambda b: 9.0),
+            "swell2_from_deg": col(lambda b: 185),
+            "windsea_m": col(lambda b: round(0.1 + b["wind"] / 80.0, 2)),
+            "windsea_period_s": col(lambda b: round(3.0 + b["wind"] / 15.0, 2)),
+            "windsea_from_deg": col(lambda b: int(round(b["dir"])) % 360),
+        }
+        out_bay["kj_offshore"] = [
+            round(MODEL["energy_constant"] * sum(
+                out_bay[h + "_m"][i] ** 2 * out_bay[h + "_period_s"][i] ** 2
+                for h in ("swell", "swell2", "windsea")), 2)
+            for i in range(24)
+        ]
+        wind = out_bay["wind_kmh"]
+        cloud = out_bay["cloud_pct"]
+        bay_summary = {
+            "uv_max": max(out_bay["uv_index"]),
+            "wind_kmh_min": min(wind), "wind_kmh_max": max(wind),
+            "gust_kmh_max": max(out_bay["wind_gust_kmh"]),
+            "cloud_pct_mean": int(round(sum(cloud) / 24.0)),
+            "rain_prob_pct_max": max(out_bay["rain_prob_pct"]),
+            "rain_mm_total": round(sum(out_bay["rain_mm"]), 1),
+            "wbgt_sun_max_c": max(out_bay["wbgt_sun_c"]),
+        }
+        times = [iso(local(d, h)) for h in range(24)]
+
+        out_pins = {}
+        ft = (lambda v: float(int(round(v)))) if whole_feet else (lambda v: round(v, 1))
         for p in PINS:
-            rows = []
+            kj, breaker_ft, brk, p10, p90, xi, types = [], [], [], [], [], [], []
             for r in pins[p["id"]]:
-                ft = (lambda v: int(round(v))) if with_tides else (lambda v: round(v, 1))
-                rows.append({"kj": round(r["kj"], 2), "break_ft_p10": ft(r["p10"]),
-                             "break_ft_p50": ft(r["p50"]), "break_ft_p90": ft(r["p90"]),
-                             "breaker_type": r["breaker"] or classify(round(r["p50"], 1))})
-            kjs = [rows[h]["kj"] for h in DAYLIGHT_HOURS]
-            out_pins.append({"id": p["id"], "peak_kj": max(kjs), "min_kj": min(kjs),
-                             "dump_hours": sum(1 for r in rows if r["breaker_type"] == "shore_dump"),
-                             "hourly": rows})
-        day = {"date": d.isoformat(), "sunrise": iso(sunrise), "sunset": iso(sunset),
-               "hourly": out_bay, "pins": out_pins}
-        if with_tides:
-            day["tides"] = self.tide_points(d, d)
-        return day
+                kind = r["breaker"] or classify(round(r["p50"], 1))
+                kj.append(round(r["kj"], 2))
+                types.append(kind)
+                if kind == "flat":  # contract: no break distance when flat
+                    breaker_ft.append(None)
+                    brk.append(None)
+                    p10.append(None)
+                    p90.append(None)
+                    xi.append(None)
+                    continue
+                breaker_ft.append(round(1.0 + 0.9 * math.sqrt(r["kj"]), 1))
+                brk.append(ft(r["p50"]))
+                p10.append(ft(r["p10"]))
+                p90.append(ft(r["p90"]))
+                xi.append({"spilling": 0.32, "plunging": 0.9, "shore_dump": 1.15,
+                           "surging": 2.2}[kind])
+            peak_i = max(range(24), key=lambda h: kj[h])
+            day_kj = [kj[h] for h in DAYLIGHT_HOURS]
+            ref = sorted(kj[6:22])
+            out_pins[PIN_STATIC[p["id"]]["key"]] = {
+                "kj": kj, "breaker_ft": breaker_ft, "break_ft": brk,
+                "break_ft_p10": p10, "break_ft_p90": p90, "iribarren": xi,
+                "breaker_type": types,
+                "summary": {
+                    "peak_kj": kj[peak_i], "peak_time": times[peak_i],
+                    "min_kj": min(day_kj), "max_kj": max(day_kj),
+                    "ref_kj": round((ref[7] + ref[8]) / 2.0, 2),
+                    "dump_hours": sum(1 for t in types if t == "shore_dump"),
+                    "dump_hours_daylight": sum(1 for h in DAYLIGHT_HOURS if types[h] == "shore_dump"),
+                },
+            }
+        return {
+            "date": d.isoformat(),
+            "weekday": d.strftime("%a"),
+            "data_kind": "forecast" if d >= FORECAST_DAYS[0] else "hindcast",
+            "complete": True,
+            "sunrise": iso(sunrise),
+            "sunset": iso(sunset),
+            "tide_extrema": self.tide_extrema(d),
+            "times": times,
+            "bay": out_bay,
+            "bay_summary": bay_summary,
+            "pins": out_pins,
+        }
 
     def _edge_cases(self, pins, day_id):
         for (pid, did), hours in KJ_SPIKES.items():
@@ -517,17 +645,56 @@ class Fixture:
             bay[h]["tide"], bay[h]["wind"], bay[h]["gust"], bay[h]["dir"] = (
                 r["tide"], r["wind"], r["gust"], r["dir"])
 
-    def tide_points(self, first, last):
-        out = []
-        for e in self.tides:
-            if first <= e["dt"].date() <= last:
-                out.append({"time": iso(e["dt"]), "type": e["type"], "ft": e["ft"]})
-        return out
+    def tide_extrema(self, d):
+        """Every high and low on the date plus the last one before and the first one after."""
+        on = [i for i, e in enumerate(self.tides) if e["dt"].date() == d]
+        lo, hi = max(0, on[0] - 1), min(len(self.tides) - 1, on[-1] + 1)
+        return [{"time": iso(e["dt"]), "kind": e["type"], "table_ft": round(e["ft"], 1),
+                 "real_ft": round(e["ft"] * TIDE_REAL_SCALE, 1)}
+                for e in self.tides[lo:hi + 1]]
 
 
-def validation():
-    return {"fields": {k: "unvalidated" for k in FIELD_KEYS},
-            "pins": {str(p["id"]): "unvalidated" for p in PINS}}
+def pins_static():
+    out = []
+    for p in PINS:
+        st = PIN_STATIC[p["id"]]
+        out.append({"id": "P%d" % p["id"], "key": st["key"], "name": p["name"],
+                    "short_name": p["short_name"], "beach": st["beach"], "lat": p["lat"],
+                    "lon": p["lon"], "shore_normal_deg": st["shore_normal_deg"],
+                    "open_window_deg": st["open_window_deg"],
+                    "clear_window_deg": st["clear_window_deg"],
+                    "local_factor": st["local_factor"], "reference_kj": st["reference_kj"]})
+    return out
+
+
+def sources(weather_provider):
+    return {
+        "marine": {"provider": "Open-Meteo Marine (fixture: example data)", "model": "meteofrance_wave",
+                   "requested_lat": 9.875, "requested_lon": -85.54166,
+                   "grid_lat": 9.833336, "grid_lon": -85.5,
+                   "expected_grid_lat": 9.8333, "expected_grid_lon": -85.5,
+                   "grid_changed": False, "as_of": GENERATED_AT, "ok": True},
+        "weather": {"provider": weather_provider + " (fixture: example data)",
+                    "requested_lat": 9.876977, "requested_lon": -85.51575,
+                    "grid_lat": 9.876977, "grid_lon": -85.51575, "as_of": GENERATED_AT, "ok": True},
+        "tides": {"provider": "NOAA CO-OPS predictions, Puntarenas (bundled table)",
+                  "station": "9684403", "datum": "MLLW", "ok": True},
+    }
+
+
+def week_block(days):
+    out = {}
+    for st in (PIN_STATIC[p["id"]] for p in PINS):
+        best = None
+        dumps = 0
+        for d in days:
+            pin = d["pins"][st["key"]]
+            dumps += pin["summary"]["dump_hours"]
+            for h, v in enumerate(pin["kj"]):
+                if v is not None and (best is None or v > best[0]):
+                    best = (v, d["times"][h])
+        out[st["key"]] = {"peak_kj": best[0], "peak_time": best[1], "dump_hours": dumps}
+    return {"pins": out}
 
 
 def main():
@@ -537,31 +704,31 @@ def main():
     args = ap.parse_args()
     fx = Fixture(args.hindcast_dir)
 
-    feed = lambda source: {"as_of": GENERATED_AT, "ok": True, "source": source}
-    conditions = {
+    forecast_days = [fx.day(d, whole_feet=False) for d in FORECAST_DAYS]
+    forecast = {
         "schema_version": 2,
+        "kind": "forecast",
         "generated_at": GENERATED_AT,
         "timezone": "America/Costa_Rica",
-        "feeds": {
-            "forecast": feed("Open-Meteo Forecast (fixture: example data)"),
-            "marine": feed("Open-Meteo Marine + Build 5 beach model (fixture: example data)"),
-            "imn": feed("IMN CAP RSS (fixture)"),
-            "tides": feed("NOAA CO-OPS 9684403 Puntarenas predictions"),
-        },
-        "validation": validation(),
-        "alerts": [],
-        "pins": PINS,
-        "tides": fx.tide_points(date(2027, 1, 1), date(2027, 1, 9)),
-        "days": [fx.day(d, with_tides=False) for d in FORECAST_DAYS],
+        "model": MODEL,
+        "sources": sources("Open-Meteo Forecast"),
+        "pins": pins_static(),
+        "days": forecast_days,
+        "week": week_block(forecast_days),
     }
     history = {
         "schema_version": 2,
+        "kind": "history",
         "generated_at": GENERATED_AT,
-        "validation": validation(),
-        "history": [fx.day(d, with_tides=True) for d in HISTORY_DAYS],
+        "timezone": "America/Costa_Rica",
+        "model": MODEL,
+        "sources": sources("Open-Meteo Historical Forecast"),
+        "pins": pins_static(),
+        # The run date comes out exactly as in the forecast file (data_kind "forecast").
+        "days": [fx.day(d, whole_feet=d < FORECAST_DAYS[0]) for d in HISTORY_FILE_DAYS],
     }
     paths = {
-        "beaches-v2.fixture.json": (conditions, 1),
+        "beaches-v2.fixture.json": (forecast, 1),
         "beaches-history.fixture.json": (history, None),
     }
     for name, (obj, indent) in paths.items():

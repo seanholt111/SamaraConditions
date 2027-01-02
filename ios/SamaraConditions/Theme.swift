@@ -82,8 +82,9 @@ enum SamaraFont {
     }
 }
 
-/// `Example data` honesty badge. Show it on a layer while `BeachSnapshot.isExample(layer, pin:)`
-/// is true; it disappears on its own once the data says validated.
+/// `Example data` honesty badge. Show it on a layer while `BeachSnapshot.isExample(layer, pin:, day:)`
+/// is true: bundled fixture, a feed flagged not ok in the file's `sources`, or a day with
+/// `complete == false`. Real published data with every feed ok shows no badge.
 struct ExampleBadge: View {
     var compact = false
     var scale: CGFloat = 1

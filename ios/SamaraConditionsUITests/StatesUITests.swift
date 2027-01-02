@@ -222,7 +222,8 @@ final class StatesUITests: SamaraUITestCase {
         let app = launchDay(["-pin", "6"])
         assertDayUnits(app)
         let chip = waitFor(app, "map-chip-6")
-        XCTAssertTrue(matches(chip.label, "^[0-9]+\\.[0-9] kJ$"), "map chip '\(chip.label)' must read like 3.9 kJ")
+        XCTAssertTrue(matches(chip.stringValue, "^[0-9]+\\.[0-9] kJ$"), "map chip value '\(chip.stringValue)' must read like 3.9 kJ")
+        XCTAssertTrue(matches(chip.label, "^[0-9]+(\\.[0-9])? kilojoules$"), "map chip label '\(chip.label)' must speak kilojoules")
         let legend = waitFor(app, "map-legend")
         XCTAssertTrue(legend.label.contains("kilojoules"), "map legend label '\(legend.label)'")
         let wind = waitFor(app, "wind-pill").labelAndValue
