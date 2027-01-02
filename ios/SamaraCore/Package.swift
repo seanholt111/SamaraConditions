@@ -11,7 +11,11 @@ let package = Package(
         .library(name: "SamaraCore", targets: ["SamaraCore"]),
     ],
     targets: [
-        .target(name: "SamaraCore"),
-        .testTarget(name: "SamaraCoreTests", dependencies: ["SamaraCore"]),
+        .target(name: "SamaraCore", resources: [.process("Resources")]),
+        .testTarget(
+            name: "SamaraCoreTests",
+            dependencies: ["SamaraCore"],
+            resources: [.process("Resources")]
+        ),
     ]
 )
