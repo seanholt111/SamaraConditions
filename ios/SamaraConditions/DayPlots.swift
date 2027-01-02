@@ -88,8 +88,8 @@ struct DayPlotsStack: View {
                 .frame(height: metrics.timeChipH)
                 .background(Capsule().fill(Palette.cream))
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(UILogicUnits.spokenHour(hour)))
-                .accessibilityValue(Text(chip))
+                .accessibilityLabel(Text(chip))
+                .accessibilityValue(Text(UILogicUnits.spokenHour(hour)))
                 .accessibilityIdentifier("time-chip")
                 .position(x: centerX, y: metrics.timeChipH / 2)
         }
@@ -285,9 +285,10 @@ struct DayPlotsStack: View {
         )
         let label = spokenLabel([summary, UILogicDayPlot.cloudsAxisSummary(uvTop: uvAxis.topTick), example ? "Example data." : ""])
         let value = UILogicDayPlot.cloudsReadout(cloudPct: now.cloudPct, rainPct: now.rainProbPct, uv: now.uv)
-        let readout: Text = Text(UILogicDayPlot.cloudRainText(cloudPct: now.cloudPct, rainPct: now.rainProbPct) + " · ")
-            .foregroundColor(Palette.text)
-            + Text(UILogicDayPlot.uvText(now.uv)).foregroundColor(Palette.uv)
+        let cloudRainPart: String = UILogicDayPlot.cloudRainText(cloudPct: now.cloudPct, rainPct: now.rainProbPct) + " · "
+        let cloudRainText: Text = Text(cloudRainPart).foregroundColor(Palette.text)
+        let uvText: Text = Text(UILogicDayPlot.uvText(now.uv)).foregroundColor(Palette.uv)
+        let readout: Text = cloudRainText + uvText
         let centerX: CGFloat = geo.slotCenter(hour)
         var highlight: CGRect?
         if let pct = now.cloudPct {
@@ -322,7 +323,9 @@ struct DayPlotsStack: View {
     private func wbgtRow(geo: DayPlotGeometry, hour: Int) -> some View {
         let height: CGFloat = plotHeight(1)
         let now: BayHourVM = day.bayHour(hour)
-        let all: [Double] = day.bay.compactMap(\.wbgtSunC) + day.bay.compactMap(\.wbgtShadeC)
+        let sunValues: [Double] = day.bay.compactMap { $0.wbgtSunC }
+        let shadeValues: [Double] = day.bay.compactMap { $0.wbgtShadeC }
+        let all: [Double] = sunValues + shadeValues
         let axis = UILogicDayPlot.wbgtAxis(dataMin: all.min(), dataMax: all.max())
         let example: Bool = model.isExample(.wbgt)
         let spans: [UILogicDayPlot.HourSpan] = day.coolWindows.map { UILogicDayPlot.HourSpan(start: $0.start, end: $0.end) }
@@ -519,7 +522,9 @@ struct DayPlotsStack: View {
         let entry: PinHourVM = down ? .empty : pinDay.hour(hour)
         let tideNow: Double? = day.bayHour(hour).tideFt
         let tides: [Double?] = day.bay.map(\.tideFt)
-        let tideValues: [Double] = tides.compactMap { $0 } + day.tides.map(\.ft)
+        let hourlyTideValues: [Double] = tides.compactMap { $0 }
+        let markTideValues: [Double] = day.tides.map { $0.ft }
+        let tideValues: [Double] = hourlyTideValues + markTideValues
         let blankHours: [PinHourVM] = Array(repeating: PinHourVM.empty, count: 24)
         let breakMax: Double? = down ? nil : pinDay.hours.compactMap(\.breakP50).max()
         let breakAxis = UILogicDayPlot.breakAxis(dataMax: breakMax)
@@ -543,10 +548,12 @@ struct DayPlotsStack: View {
         let label = spokenLabel([feedLine, summary, axisSummary, example ? "Example data." : ""])
         let readoutString = UILogicDayPlot.breakReadout(breakFt: entry.breakP50, breakerWord: word, tideFt: tideNow)
         let value = UILogicDayPlot.breakAccessibilityValue(readout: readoutString, whisker: whisker?.label)
-        let readout: Text = Text(UILogicDayPlot.breakFeetText(entry.breakP50) + " · ").foregroundColor(Palette.text)
-            + Text(word ?? UILogicUnits.missing).foregroundColor(breakerTextColor(entry.breaker))
-            + Text(" · ").foregroundColor(Palette.text)
-            + Text(UILogicDayPlot.tideText(tideNow)).foregroundColor(Palette.tide)
+        let feetPart: String = UILogicDayPlot.breakFeetText(entry.breakP50) + " · "
+        let feetText: Text = Text(feetPart).foregroundColor(Palette.text)
+        let wordText: Text = Text(word ?? UILogicUnits.missing).foregroundColor(breakerTextColor(entry.breaker))
+        let separatorText: Text = Text(verbatim: " · ").foregroundColor(Palette.text)
+        let tideText: Text = Text(UILogicDayPlot.tideText(tideNow)).foregroundColor(Palette.tide)
+        let readout: Text = feetText + wordText + separatorText + tideText
 
         var highlight: CGRect?
         var highlightFill: Color?

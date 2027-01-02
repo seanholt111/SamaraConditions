@@ -65,7 +65,7 @@ struct HistoryMonthGrid: View {
                 label: UILogicHistory.cellLabel(
                     daySpoken: day.spoken, peak: peak, pinName: pinName, hasNote: hasNote, isToday: isToday
                 ),
-                action: { open(day.id) }
+                action: { self.open(day.id) }
             )
         } else {
             Color.clear

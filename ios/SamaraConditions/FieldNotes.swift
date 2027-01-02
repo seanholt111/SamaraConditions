@@ -195,13 +195,13 @@ final class FieldNoteStore: ObservableObject {
 
     /// Notes about one Costa Rica day, oldest first.
     func notes(on dayID: String) -> [FieldNote] {
-        notes
+        self.notes
             .filter { $0.targetDateCR == dayID }
             .sorted { $0.createdAtUTC < $1.createdAtUTC }
     }
 
     func hasNote(on dayID: String) -> Bool {
-        notes.contains { $0.targetDateCR == dayID }
+        self.notes.contains { $0.targetDateCR == dayID }
     }
 
     /// True when notes are posted to a drop box (or, in UI tests, a `-note-stub` is set).
@@ -250,7 +250,7 @@ final class FieldNoteStore: ObservableObject {
         guard endpointConfigured else { return note }
         let outcome: UILogicFieldNote.Outcome = await deliver(note)
         record(outcome, for: note.id)
-        return notes.first { $0.id == note.id } ?? note
+        return self.notes.first { $0.id == note.id } ?? note
     }
 
     /// Sends every queued note, oldest first. Called when the app returns to the foreground.
@@ -260,7 +260,7 @@ final class FieldNoteStore: ObservableObject {
         if let nextAttemptAt, nextAttemptAt > Date() { return }
         retrying = true
         defer { retrying = false }
-        let pending: [FieldNote] = notes
+        let pending: [FieldNote] = self.notes
             .filter { !$0.delivered && !rejectedIDs.contains($0.id) && !inFlight.contains($0.id) }
             .sorted { $0.createdAtUTC < $1.createdAtUTC }
         for note in pending {
@@ -462,7 +462,7 @@ enum FieldNoteDropBox {
             task: URLSessionTask,
             willPerformHTTPRedirection response: HTTPURLResponse,
             newRequest request: URLRequest,
-            completionHandler: @escaping (URLRequest?) -> Void
+            completionHandler: @escaping @Sendable (URLRequest?) -> Void
         ) {
             completionHandler(nil)
         }
