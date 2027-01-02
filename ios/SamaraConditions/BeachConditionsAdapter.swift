@@ -591,7 +591,7 @@ struct FixtureBeachProvider: BeachConditionsProviding {
 struct PublishedBeachProvider: BeachConditionsProviding {
     /// MERGE (5.01c): confirm these against the file names Job A's pipeline publishes.
     static let conditionsURL = URL(string: "https://seanholt111.github.io/SamaraConditions/beaches.json")!
-    static let historyURL = URL(string: "https://seanholt111.github.io/SamaraConditions/beaches-history.json")!
+    static let historyURL = URL(string: "https://seanholt111.github.io/SamaraConditions/history/beaches-history.json")!
 
     var cacheDirectory: URL
     var session: URLSession = .shared
