@@ -46,7 +46,7 @@ struct SourcesSheet: View {
         IMN alerts are shown with their title and text, unchanged. The app does not rewrite them into advice.
         """),
         Block(id: "credit", title: "Credit", body: """
-        Weather and wave data from Open-Meteo.com, CC BY 4.0. Tide predictions from NOAA, public domain. WBGT code includes software produced by UChicago Argonne, LLC under Contract No. DE-AC02-06CH11357 with the Department of Energy.
+        Weather and wave data from Open-Meteo.com, CC BY 4.0. Tide predictions from NOAA, public domain. WBGT code includes software produced by UChicago Argonne, LLC under Contract No. DE-AC02-06CH11357 with the Department of Energy. Map coastline © OpenStreetMap contributors, ODbL.
         """),
     ]
 
