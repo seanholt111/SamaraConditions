@@ -151,13 +151,27 @@ struct DayStrip: View {
 
     var body: some View {
         if metrics.isAccessibility {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    historyButton.frame(width: 52)
-                    ForEach(model.week) { day in
-                        chip(day).frame(minWidth: 92)
+            // Spec section 2 (AX3): horizontally scrollable 44 pt strip. Chips are sized so part
+            // of the next chip always peeks at the trailing edge, under a short fade, so the
+            // strip reads as "more this way"; trailing padding lets the last chip clear the fade.
+            GeometryReader { proxy in
+                let chipWidth = CGFloat(UILogicDayLayout.stripChipWidth(
+                    available: Double(proxy.size.width),
+                    leading: Double(DayStrip.ax3HistoryWidth),
+                    spacing: Double(DayStrip.ax3Spacing),
+                    minChip: Double(DayStrip.ax3MinChip),
+                    chipCount: model.week.count
+                ))
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: DayStrip.ax3Spacing) {
+                        historyButton.frame(width: DayStrip.ax3HistoryWidth)
+                        ForEach(model.week) { day in
+                            chip(day).frame(width: chipWidth)
+                        }
                     }
+                    .padding(.trailing, DayStrip.ax3Fade)
                 }
+                .mask { trailingFade }
             }
             .frame(height: metrics.stripH)
         } else {
@@ -168,6 +182,24 @@ struct DayStrip: View {
                 }
             }
             .frame(height: metrics.stripH)
+        }
+    }
+
+    // AX3 strip geometry (pt).
+    static let ax3HistoryWidth: CGFloat = 52
+    static let ax3Spacing: CGFloat = 6
+    static let ax3MinChip: CGFloat = 80
+    static let ax3Fade: CGFloat = 22
+
+    /// Opaque, then fading out over the last `ax3Fade` points of the strip.
+    private var trailingFade: some View {
+        HStack(spacing: 0) {
+            Rectangle().fill(Color.black)
+            LinearGradient(
+                colors: [Color.black, Color.black.opacity(0)],
+                startPoint: .leading, endPoint: .trailing
+            )
+            .frame(width: DayStrip.ax3Fade)
         }
     }
 

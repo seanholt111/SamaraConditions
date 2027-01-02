@@ -208,6 +208,7 @@ final class DayUITests: SamaraUITestCase {
 
         let title = app.node("title")
         let titleBefore = title.frame.minY
+        let clockBefore = chipText(waitFor(app, "time-chip"))
         let axis = app.node("time-axis")
         var swipes = 0
         while !(axis.exists && axis.isHittable) && swipes < 8 {
@@ -216,9 +217,44 @@ final class DayUITests: SamaraUITestCase {
         }
         XCTAssertTrue(axis.exists && axis.isHittable, "time axis not reachable by scrolling at AX3")
         XCTAssertLessThan(title.frame.minY, titleBefore, "Day content did not scroll at AX3")
+        // Spec section 4: a vertical drag yields to the ScrollView and never scrubs.
+        XCTAssertEqual(chipText(app.node("time-chip")), clockBefore, "vertical AX3 scroll moved the scrub")
 
         let breakValue = app.node("plot-break").stringValue
         XCTAssertTrue(breakValue.contains("tide") && breakValue.contains(" ft"), "AX3 break readout '\(breakValue)'")
         assertNoBannedStrings(app)
+    }
+
+    /// AX3 day strip scrolls horizontally, and a partial next chip peeks at the trailing edge.
+    @MainActor
+    func testAX3DayStripScrollsToLastDay() {
+        let app = launchDay(["-dynamic-type", "ax3"])
+        let window = app.windowFrame
+        let first = waitFor(app, "day-chip-\(Fx.week[0])")
+        let last = app.node("day-chip-\(Fx.week[Fx.week.count - 1])")
+        XCTAssertTrue(last.exists, "missing last day chip")
+        XCTAssertGreaterThan(last.frame.minX, window.maxX - 0.5, "at AX3 the strip should not fit all seven days")
+
+        // Some chip must straddle the trailing edge (the peek affordance), not stop flush at it.
+        let peeking = Fx.week.contains { id in
+            let frame = app.node("day-chip-\(id)").frame
+            return frame.minX < window.maxX - 12 && frame.maxX > window.maxX
+        }
+        XCTAssertTrue(peeking, "no day chip peeks past the trailing edge of the AX3 strip")
+
+        // Drag right-to-left along the strip row (the first chip scrolls away, so use coordinates).
+        let stripY = first.frame.midY
+        let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+        let from = origin.withOffset(CGVector(dx: window.maxX - 40, dy: stripY))
+        let to = origin.withOffset(CGVector(dx: window.minX + 40, dy: stripY))
+        var drags = 0
+        while !(last.isHittable && last.frame.maxX <= window.maxX + 0.5) && drags < 4 {
+            from.press(forDuration: 0.05, thenDragTo: to)
+            drags += 1
+        }
+        XCTAssertTrue(last.isHittable, "last day chip not reachable by scrolling the AX3 strip")
+        XCTAssertLessThanOrEqual(last.frame.maxX, window.maxX + 0.5, "last day chip still clipped after scrolling")
+        last.tap()
+        XCTAssertTrue(waitSelected(last), "tapping the scrolled-to chip selects that day")
     }
 }

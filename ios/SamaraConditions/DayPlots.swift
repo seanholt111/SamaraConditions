@@ -7,6 +7,7 @@
 
 import SamaraCore
 import SwiftUI
+import UIKit
 
 struct DayPlotsStack: View {
     let day: DayVM
@@ -110,16 +111,26 @@ struct DayPlotsStack: View {
     // MARK: Scrub gesture
 
     /// Default layout: one DragGesture(minimumDistance: 0) over the four plots (drags and taps).
-    /// Accessibility layout (inside the lead's vertical ScrollView): a simultaneous drag that only
-    /// scrubs once the movement is mostly horizontal (|dx| > 1.2·|dy|), plus a simultaneous tap,
-    /// so vertical scrolling keeps working.
+    /// Accessibility layout (inside TodayView's vertical ScrollView): the drag only scrubs once the
+    /// movement is mostly horizontal (|dx| > 1.2·|dy|, `UILogicDayLayout.dragScrubs`), and a
+    /// vertical swipe must reach the ScrollView. On iOS 18+ a SwiftUI DragGesture on scroll
+    /// content (even `.simultaneousGesture`) swallows the ScrollView's pan, which froze the AX3
+    /// Day at the plots; there the scrub uses UIKit recognizers whose pan refuses to begin on a
+    /// vertical movement, so UIScrollView's own pan takes the touch.
     @ViewBuilder
     private func scrubbable<Content: View>(_ content: Content, geo: DayPlotGeometry) -> some View {
         if metrics.isAccessibility {
-            content
-                .contentShape(Rectangle())
-                .simultaneousGesture(axisLockedDrag(geo: geo))
-                .simultaneousGesture(tapToScrub(geo: geo))
+            if #available(iOS 18.0, *) {
+                content
+                    .contentShape(Rectangle())
+                    .gesture(DayScrubPanRecognizer { x in setScrub(x: x, geo: geo) })
+                    .gesture(DayScrubTapRecognizer { x in setScrub(x: x, geo: geo) })
+            } else {
+                content
+                    .contentShape(Rectangle())
+                    .simultaneousGesture(axisLockedDrag(geo: geo))
+                    .simultaneousGesture(tapToScrub(geo: geo))
+            }
         } else {
             content
                 .contentShape(Rectangle())
@@ -140,7 +151,7 @@ struct DayPlotsStack: View {
                 if dragAxis == .undecided {
                     let dx: CGFloat = abs(value.translation.width)
                     let dy: CGFloat = abs(value.translation.height)
-                    dragAxis = dx > dy * 1.2 ? .horizontal : .vertical
+                    dragAxis = UILogicDayLayout.dragScrubs(dx: Double(dx), dy: Double(dy)) ? .horizontal : .vertical
                 }
                 if dragAxis == .horizontal {
                     setScrub(x: value.location.x, geo: geo)
@@ -589,6 +600,74 @@ struct DayPlotsStack: View {
         }
         .overlay {
             if down { waveFeedNotice }
+        }
+    }
+}
+
+// MARK: - AX3 scrub recognizers (iOS 18+)
+
+/// Horizontal scrub pan for the accessibility layout. It refuses to begin unless the movement is
+/// mostly horizontal (`UILogicDayLayout.dragScrubs`), so a vertical swipe fails this recognizer
+/// immediately and the enclosing ScrollView's UIKit pan scrolls the Day.
+@available(iOS 18.0, *)
+struct DayScrubPanRecognizer: UIGestureRecognizerRepresentable {
+    /// Called with the touch x in the plots' local coordinates.
+    let onScrub: (CGFloat) -> Void
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator {
+        Coordinator()
+    }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        switch recognizer.state {
+        case .began, .changed:
+            onScrub(context.converter.localLocation.x)
+        default:
+            break
+        }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return true }
+            var motion: CGPoint = pan.translation(in: pan.view)
+            if motion.x == 0 && motion.y == 0 {
+                motion = pan.velocity(in: pan.view)
+            }
+            return UILogicDayLayout.dragScrubs(dx: Double(motion.x), dy: Double(motion.y))
+        }
+
+        /// A horizontal scrub never has to win a race against the ScrollView's own pan.
+        func gestureRecognizer(
+            _ gestureRecognizer: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+        ) -> Bool {
+            true
+        }
+    }
+}
+
+/// Tap-to-scrub for the accessibility layout (a tap never blocks the ScrollView's pan).
+@available(iOS 18.0, *)
+struct DayScrubTapRecognizer: UIGestureRecognizerRepresentable {
+    /// Called with the tap x in the plots' local coordinates.
+    let onTap: (CGFloat) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> UITapGestureRecognizer {
+        UITapGestureRecognizer()
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UITapGestureRecognizer, context: Context) {
+        if recognizer.state == .ended {
+            onTap(context.converter.localLocation.x)
         }
     }
 }
