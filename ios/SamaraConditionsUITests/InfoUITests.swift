@@ -38,6 +38,7 @@ final class InfoUITests: SamaraUITestCase {
         let app = launchDay()
         waitFor(app, "sources-button").tap()
         waitFor(app, "sources-sheet")
+        XCTAssertFalse(app.node("info-sheet-title").exists, "default size keeps the nav-bar large title")
 
         // Navigation page: two hero cards, the reference card with five rows, the footer.
         let wavesCard = waitFor(app, "info-waves-card")
@@ -124,6 +125,10 @@ final class InfoUITests: SamaraUITestCase {
     func testAX3SheetWrapsAndPushes() {
         let app = launch(["-screen", "sources", "-dynamic-type", "ax3"])
         let window = app.windowFrame
+        // The nav-bar large title truncated at AX3; the title is a wrapping in-content header there.
+        let title = waitFor(app, "info-sheet-title")
+        XCTAssertEqual(title.label, "About & Guides")
+        assertInsideWindow(title, name: "sheet title", window: window)
         let wavesCard = waitFor(app, "info-waves-card")
         assertInsideWindow(wavesCard, name: "Waves card", window: window)
         let heatCard = waitFor(app, "info-heat-card")

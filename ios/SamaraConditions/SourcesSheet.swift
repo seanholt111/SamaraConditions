@@ -36,6 +36,19 @@ private struct SourcesHomeView: View {
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 14) {
+                // A navigation-bar large title cannot wrap, so at accessibility sizes it
+                // truncated ("About & Gui…"). There the bar goes inline and empty and the
+                // title moves here as a wrapping header; default sizes keep the large title.
+                if typeSize.isAccessibilitySize {
+                    Text(UILogicInfoExplainers.sheetTitle)
+                        .font(.largeTitle.weight(.bold))
+                        .foregroundStyle(.primary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("info-sheet-title")
+                }
+
                 NavigationLink {
                     WavesExplainerView()
                 } label: {
@@ -64,8 +77,8 @@ private struct SourcesHomeView: View {
             .accessibilityIdentifier("sources-sheet")
         }
         .background(Palette.night.ignoresSafeArea())
-        .navigationTitle(UILogicInfoExplainers.sheetTitle)
-        .navigationBarTitleDisplayMode(.large)
+        .navigationTitle(typeSize.isAccessibilitySize ? "" : UILogicInfoExplainers.sheetTitle)
+        .navigationBarTitleDisplayMode(typeSize.isAccessibilitySize ? .inline : .large)
         .toolbarBackground(Palette.night, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
     }
